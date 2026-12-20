@@ -143,17 +143,17 @@ document.addEventListener('DOMContentLoaded', function() {
             if (ta) saveDayNote(parseInt(ta.getAttribute('data-daynote')));
         });
     }
-    // Resize/orientation: invalidate map size
-    window.addEventListener('resize', function() {
-        if (mapInstance && document.querySelector('#sec-map.active')) {
-            mapInstance.invalidateSize();
-        }
-    });
-    window.addEventListener('orientationchange', function() {
-        if (mapInstance && document.querySelector('#sec-map.active')) {
-            setTimeout(function() { mapInstance.invalidateSize(); }, 200);
-        }
-    });
+    // Resize/orientation/dobra (iPhone Duo): o viewport muda em etapas durante a animação, então recalcula de novo ao final
+    var resizeSettleTimer = null;
+    function onViewportChange() {
+        if (!mapInstance || !document.querySelector('#sec-map.active')) return;
+        mapInstance.invalidateSize();
+        clearTimeout(resizeSettleTimer);
+        resizeSettleTimer = setTimeout(function() { mapInstance.invalidateSize(); }, 300);
+    }
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('orientationchange', onViewportChange);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewportChange);
 
     // Hero: scroll topo
     var heroSection = document.getElementById('heroSection');

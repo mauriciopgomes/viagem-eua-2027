@@ -966,7 +966,7 @@ path.route-upcoming {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 10001;
     background: var(--bg2);
     border-radius: 24px 24px 0 0;
-    max-height: 88vh; overflow-y: auto;
+    max-height: 88vh; max-height: 88dvh; overflow-y: auto;
     transform: translateY(100%);
     transition: transform 0.4s cubic-bezier(0.32,0.72,0,1);
     padding-bottom: calc(24px + var(--safe-bottom));
@@ -2038,3 +2038,38 @@ details[open] > .day-notes-summary::before { content: '▾ '; }
 .explore-header { letter-spacing: -0.03em; }
 /* Day info mais espaçoso */
 .day-info h2 { letter-spacing: -0.03em; }
+
+/* ==================== IPHONE DUO (dobrável) ====================
+   Externa: 466×678pt (retrato) / 678×466pt (paisagem)
+   Interna: 626×890pt (retrato) / 890×626pt (paisagem)            */
+
+/* Interna aberta em retrato: tela larga demais p/ 1 coluna de celular */
+@media (min-width: 600px) and (max-width: 767px) and (orientation: portrait) {
+    .hero { height: 300px; }
+    .hero-title { font-size: 32px; }
+    .day-selector, .day-slide { max-width: 620px; margin-left: auto; margin-right: auto; }
+    .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .activity-grid .activity-card { margin-bottom: 0; }
+    .settings-section, .explore-container { max-width: 600px; margin-left: auto; margin-right: auto; }
+}
+
+/* Paisagem com pouca altura (externa deitada / interna deitada) */
+@media (orientation: landscape) and (max-height: 700px) {
+    .hero { height: 200px; }
+    .hero-title { font-size: 28px; }
+    .sheet { max-height: 92dvh; }
+    .sheet-photo { height: 180px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+    :root { --tab-height: calc(56px + var(--safe-bottom)); }
+    .tab-bar { padding-top: 6px; }
+    .hero { height: 190px; }
+    .hero-title { font-size: 22px; }
+    .hero-subtitle, .hero-progress-label { display: none; }
+    .sheet-photo { height: 140px; }
+    .legend.open .legend-body { max-height: 140px; overflow-y: auto; }
+}
