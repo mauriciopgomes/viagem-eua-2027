@@ -512,6 +512,7 @@ body {
     display: flex;
     flex-direction: column;
 }
+.activity-period { display: contents; }
 
 /* Staggered card entrance */
 .activity-card {
@@ -1248,6 +1249,9 @@ button:focus-visible, a:focus-visible {
     color: var(--blue);
 }
 .activity-grid.hide-done .activity-card.item-done {
+    display: none;
+}
+.activity-grid.hide-done .activity-period:not(:has(.activity-card:not(.item-done))) {
     display: none;
 }
 
@@ -2048,13 +2052,30 @@ details[open] > .day-notes-summary::before { content: '▾ '; }
     .hero { height: 300px; }
     .hero-title { font-size: 32px; }
     .day-selector, .day-slide { max-width: 620px; margin-left: auto; margin-right: auto; }
-    .activity-grid {
+    .settings-section, .explore-container { max-width: 600px; margin-left: auto; margin-right: auto; }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+    .activity-grid { display: block; }
+    .activity-period {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
-    .activity-grid .activity-card { margin-bottom: 0; }
-    .settings-section, .explore-container { max-width: 600px; margin-left: auto; margin-right: auto; }
+    .activity-period .activity-card { margin-bottom: 0; }
+
+    /* Count only visible cards so filtering doesn't leave a half-empty last row. */
+    .activity-period > .activity-card:nth-child(odd of .activity-card:not(.hide-done .item-done)):nth-last-child(1 of .activity-card:not(.hide-done .item-done)) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .activity-period > .activity-card:nth-child(odd of .activity-card:not(.hide-done .item-done)):nth-last-child(1 of .activity-card:not(.hide-done .item-done)) :is(.activity-card-photo, .activity-card-placeholder) {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        max-height: none;
+    }
 }
 
 /* Paisagem com pouca altura (externa deitada / interna deitada) */

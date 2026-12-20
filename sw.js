@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viagem-eua-2027-v220';
+const CACHE_NAME = 'viagem-eua-2027-v221';
 const TILE_CACHE = 'viagem-tiles-v2';
 
 // Critical assets — must succeed for install

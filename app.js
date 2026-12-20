@@ -526,13 +526,14 @@ function renderDay(d) {
 
     h.push('<div class="activity-grid">');
     var currentPeriod = '';
+    var periodLabels = { manha: '☀️ Manhã', tarde: '🌤️ Tarde', noite: '🌙 Noite' };
     d.items.forEach(function(item, idx) {
         var hour = parseInt(item.time.replace('~', '')) || 0;
         var period = hour < 12 ? 'manha' : hour < 17 ? 'tarde' : 'noite';
-        var periodLabels = { manha: '☀️ Manhã', tarde: '🌤️ Tarde', noite: '🌙 Noite' };
         if (period !== currentPeriod) {
+            if (currentPeriod) h.push('</div>');
             currentPeriod = period;
-            h.push('<div class="time-group-label" data-period="' + period + '">' + periodLabels[period] + '</div>');
+            h.push('<div class="activity-period"><div class="time-group-label" data-period="' + period + '">' + periodLabels[period] + '</div>');
         }
         var text = getItemText(d, idx);
         var _tmpDiv = document.createElement('div');
@@ -578,6 +579,7 @@ function renderDay(d) {
         h.push('</div>');
         h.push('</div></div>');
     });
+    if (currentPeriod) h.push('</div>');
     h.push('</div>');
 
     // Day notes

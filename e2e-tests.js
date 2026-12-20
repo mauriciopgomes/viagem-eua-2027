@@ -381,6 +381,31 @@ function assert(condition, msg) {
             assert(cardWidth >= vw * 0.8, `Card ${cardWidth}px < 80% of ${vw}px viewport`);
         });
 
+        await test('Duo: unpaired itinerary cards fill the row, including after filtering', async () => {
+            try {
+                await page.setViewportSize({ width: 626, height: 890 });
+                const grid = page.locator('#ds-1 .activity-grid');
+                await page.locator('.day-pill[data-d="1"]').click();
+                const morning = grid.locator('.activity-period').filter({ has: page.locator('[data-period="manha"]') }).first();
+                const cards = morning.locator('.activity-card');
+                const firstCheck = cards.first().locator('[data-action-check]');
+                const lastWidth = () => cards.last().evaluate(el => el.offsetWidth / el.parentElement.clientWidth);
+                assert(await lastWidth() > 0.95, 'Unpaired morning card should fill the row');
+                await page.setViewportSize({ width: 890, height: 626 });
+                assert(await lastWidth() > 0.95, 'Unpaired card should still fill the row in landscape');
+                await firstCheck.click();
+                await page.locator('#toggleDone-1').click();
+                assert(!(await cards.first().isVisible()), 'Completed activity should be hidden');
+                assert(await lastWidth() < 0.55, 'Remaining cards should form pairs');
+                await page.locator('#toggleDone-1').click();
+                await firstCheck.click();
+                await page.setViewportSize({ width: 466, height: 678 });
+                assert(await cards.first().evaluate(el => el.offsetWidth / el.closest('.activity-grid').clientWidth) > 0.95, 'Folded portrait should remain one column');
+            } finally {
+                await page.setViewportSize({ width: 390, height: 844 });
+            }
+        });
+
         await test('Desktop (1440px): home-main visible', async () => {
             await page.setViewportSize({ width: 1440, height: 900 });
             await page.waitForTimeout(300);

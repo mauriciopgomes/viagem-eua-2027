@@ -23,6 +23,10 @@ Uma Progressive Web App (PWA) interativa para um road trip de **33 dias** pelos 
 2. Toque **Compartilhar** → **Adicionar à Tela de Início**
 3. Pronto! App instalado
 
+No iPhone Duo, o Roteiro usa duas colunas quando há espaço. Se uma atividade
+ficar sem par no fim de um período, ela ocupa a largura inteira, inclusive ao
+esconder as atividades concluídas.
+
 **Android (Chrome):**
 1. Abra o site
 2. Toque o menu (⋮) → **Instalar app**
