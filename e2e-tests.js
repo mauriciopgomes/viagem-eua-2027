@@ -406,6 +406,50 @@ function assert(condition, msg) {
             }
         });
 
+        await test('Duo landscape: backgrounds bleed under safe areas, controls stay inset', async () => {
+            try {
+                await page.setViewportSize({ width: 1092, height: 768 });
+                await page.evaluate(() => {
+                    document.documentElement.style.setProperty('--safe-left', '24px');
+                    document.documentElement.style.setProperty('--safe-right', '96px');
+                });
+                const bounds = await page.evaluate(() => {
+                    const rect = selector => {
+                        const { left, right } = document.querySelector(selector).getBoundingClientRect();
+                        return { left, right };
+                    };
+                    return {
+                        viewport: innerWidth,
+                        hero: rect('.hero'),
+                        selector: rect('.day-selector'),
+                        search: rect('.search-bar-wrap'),
+                        favorite: rect('.search-fav-btn'),
+                        selectorMask: getComputedStyle(document.querySelector('.day-selector')).webkitMaskImage,
+                        safeRight: innerWidth - 96,
+                    };
+                });
+                assert(bounds.hero.left <= 1 && bounds.hero.right >= bounds.viewport - 1, 'Hero background should reach both screen edges');
+                assert(bounds.selector.left <= 1 && bounds.selector.right >= bounds.viewport - 1, 'Day selector background should reach both screen edges');
+                assert(bounds.favorite.right <= bounds.safeRight, 'Search control should stay inside the right safe area');
+                assert(bounds.selectorMask.includes('96px'), 'Day pills should be masked before the system safe area');
+
+                await page.locator('#tabMap').click();
+                await page.waitForTimeout(300);
+                const mapBounds = await page.locator('#map').evaluate(el => {
+                    const { left, right } = el.getBoundingClientRect();
+                    return { left, right, viewport: innerWidth };
+                });
+                assert(mapBounds.left <= 1 && mapBounds.right >= mapBounds.viewport - 1, 'Map should reach both screen edges');
+                await page.locator('#tabHome').click();
+            } finally {
+                await page.evaluate(() => {
+                    document.documentElement.style.removeProperty('--safe-left');
+                    document.documentElement.style.removeProperty('--safe-right');
+                });
+                await page.setViewportSize({ width: 390, height: 844 });
+            }
+        });
+
         await test('Desktop (1440px): home-main visible', async () => {
             await page.setViewportSize({ width: 1440, height: 900 });
             await page.waitForTimeout(300);

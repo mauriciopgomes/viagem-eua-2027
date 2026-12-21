@@ -25,7 +25,8 @@ Uma Progressive Web App (PWA) interativa para um road trip de **33 dias** pelos 
 
 No iPhone Duo, o Roteiro usa duas colunas quando há espaço. Se uma atividade
 ficar sem par no fim de um período, ela ocupa a largura inteira, inclusive ao
-esconder as atividades concluídas.
+esconder as atividades concluídas. Em paisagem, foto, seletor de dias e mapa
+vão até as bordas; os controles permanecem protegidos pela área segura do iOS.
 
 **Android (Chrome):**
 1. Abra o site

@@ -41,6 +41,8 @@ button, a, input, select, textarea, [role="button"], [role="tab"] { touch-action
     --border-semi: rgba(255,255,255,0.1);
     --radius: 20px;
     --radius-sm: 14px;
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --tab-height: calc(72px + var(--safe-bottom));
@@ -1105,8 +1107,8 @@ body.is-offline { padding-top: calc(var(--safe-top) + 28px); }
 /* Landscape safe areas */
 @media (orientation: landscape) {
     body {
-        padding-left: env(safe-area-inset-left, 0px);
-        padding-right: env(safe-area-inset-right, 0px);
+        padding-left: var(--safe-left);
+        padding-right: var(--safe-right);
     }
 }
 
@@ -2093,4 +2095,54 @@ details[open] > .day-notes-summary::before { content: '▾ '; }
     .hero-subtitle, .hero-progress-label { display: none; }
     .sheet-photo { height: 140px; }
     .legend.open .legend-body { max-height: 140px; overflow-y: auto; }
+}
+
+/* Keep safe-area content insets while letting native-style surfaces reach the screen edges. */
+@media (orientation: landscape) {
+    #sec-home.active, #sec-map.active { contain: style; }
+
+    #sec-home .hero,
+    #sec-home .day-selector,
+    #sec-map #map {
+        width: calc(100% + var(--safe-left) + var(--safe-right));
+        max-width: none;
+        margin-left: calc(-1 * var(--safe-left));
+        margin-right: calc(-1 * var(--safe-right));
+    }
+
+    #sec-home .hero-overlay {
+        padding-left: calc(20px + var(--safe-left));
+        padding-right: calc(20px + var(--safe-right));
+    }
+
+    #sec-home .day-selector {
+        padding-left: calc(20px + var(--safe-left));
+        padding-right: calc(20px + var(--safe-right));
+        -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--safe-left) + 20px), black calc(100% - var(--safe-right) - 20px), transparent calc(100% - var(--safe-right)));
+        mask-image: linear-gradient(to right, transparent, black calc(var(--safe-left) + 20px), black calc(100% - var(--safe-right) - 20px), transparent calc(100% - var(--safe-right)));
+    }
+
+    #sec-home .hero::before,
+    #sec-home .hero::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: rgba(5,5,8,0.35);
+    }
+
+    #sec-home .hero::before {
+        left: 0;
+        width: var(--safe-left);
+    }
+
+    #sec-home .hero::after {
+        right: 0;
+        width: var(--safe-right);
+    }
+
+    #sec-map #map .leaflet-left { left: var(--safe-left); }
+    #sec-map #map .leaflet-right { right: var(--safe-right); }
 }
