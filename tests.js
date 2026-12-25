@@ -1262,6 +1262,37 @@ test('Olympic tem folga e Alcatraz fica no dia inteiro em San Francisco', () => 
     assert(dayPhotos[24].includes('alcatraz'), 'Foto de Alcatraz no dia correto');
 });
 
+test('road trip exibe horários em ordem, sem rótulos genéricos no lugar de horas', () => {
+    for (const day of days.slice(4, 32)) {
+        const times = day.items.map(i => i.time.replace(/^~/, ''));
+        times.forEach((time, i) => {
+            assert(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time), `Dia ${day.day}: '${time}' não é horário`);
+            assert(i === 0 || times[i - 1] <= time, `Dia ${day.day}: '${time}' fora de ordem`);
+        });
+    }
+});
+
+test('mirantes de Bryce e alternativas de LA têm fotos próprias disponíveis offline', () => {
+    const { findPhoto, webpSrc, webpSrc400 } = vm.runInNewContext(photosJs + '\n;({findPhoto, webpSrc, webpSrc400})');
+    const stops = [
+        [11, 'Sunset Point', 'sunset_point_bryce'],
+        [11, 'Sunrise Point', 'sunrise_point_bryce'],
+        [21, 'Face Rock State Scenic Viewpoint', 'face_rock_bandon'],
+        [32, 'California Science Center', 'california_science_center'],
+        [32, 'Getty Center', 'getty_center']
+    ];
+    for (const [day, name, photoName] of stops) {
+        const item = days[day - 1].items.find(i => i.text.includes(`<strong>${name}</strong>`));
+        assert(item, `Dia ${day}: falta cartão de ${name}`);
+        const photo = findPhoto(item.text);
+        assertEqual(photo, `img/activities/${photoName}.jpg`, name);
+        assert(swJs.includes(`'./${photo}'`), `${name} ausente no inventário offline`);
+        for (const file of [photo, webpSrc(photo), webpSrc400(photo)]) {
+            assert(fs.existsSync(path.join(BASE, file)), `Foto ausente: ${file}`);
+        }
+    }
+});
+
 test('dias dos parques estão alinhados com o roteiro', () => {
     const expected = {
         'Sequoia': [29],

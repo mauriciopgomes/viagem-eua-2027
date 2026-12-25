@@ -140,6 +140,8 @@ python3 -m http.server 8000
 node tests.js
 ```
 
+Ao inserir ou reordenar atividades em um dia já publicado, mantenha os índices persistidos de checklist e favoritos. Use `stateIndex` para preservar o índice anterior de um cartão movido e atribua um índice ainda não usado às atividades novas.
+
 ## 🔄 Sincronização com Google Sheets
 
 ### Setup (one-time):
@@ -243,6 +245,15 @@ NYC ✈️ LAX → Las Vegas → Zion → Bryce Canyon
 ```
 
 Veja a [programação atualizada dia a dia](./roteiro-alternativo.md). Notas, favoritos e checklists do roteiro anterior são preservados, mas só voltam a aparecer automaticamente nos dias que não mudaram (1–4 e 33).
+
+### Créditos das fotos adicionadas ao roteiro
+
+- [Sunset Point em Bryce](https://commons.wikimedia.org/wiki/File:Bryce_Amphitheater_from_Sunset_Point_2019.jpg) — Taewangkorea, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [Face Rock em Bandon](https://commons.wikimedia.org/wiki/File:Face_Rock_(Bandon,_Oregon).jpg) — Visitor7, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [California Science Center](https://commons.wikimedia.org/wiki/File:California_Science_Center.jpg) — Richard Kim, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [Getty Center](https://commons.wikimedia.org/wiki/File:Inner_Courtyard_of_Getty_Museum.jpg) — Freier Denker, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+As versões locais foram redimensionadas e/ou convertidas para WebP e mantêm as licenças indicadas.
 
 ## 📜 Licença
 

@@ -344,18 +344,18 @@ const days = [
                 "type": "drive"
             },
             {
-                "time": "Após desembarque",
-                "text": "🚗 Retirar o Tesla e seguir pela I-15 rumo a <strong>Las Vegas</strong>",
+                "time": "~14:30",
+                "text": "🚗 Depois das malas, retirar o <strong>Tesla Model Y</strong> (ou equivalente). Conferir a bateria e inserir o hotel de Las Vegas no navegador antes de pegar a I-15",
                 "type": "drive"
             },
             {
-                "time": "Na estrada",
-                "text": "⚡ Programar recarga pelo navegador; <strong>Barstow</strong> é uma opção no caminho",
+                "time": "~17:00",
+                "text": "⚡ <strong>Supercharger Barstow</strong>, se indicado pelo Tesla. Aproveitar a recarga para banheiro, lanche e uma pausa",
                 "type": "charge"
             },
             {
-                "time": "À noite",
-                "text": "🏨 Check-in em <strong>Las Vegas</strong> — primeira de quatro noites",
+                "time": "~20:30",
+                "text": "🏨 Check-in em <strong>Las Vegas</strong> — primeira de quatro noites. Jantar perto do hotel apenas se ainda tiver disposição",
                 "type": ""
             }
         ],
@@ -376,29 +376,36 @@ const days = [
         "region": "nv",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~09:30",
                 "text": "☕ Café sem pressa",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🛌 Tempo livre para descansar no hotel",
+                "time": "~10:30",
+                "text": "🛌 Manhã livre no hotel para descansar do voo e da estrada",
                 "type": ""
             },
             {
-                "time": "Almoço",
+                "time": "~12:30",
                 "text": "🍽️ Almoço perto da hospedagem",
                 "type": "food"
             },
             {
-                "time": "Fim da tarde",
-                "text": "🚶 Caminhada pela <strong>Las Vegas Strip</strong>",
+                "time": "~16:00",
+                "text": "🚶 <strong>Las Vegas Strip</strong> a pé: escolher só um trecho, do calçadão do LINQ até as fontes, sem atravessar toda a avenida",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🍽️ Jantar sem compromisso de horário",
-                "type": "food"
+                "time": "~17:30",
+                "text": "⛲ <strong>Bellagio Fountains</strong> — show gratuito de água e luz na Strip. Conferir a sessão no dia; vento forte pode cancelar",
+                "type": "highlight",
+                "stateIndex": 5
+            },
+            {
+                "time": "~19:00",
+                "text": "🍽️ Jantar sem reserva ou volta ao hotel se o cansaço bater",
+                "type": "food",
+                "stateIndex": 4
             }
         ]
     },
@@ -411,35 +418,61 @@ const days = [
         "region": "nv",
         "items": [
             {
-                "time": "Manhã",
-                "text": "🥪 Café e preparar água e lanche se for pegar estrada",
+                "time": "~07:15",
+                "text": "🥪 Se escolher o bate-volta: café cedo e mochila com água, almoço e corta-vento",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "⚡ Conferir autonomia de ida e volta e recarga em <strong>Pahrump</strong>",
-                "type": "charge"
+                "time": "~08:00",
+                "text": "🚗 Se for a <strong>Death Valley</strong>, sair de Vegas pela NV-160 com margem de bateria para o retorno",
+                "type": "drive",
+                "stateIndex": 2
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Se for ao parque, seguir de <strong>Las Vegas</strong> para <strong>Death Valley</strong>",
-                "type": "drive"
+                "time": "~09:10",
+                "text": "⚡ <strong>Pahrump</strong> — validar a recarga e a autonomia de ida e volta antes de seguir para o parque",
+                "type": "charge",
+                "stateIndex": 1
             },
             {
-                "time": "No parque",
-                "text": "🏜️ Mirantes de <strong>Zabriskie Point</strong> e <strong>Badwater Basin</strong>, conforme os acessos",
-                "type": ""
+                "time": "~10:45",
+                "text": "🏜️ <strong>Zabriskie Point</strong> — subida curta do estacionamento até o mirante das montanhas listradas",
+                "type": "highlight"
             },
             {
-                "time": "Tarde",
-                "text": "🚗 Voltar para Vegas com margem de bateria e de luz",
-                "type": "drive"
+                "time": "~11:45",
+                "text": "🧂 <strong>Badwater Basin</strong> — salinas a 86 m abaixo do nível do mar. Caminhada curta, só com acesso liberado",
+                "type": "highlight",
+                "stateIndex": 6
             },
             {
-                "time": "Noite",
-                "text": "🍽️ Jantar em <strong>Las Vegas</strong>",
-                "type": "food"
+                "time": "~12:45",
+                "text": "🥪 Almoço de mochila antes de sair da área de Furnace Creek",
+                "type": "food",
+                "stateIndex": 7
+            },
+            {
+                "time": "~13:30",
+                "text": "🎨 <strong>Artist's Palette</strong> — parada extra nas colinas coloridas só se Artist's Drive estiver aberta e der tempo",
+                "type": "",
+                "stateIndex": 8
+            },
+            {
+                "time": "~14:30",
+                "text": "🚗 Começar a volta para Vegas com luz. Recarregar novamente em Pahrump se o navegador indicar",
+                "type": "drive",
+                "stateIndex": 4
+            },
+            {
+                "time": "~19:00",
+                "text": "🍽️ Jantar casual em Vegas; <strong>Raising Cane's</strong> é uma opção rápida",
+                "type": "food",
+                "stateIndex": 5
             }
+        ],
+        "tips": [
+            "🛣️ Conferir a CA-190, Badwater Road e Artist's Drive no NPS antes de sair; chuvas podem fechar acessos mesmo no inverno.",
+            "⚡ Não contar com recarga rápida dentro de Death Valley. Se não houver margem para voltar, ficar em Vegas."
         ],
         "chargeStops": [
             {
@@ -459,34 +492,43 @@ const days = [
         "region": "nv",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~09:00",
                 "text": "☕ Café com calma",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🎰 Se fez Death Valley, deixar o dia inteiro livre em <strong>Las Vegas</strong>",
+                "time": "~10:00",
+                "text": "🎰 Opção 1 — dia livre em Vegas. Se fez Death Valley, manter o carro parado: descansar ou passear a pé pela Strip",
                 "type": ""
             },
             {
-                "time": "Manhã alternativa",
-                "text": "🚗 Se não fez Death Valley, pode escolher um bate-volta a <strong>Valley of Fire</strong>",
+                "time": "~10:00",
+                "text": "🚗 Opção 2 — <strong>Valley of Fire</strong>, só se não fez Death Valley. Sair pela I-15 e conferir qual entrada está aberta",
                 "type": "drive"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Almoço ou lanche, conforme a escolha do dia",
-                "type": "food"
+                "time": "~11:30",
+                "text": "🔥 Só no bate-volta: <strong>Elephant Rock</strong> — formação de arenito perto da entrada leste; usar a área de estacionamento sinalizada",
+                "type": "",
+                "stateIndex": 6
             },
             {
-                "time": "À tarde",
-                "text": "🌅 Se for a Valley of Fire, escolher poucos mirantes e voltar ainda com luz",
-                "type": ""
+                "time": "~12:30",
+                "text": "🥪 Almoço em Vegas ou piquenique no parque; levar água e lanche se for de carro",
+                "type": "food",
+                "stateIndex": 3
             },
             {
-                "time": "À noite",
-                "text": "🧳 Última noite em Vegas; preparar a saída para <strong>Springdale</strong>",
-                "type": ""
+                "time": "~13:30",
+                "text": "🥾 Só no bate-volta: escolher <strong>Fire Wave</strong> OU <strong>White Domes</strong>, conforme acessos e disposição. Voltar a Vegas ainda com luz",
+                "type": "",
+                "stateIndex": 4
+            },
+            {
+                "time": "~19:30",
+                "text": "🧳 Última noite em Vegas; deixar as malas prontas para Springdale",
+                "type": "",
+                "stateIndex": 5
             }
         ]
     },
@@ -499,33 +541,33 @@ const days = [
         "region": "ut",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:30",
                 "text": "☕ Café e check-out em Las Vegas",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir pela I-15 rumo a <strong>Springdale</strong>",
+                "time": "~09:30",
+                "text": "🚗 Sair de Vegas (hora de Nevada) pela I-15; atravessar o Virgin River Gorge no Arizona antes de entrar em Utah",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Se precisar, recarregar em <strong>St. George</strong>",
+                "time": "~12:30",
+                "text": "⚡ <strong>St. George</strong> (hora de Utah) — pausa para almoço e recarga se necessário, antes da UT-9",
                 "type": "charge"
             },
             {
-                "time": "Tarde",
+                "time": "~15:00",
                 "text": "🏨 Check-in em <strong>Springdale</strong> — duas noites",
                 "type": ""
             },
             {
-                "time": "Fim da tarde",
-                "text": "🚶 Caminhada pelo centrinho ou trecho da <strong>Pa’rus Trail</strong>, se der tempo",
+                "time": "~16:00",
+                "text": "🚶 Se sobrar luz, caminhar um trecho plano da <strong>Pa'rus Trail</strong> junto ao Virgin River. Se chegar tarde, só dar uma volta pelo centrinho",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🍽️ Jantar perto da hospedagem",
+                "time": "~18:30",
+                "text": "🍽️ Jantar sugerido: <strong>Oscar's Cafe</strong>, mexicano casual em Springdale. Conferir o horário de inverno",
                 "type": "food"
             }
         ],
@@ -546,33 +588,33 @@ const days = [
         "region": "ut",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café em Springdale",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "ℹ️ Conferir o acesso ao canyon e as trilhas abertas no parque",
+                "time": "~09:00",
+                "text": "ℹ️ Conferir acesso à Zion Canyon Scenic Drive. Se o shuttle estiver operando, pegar no Visitor Center até Temple of Sinawava; sem shuttle, confirmar acesso e estacionamento",
                 "type": ""
             },
             {
-                "time": "Manhã",
-                "text": "🥾 <strong>Riverside Walk</strong> como passeio principal, se aberto",
+                "time": "~10:00",
+                "text": "🥾 <strong>Riverside Walk</strong> — cerca de 3,5 km ida e volta junto ao rio, até a entrada dos Narrows. Voltar pelo mesmo caminho; sem entrar na água",
                 "type": "highlight"
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço ou piquenique, conforme o clima",
+                "time": "~12:30",
+                "text": "🍽️ Piquenique se o tempo estiver bom ou almoço no <strong>Zion Canyon Brew Pub</strong>, perto da entrada",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🏞️ <strong>Watchman Trail</strong> como opção, sem compromisso",
+                "time": "~14:00",
+                "text": "🏞️ <strong>Watchman Trail</strong> (opcional) — subida ao mirante de Springdale, cerca de 5 km ida e volta. Pular se houver gelo ou se preferir descansar",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🛌 Segunda noite em Springdale, sem trocar de hotel",
+                "time": "~18:00",
+                "text": "🛌 Jantar perto do hotel e segunda noite em Springdale, sem trocar de base",
                 "type": ""
             }
         ]
@@ -586,34 +628,50 @@ const days = [
         "region": "ut",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:30",
                 "text": "☕ Café e check-out em Springdale",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir pela UT-9 se o acesso estiver aberto",
+                "time": "~09:30",
+                "text": "🚗 Seguir pela UT-9 e pelo túnel Zion–Mount Carmel se estiverem abertos; daí pegar a US-89 e a UT-12",
                 "type": "drive"
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço simples antes dos mirantes",
-                "type": "food"
+                "time": "~11:30",
+                "text": "📸 <strong>Red Canyon</strong> — já no caminho pela UT-12, foto dos arcos de arenito só se houver recuo seguro e tempo",
+                "type": "",
+                "stateIndex": 6
             },
             {
-                "time": "Tarde",
-                "text": "🏔️ Priorizar <strong>Sunset Point</strong> e <strong>Sunrise Point</strong>, se acessíveis",
-                "type": ""
+                "time": "~12:30",
+                "text": "🍽️ Almoço simples ou lanche antes dos mirantes; não depender de restaurantes sazonais do parque",
+                "type": "food",
+                "stateIndex": 2
             },
             {
-                "time": "Fim da tarde",
-                "text": "🏨 Pernoite em <strong>Bryce Canyon City</strong> ou <strong>Tropic</strong>",
-                "type": ""
+                "time": "~13:30",
+                "text": "🏔️ <strong>Sunset Point</strong> — vista de cima do anfiteatro e das agulhas de rocha. Ficar na borda se houver gelo",
+                "type": "",
+                "stateIndex": 3
             },
             {
-                "time": "Noite",
-                "text": "🧳 Deixar tudo pronto para sair cedo rumo a Idaho",
-                "type": ""
+                "time": "~14:15",
+                "text": "📸 <strong>Sunrise Point</strong> — segundo ângulo do anfiteatro. Só ligar os mirantes a pé se esse trecho da Rim Trail estiver em boas condições",
+                "type": "",
+                "stateIndex": 7
+            },
+            {
+                "time": "~16:00",
+                "text": "🏨 Check-in em <strong>Bryce Canyon City</strong> ou <strong>Tropic</strong>; jantar cedo e, se o céu estiver limpo, olhar as estrelas perto da base",
+                "type": "",
+                "stateIndex": 4
+            },
+            {
+                "time": "~19:30",
+                "text": "🧳 Arrumar as malas e conferir o tempo para a saída cedo rumo a Idaho",
+                "type": "",
+                "stateIndex": 5
             }
         ]
     },
@@ -626,33 +684,33 @@ const days = [
         "region": "ut",
         "items": [
             {
-                "time": "Cedo",
-                "text": "☕ Café, check-out e conferir estradas antes de sair",
+                "time": "~07:00",
+                "text": "☕ Café, check-out e checagem da I-15 e I-84 antes de sair",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir pela I-15, sem parada no centro de <strong>Salt Lake City</strong>",
+                "time": "~07:45",
+                "text": "🚗 Voltar à US-89 e entrar na I-15 rumo ao norte; atravessar a região metropolitana de Salt Lake sem ir ao centro",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Planejar recargas no navegador; <strong>Salt Lake City</strong> só se fizer sentido para a autonomia",
+                "time": "~11:30",
+                "text": "⚡ Janela para a primeira recarga; usar a estação mais conveniente na I-15 conforme o navegador, sem precisar parar em Salt Lake City",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Pausa para almoço e descanso sem esticar o dia",
+                "time": "~12:15",
+                "text": "🥪 Almoço e pausa antes da divisa com Idaho; combinar com a recarga se possível",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🚗 Seguir pela I-84 até <strong>Burley</strong>",
+                "time": "~14:00",
+                "text": "🚗 Seguir pela I-84 até <strong>Burley</strong>. Se o frio reduzir a autonomia, programar outra recarga sem esperar a bateria baixar demais",
                 "type": "drive"
             },
             {
-                "time": "Chegada",
-                "text": "🏨 Check-in e descanso em Burley",
+                "time": "~17:30",
+                "text": "🏨 Check-in em Burley, jantar perto do hotel e preparar a carga para a I-84 no dia seguinte",
                 "type": ""
             }
         ],
@@ -670,7 +728,7 @@ const days = [
         ]
     },
     {
-        "photo": "img/activities/columbia_river_gorge.jpg",
+        "photo": "img/activities/boise_river.jpg",
         "shortLoc": "Arlington",
         "location": "Burley → Arlington, Oregon",
         "route": "I-84 e Blue Mountains — 2 de 3 🚗",
@@ -678,33 +736,33 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Cedo",
-                "text": "☕ Café e check-out em Burley",
+                "time": "~07:00",
+                "text": "☕ Café e check-out em Burley (hora de Idaho). Conferir vento, neve e eventuais bloqueios na I-84",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir pela I-84; sem desvio para Twin Falls",
+                "time": "~07:45",
+                "text": "🚗 Pegar a I-84 pelo corredor de Boise e Ontario; sem desvio para Twin Falls",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Validar recarga em <strong>Baker City</strong> ou <strong>Pendleton</strong>",
+                "time": "~12:00",
+                "text": "⚡ Checar recarga em <strong>Baker City</strong> (hora do Pacífico) antes das Blue Mountains. Se o navegador indicar, carregar mais cedo na I-84",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Pausa para almoço e descanso, conforme o andamento da viagem",
+                "time": "~12:30",
+                "text": "🥪 Almoço e pausa, de preferência junto à recarga, sem sair da I-84",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🚗 Continuar pela I-84 até <strong>Arlington</strong>",
+                "time": "~14:30",
+                "text": "🚗 Passar por <strong>Pendleton</strong>; pausa curta ou recarga se precisar. Continuar pela I-84 até Arlington",
                 "type": "drive"
             },
             {
-                "time": "Chegada",
-                "text": "🏨 Check-in em Arlington; noite sem programação",
+                "time": "~16:30",
+                "text": "🏨 Check-in em Arlington (hora do Pacífico). Levar comida como reserva para não depender de chegar com restaurante aberto",
                 "type": ""
             }
         ],
@@ -730,33 +788,33 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Cedo",
+                "time": "~07:00",
                 "text": "☕ Café e check-out em Arlington",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir pela I-84 no <strong>Columbia River Gorge</strong>, depois I-205 e I-5",
+                "time": "~07:45",
+                "text": "🚗 I-84 pelo <strong>Columbia River Gorge</strong>. A vista do rio é da estrada; seguir pela I-205 e I-5 sem parada turística",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Validar recarga em <strong>Hood River</strong>, <strong>Centralia</strong> ou <strong>Aberdeen</strong>",
+                "time": "~10:45",
+                "text": "⚡ Janela de recarga entre <strong>Hood River</strong> e <strong>Centralia</strong>; confirmar no Tesla. Reavaliar a carga em Aberdeen para o trecho até Forks",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Pausa para almoço e descanso",
+                "time": "~12:30",
+                "text": "🥪 Pausa para almoço e descanso no corredor da I-5/US-12, conforme a recarga e o andamento",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🚗 US-12 para Aberdeen e US-101 até <strong>Forks</strong>, sem desvio para Olympia",
+                "time": "~14:00",
+                "text": "🚗 US-12 até Aberdeen, depois US-101 rumo a <strong>Forks</strong>. Sem desvio para Olympia",
                 "type": "drive"
             },
             {
-                "time": "Chegada",
-                "text": "🏨 Check-in em Forks — quatro noites",
+                "time": "~17:30",
+                "text": "🏨 Check-in em Forks — quatro noites. Se estiver aberto, jantar no Pacific Pizza & Pasta; sem passeio na chegada",
                 "type": ""
             }
         ],
@@ -787,34 +845,43 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café em Forks",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "ℹ️ Conferir as condições da estrada para <strong>Hoh Rain Forest</strong>",
+                "time": "~08:45",
+                "text": "🚗 <strong>Hoh Rain Forest</strong>: checar Upper Hoh Road antes de sair. Reservar cerca de uma hora de viagem até o início das trilhas",
                 "type": ""
             },
             {
-                "time": "Manhã",
-                "text": "🌿 <strong>Hall of Mosses</strong>, se a região estiver acessível",
+                "time": "~09:45",
+                "text": "🌿 <strong>Hall of Mosses</strong> — volta de 1,3 km por árvores cobertas de musgo. Separar uns 45 min para caminhar e fotografar sem pressa",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Piquenique ou almoço em Forks",
-                "type": "food"
+                "time": "~10:45",
+                "text": "🌲 <strong>Spruce Nature Trail</strong> (opcional) — volta de 1,9 km, passando por árvores antigas e pelo Hoh River. Pular se estiver chovendo forte",
+                "type": "",
+                "stateIndex": 6
             },
             {
-                "time": "Tarde",
-                "text": "🌲 Se o acesso ao Hoh estiver fechado, considerar <strong>Lake Crescent</strong> e <strong>Marymere Falls</strong>",
-                "type": ""
+                "time": "~12:30",
+                "text": "🥪 Piquenique de mochila ou voltar para almoçar em Forks",
+                "type": "food",
+                "stateIndex": 3
             },
             {
-                "time": "Fim da tarde",
-                "text": "🛌 Voltar a Forks com calma",
-                "type": ""
+                "time": "~13:30",
+                "text": "💧 Plano B, só se não for ao Hoh: <strong>Marymere Falls</strong>, saindo de Lake Crescent pela trilha de cerca de 3 km ida e volta, se estiver aberta",
+                "type": "",
+                "stateIndex": 4
+            },
+            {
+                "time": "~16:30",
+                "text": "🛌 Voltar a Forks com luz e trocar as roupas molhadas. Noite livre",
+                "type": "",
+                "stateIndex": 5
             }
         ]
     },
@@ -827,28 +894,28 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
-                "text": "☕ Café e conferir previsão e marés",
+                "time": "~08:30",
+                "text": "☕ Café e checagem das marés e do aviso de ondas. A janela segura vale mais que o horário sugerido",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🌊 Escolher <strong>Ruby Beach</strong> ou <strong>Rialto Beach</strong>",
+                "time": "~10:00",
+                "text": "🌊 Praia principal sugerida: <strong>Ruby Beach</strong>. Descer do estacionamento para ver as formações rochosas; com ressaca, ficar no alto",
                 "type": ""
             },
             {
-                "time": "Almoço",
+                "time": "~12:30",
                 "text": "🥪 Almoço ou piquenique conforme o clima",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "📸 Segunda praia só se houver tempo e acesso seguro",
+                "time": "~14:30",
+                "text": "📸 <strong>Rialto Beach</strong> — alternativa a Ruby Beach ou segunda parada se sobrar luz e a maré estiver boa. Fotografar os troncos e rochedos sem se aproximar das ondas",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🛌 Voltar a Forks; manter o próximo dia flexível",
+                "time": "~17:00",
+                "text": "🛌 Voltar a Forks antes de escurecer e manter o dia seguinte livre",
                 "type": ""
             }
         ]
@@ -862,27 +929,27 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~09:30",
                 "text": "☕ Café sem pressa em Forks",
                 "type": "food"
             },
             {
-                "time": "Manhã",
+                "time": "~10:30",
                 "text": "🛌 Descanso ou tempo livre perto do hotel",
                 "type": ""
             },
             {
-                "time": "Almoço",
+                "time": "~12:30",
                 "text": "🍽️ Almoço sem horário fixo",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🌲 Se quiser sair, escolher uma parada curta ou visita que o clima impediu",
+                "time": "~14:00",
+                "text": "🌲 Só se quiser sair: parada curta à margem de <strong>Lake Crescent</strong> (Barnes Point), ou recuperar um passeio que o clima impediu, sem encaixar os dois",
                 "type": ""
             },
             {
-                "time": "Noite",
+                "time": "~19:00",
                 "text": "🧳 Preparar a saída para a costa do Oregon",
                 "type": ""
             }
@@ -897,33 +964,33 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~07:45",
                 "text": "☕ Café e check-out em Forks",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Descer pela US-101 rumo a <strong>Astoria</strong>",
+                "time": "~08:30",
+                "text": "🚗 Descer pela US-101 costeira; cruzar o Columbia pela <strong>Astoria-Megler Bridge</strong> para entrar no Oregon",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Avaliar recarga em <strong>Aberdeen</strong>",
+                "time": "~10:30",
+                "text": "⚡ <strong>Aberdeen</strong> para uma pausa e recarga se indicada pelo navegador",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço ou caminhada curta em Astoria",
+                "time": "~13:00",
+                "text": "🍽️ Almoço em <strong>Astoria</strong> perto do rio; se estiver seco, dar uma volta pelo Riverwalk junto aos antigos píeres",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🚗 Seguir a <strong>Cannon Beach</strong> para duas noites",
+                "time": "~14:30",
+                "text": "🚗 Seguir pela US-101 via Seaside até <strong>Cannon Beach</strong>, a próxima base por duas noites",
                 "type": "drive"
             },
             {
-                "time": "Fim da tarde",
-                "text": "🏨 Check-in e passeio leve se houver luz",
+                "time": "~15:30",
+                "text": "🏨 Check-in. Se tiver luz e não estiver ventando demais, caminhar na praia perto do hotel; o passeio principal fica para amanhã",
                 "type": ""
             }
         ],
@@ -944,27 +1011,27 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~09:00",
                 "text": "☕ Café no centrinho",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🏖️ Ver <strong>Haystack Rock</strong> com atenção à maré",
+                "time": "~10:00",
+                "text": "🏖️ <strong>Haystack Rock</strong> — caminhar pela areia para fotografar o rochedo. Se quiser ver as poças de maré, ajustar o passeio à maré baixa sem subir nas rochas",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço em Cannon Beach",
+                "time": "~12:30",
+                "text": "🍽️ Almoço sugerido: <strong>Ecola Seafood Restaurant & Market</strong>, para peixe ou sopa de mariscos, se aberto",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🌲 <strong>Ecola State Park</strong> se o acesso estiver aberto e der vontade",
+                "time": "~14:30",
+                "text": "🌲 Opcional: <strong>Ecola State Park</strong>, se aberto, para ver a costa do mirante de Ecola Point. Não precisa descer até a praia",
                 "type": ""
             },
             {
-                "time": "Noite",
+                "time": "~18:30",
                 "text": "🛌 Descanso na mesma hospedagem",
                 "type": ""
             }
@@ -979,34 +1046,41 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café e check-out",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Descer pela US-101",
+                "time": "~08:45",
+                "text": "🚗 Descer pela US-101 costeira via Tillamook; não é preciso parar em cada mirante",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Avaliar recarga em <strong>Lincoln City</strong> ou na chegada a <strong>Coos Bay</strong>",
+                "time": "~11:00",
+                "text": "⚡ <strong>Supercharger Lincoln City</strong> se o navegador indicar; caso contrário, reavaliar na chegada a Coos Bay",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Pausa para almoço na estrada",
+                "time": "~12:30",
+                "text": "🥪 Almoço em <strong>Newport</strong>, antes do trecho de mirantes. Se sobrar tempo, comer perto da baía",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🌅 <strong>Heceta Head</strong> ou <strong>Cape Perpetua</strong>, conforme o clima",
+                "time": "~14:00",
+                "text": "🌅 Opção 1 — <strong>Heceta Head</strong>: se aberto e sem chuva forte, caminhar cerca de 800 m de subida até o farol (ida)",
                 "type": ""
             },
             {
-                "time": "Fim da tarde",
-                "text": "🏨 Pernoite em Coos Bay",
-                "type": ""
+                "time": "~14:00",
+                "text": "🌊 Opção 2 — <strong>Cape Perpetua</strong>: parar no centro de visitantes ou em um mirante sinalizado. Escolher no lugar de Heceta, não somar os dois",
+                "type": "",
+                "stateIndex": 6
+            },
+            {
+                "time": "~17:00",
+                "text": "🏨 Check-in em <strong>Coos Bay</strong>; pausa e jantar perto do hotel depois da US-101",
+                "type": "",
+                "stateIndex": 5
             }
         ],
         "chargeStops": [
@@ -1031,39 +1105,39 @@ const days = [
         "region": "pnw",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:15",
                 "text": "☕ Café e check-out em Coos Bay",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir pela US-101 com parada breve em <strong>Bandon</strong> se houver tempo",
+                "time": "~09:30",
+                "text": "🚗 <strong>Face Rock State Scenic Viewpoint</strong>, em Bandon: parada curta para fotografar a praia sem descer à areia, se houver tempo",
                 "type": "drive"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Almoço ou lanche na estrada",
+                "time": "~12:00",
+                "text": "🥪 Pausa para almoço em <strong>Gold Beach</strong>; comprar água antes do trecho de mirantes",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🌊 Um mirante do <strong>Samuel H. Boardman Scenic Corridor</strong>, se o acesso estiver bom",
+                "time": "~13:30",
+                "text": "🌊 <strong>Natural Bridges</strong>, no corredor Samuel H. Boardman: fotografar os arcos do mirante sinalizado, sem descer por atalhos nos penhascos. Se o acesso estiver ruim, seguir viagem",
                 "type": ""
             },
             {
-                "time": "Fim da tarde",
-                "text": "🚗 Seguir a <strong>Crescent City</strong> antes de escurecer, se possível",
+                "time": "~14:45",
+                "text": "🚗 Passar por Brookings e cruzar a divisa da Califórnia na US-101. Oregon e Califórnia têm a mesma hora neste trecho",
                 "type": "drive"
             },
             {
-                "time": "Chegada",
-                "text": "🏨 Pernoite em Crescent City",
+                "time": "~16:00",
+                "text": "🏨 Check-in em <strong>Crescent City</strong>; se ainda houver luz, ver o Battery Point Lighthouse da margem. Não tentar cruzar a passagem na maré subindo",
                 "type": ""
             }
         ]
     },
     {
-        "photo": "img/activities/fern_canyon.jpg",
+        "photo": "img/activities/stout_memorial_grove.jpg",
         "shortLoc": "Redwood",
         "location": "Crescent City → Redwood → Eureka / Arcata",
         "route": "Sequoias costeiras sem pressa 🌲",
@@ -1071,34 +1145,42 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café e check-out em Crescent City",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🌲 Passeio curto em <strong>Jedediah Smith</strong>, conforme acesso",
+                "time": "~09:00",
+                "text": "🌲 <strong>Stout Memorial Grove</strong>, em Jedediah Smith: volta fácil de cerca de 800 m entre as sequoias. Se Howland Hill Road não estiver em boas condições, fazer Simpson-Reed Trail em vez do bosque",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Almoço ou piquenique",
+                "time": "~12:00",
+                "text": "🥪 Piquenique de mochila ou almoço simples no trajeto pela US-101, conforme o tempo",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🥾 Escolher <strong>Prairie Creek</strong> ou <strong>Lady Bird Johnson Grove</strong> se sobrar tempo",
+                "time": "~13:30",
+                "text": "🥾 Extra 1 — <strong>Prairie Creek</strong>: escolher Big Tree Wayside e um trecho curto a pé entre as árvores, se tiver tempo",
                 "type": ""
             },
             {
-                "time": "Fim da tarde",
+                "time": "~13:30",
+                "text": "🌿 Extra 2 — <strong>Lady Bird Johnson Grove</strong>: volta de cerca de 2 km pela floresta, no lugar de Prairie Creek. Pular se o acesso não estiver bom",
+                "type": "",
+                "stateIndex": 6
+            },
+            {
+                "time": "~15:15",
                 "text": "🚗 Continuar pela US-101 até <strong>Eureka</strong> ou <strong>Arcata</strong>",
-                "type": "drive"
+                "type": "drive",
+                "stateIndex": 4
             },
             {
-                "time": "Chegada",
-                "text": "🏨 Pernoite em Eureka / Arcata",
-                "type": ""
+                "time": "~16:30",
+                "text": "🏨 Check-in em Eureka/Arcata. Se ficar em Eureka, jantar no Lost Coast Brewery & Cafe é uma opção; não precisa sair de Arcata só para isso",
+                "type": "",
+                "stateIndex": 5
             }
         ]
     },
@@ -1111,34 +1193,47 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~07:45",
                 "text": "☕ Café e check-out",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Descer pela US-101 rumo à baía",
+                "time": "~08:30",
+                "text": "🚗 Descer pela US-101 rumo à baía, sem desvio pela CA-1. Deixar margem para o trânsito de sexta na chegada",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Avaliar recarga em <strong>Leggett</strong> ou outra parada indicada no navegador",
+                "time": "~11:00",
+                "text": "⚡ Janela para recarga em <strong>Leggett</strong> ou onde o navegador indicar ao longo da US-101",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Pausa para almoço durante o deslocamento",
+                "time": "~12:30",
+                "text": "🍽️ Pausa para almoço em Ukiah ou junto à recarga, conforme o andamento",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🌉 Se houver luz e visibilidade, parar num mirante do lado de Marin e cruzar a <strong>Golden Gate Bridge</strong>",
+                "time": "~15:30",
+                "text": "🌉 <strong>Battery Spencer</strong> (Marin) se houver luz, visibilidade e vaga. Se não, cruzar direto para San Francisco",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🏨 Check-in; escolher Chinatown, Nintendo em Union Square ou jantar em North Beach",
-                "type": ""
+                "time": "~17:00",
+                "text": "🏨 Check-in por duas noites. Deixar as malas no hotel antes de sair a pé",
+                "type": "",
+                "stateIndex": 6
+            },
+            {
+                "time": "~18:00",
+                "text": "🏮 <strong>Chinatown de SF</strong> a pé, pelo Dragon's Gate e pela Grant Avenue. Escolher só uma saída nesta noite",
+                "type": "",
+                "stateIndex": 5
+            },
+            {
+                "time": "~18:00",
+                "text": "🍕 Alternativa: jantar em <strong>North Beach</strong>; Tony's Pizza Napoletana é uma opção se a espera estiver curta. Se seu foco for a Nintendo em Union Square, deixar Chinatown e a pizza para outra vez",
+                "type": "food",
+                "stateIndex": 7
             }
         ],
         "chargeStops": [
@@ -1158,29 +1253,45 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
-                "text": "☕ Café antes de ir ao Pier 33",
+                "time": "~08:00",
+                "text": "☕ Café e saída para o Embarcadero; ajustar ao ferry que conseguir reservar",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🛥️ <strong>Alcatraz</strong> — ferry do Pier 33, ilha e audioguia da prisão; separar cerca de três horas",
-                "type": "highlight"
+                "time": "~09:00",
+                "text": "🎟️ Chegar ao <strong>Pier 33</strong> 30 min antes do horário reservado. Conferir passagem e levar corta-vento para o ferry",
+                "type": "",
+                "stateIndex": 5
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço junto ao waterfront",
-                "type": "food"
+                "time": "~09:30",
+                "text": "🛥️ <strong>Alcatraz</strong> — exemplo de horário (não reservado) para o Day Tour. Separar cerca de 3 h para ferry, subida até a prisão, audioguia em português e volta ao Pier 33",
+                "type": "highlight",
+                "stateIndex": 1
             },
             {
-                "time": "Tarde",
-                "text": "🦭 Caminhar até <strong>Pier 39</strong> e <strong>Fisherman’s Wharf</strong>",
-                "type": ""
+                "time": "~12:45",
+                "text": "🦭 Na volta do ferry, seguir pelo calçadão até o <strong>Pier 39</strong> para ver os leões-marinhos nas plataformas do lado oeste",
+                "type": "",
+                "stateIndex": 3
             },
             {
-                "time": "Fim da tarde",
-                "text": "🌉 Mirante da <strong>Golden Gate</strong> se ficou faltando; Lombard Street ou Ferry Building só como extra",
-                "type": ""
+                "time": "~13:15",
+                "text": "🍽️ Almoço no waterfront: <strong>Boudin Bakery</strong> para sopa de mariscos no pão, ou lanche perto do píer",
+                "type": "food",
+                "stateIndex": 2
+            },
+            {
+                "time": "~14:45",
+                "text": "⚓ <strong>Fisherman's Wharf</strong> — seguir a pé pela Jefferson Street até os barcos. Parar para café ou encerrar aqui se já estiver cansado",
+                "type": "",
+                "stateIndex": 6
+            },
+            {
+                "time": "~16:00",
+                "text": "🌉 Extra: <strong>Golden Gate Overlook</strong>, no Presidio, se o mirante ficou faltando e houver boa visibilidade. Se já viu a ponte, escolher Lombard Street ou Ferry Building, ou ficar livre",
+                "type": "",
+                "stateIndex": 4
             }
         ]
     },
@@ -1193,33 +1304,33 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café e check-out em San Francisco",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir para <strong>Yosemite</strong> pelo lado oeste",
+                "time": "~08:45",
+                "text": "🚗 Cruzar a baía e o Central Valley rumo a <strong>Yosemite</strong>. Usar CA-120 ou CA-140 conforme a hospedagem e as estradas abertas",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Conferir recarga e requisitos de tração antes de entrar na serra",
+                "time": "~11:00",
+                "text": "⚡ Conferir recarga em <strong>Manteca</strong> ou outra estação do lado oeste antes da serra. Validar as regras de tração do parque e da locadora",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Pausa para almoço no caminho",
+                "time": "~12:30",
+                "text": "🥪 Almoço antes de entrar no parque. Mariposa é opção se for pela CA-140; pela CA-120, parar quando for conveniente",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🏨 Check-in na região do vale ou em El Portal — três noites",
+                "time": "~15:30",
+                "text": "🏨 Check-in na região do vale ou em <strong>El Portal</strong> — três noites. Deixar o resto do dia para descansar",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🌦️ Conferir qual dos próximos dias tem as melhores condições para o vale",
+                "time": "~18:30",
+                "text": "🌦️ Conferir qual dos dois dias tem melhor previsão e acesso ao vale; se o melhor for o feriado, antecipar o passeio principal",
                 "type": ""
             }
         ]
@@ -1233,27 +1344,27 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~09:00",
                 "text": "☕ Café sem pressa",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🌦️ Conferir o tempo, exigência de correntes e condições das trilhas",
+                "time": "~10:00",
+                "text": "🌦️ Conferir nuvens sobre o vale, exigência de correntes e gelo nas trilhas. Se for o melhor dia, trocar com o passeio principal",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Almoço perto da base ou no vale",
+                "time": "~12:30",
+                "text": "🥪 Almoço perto da hospedagem ou em <strong>Yosemite Village</strong> se já estiver no vale",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🏞️ Caminhada curta no vale, neve ou descanso; sem desvio obrigatório",
+                "time": "~14:00",
+                "text": "🏞️ Se mantiver o dia flexível, escolher só uma caminhada: <strong>Sentinel Bridge</strong> para ver o Half Dome sobre o rio, se estiver aberto, ou descanso na base",
                 "type": ""
             },
             {
-                "time": "Noite",
+                "time": "~18:30",
                 "text": "🛌 Dormir na mesma base",
                 "type": ""
             }
@@ -1268,29 +1379,36 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café antes de sair para o vale",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🏔️ <strong>El Capitan Meadow</strong>, conforme acesso e visibilidade",
+                "time": "~09:30",
+                "text": "🏔️ <strong>El Capitan Meadow</strong> — fotografar o paredão da área permitida junto à estrada. Ficar fora do prado",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Almoço ou piquenique no vale",
+                "time": "~12:00",
+                "text": "🥪 Piquenique se o tempo estiver bom ou almoço em <strong>Yosemite Village</strong>; aproveitar para checar acessos no centro de visitantes",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "💧 <strong>Lower Yosemite Fall</strong> ou <strong>Tunnel View</strong>, conforme as condições",
+                "time": "~13:15",
+                "text": "💧 <strong>Lower Yosemite Fall</strong> — circuito de 1,6 km, cerca de 30 min. Pode ter gelo perto da ponte; fazer só o trecho que estiver seguro",
                 "type": ""
             },
             {
-                "time": "Fim da tarde",
-                "text": "❄️ Se o vale já foi bem aproveitado na véspera, descansar ou repetir um passeio curto com calma",
-                "type": ""
+                "time": "~15:15",
+                "text": "📸 <strong>Tunnel View</strong> — desvio pela CA-41 para ver o vale e o Half Dome. Mirante junto ao estacionamento, sem trilha; pular se o acesso fechar ou as nuvens taparem a vista",
+                "type": "",
+                "stateIndex": 5
+            },
+            {
+                "time": "~16:30",
+                "text": "❄️ Voltar à hospedagem com luz. Se já fez o passeio na véspera, deixar o dia todo livre ou repetir só o trecho favorito",
+                "type": "",
+                "stateIndex": 4
             }
         ]
     },
@@ -1303,33 +1421,33 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~07:45",
                 "text": "☕ Café e check-out",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Descer pelo lado oeste rumo a <strong>Three Rivers</strong>",
+                "time": "~08:30",
+                "text": "🚗 Descer pelo lado oeste rumo a <strong>Three Rivers</strong>. Se a CA-180 estiver ruim, seguir direto pelo vale central sem desvio ao parque",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Avaliar recarga em <strong>Fresno</strong> ou <strong>Visalia</strong>",
+                "time": "~11:30",
+                "text": "⚡ <strong>Fresno</strong> antes do desvio pela CA-180, ou <strong>Visalia</strong> se seguir direto. Sair da estação com folga para a subida ao parque no dia seguinte",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Pausa para almoço no caminho",
+                "time": "~12:15",
+                "text": "🥪 Almoço junto à recarga ou na estrada; levar algo para comer se subir pela CA-180",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🌲 Desvio para <strong>Grant Grove</strong> apenas com estrada aberta e tempo de sobra",
+                "time": "~14:00",
+                "text": "🌲 Opcional: <strong>Grant Grove</strong> via CA-180 para ver a General Grant Tree na trilha de cerca de 0,5 km. Voltar pela CA-180; só subir com acesso aberto e janela de luz suficiente",
                 "type": ""
             },
             {
-                "time": "Chegada",
-                "text": "🏨 Check-in em <strong>Three Rivers</strong> — duas noites",
+                "time": "~17:30",
+                "text": "🏨 Check-in em <strong>Three Rivers</strong> — duas noites. Chegada mais cedo se pular Grant Grove; jantar e conferir as condições para amanhã",
                 "type": ""
             }
         ],
@@ -1355,29 +1473,39 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
-                "text": "☕ Café e conferir estradas antes de subir",
+                "time": "~08:00",
+                "text": "☕ Café e conferência de neve, tração e estacionamento antes da subida; separar água, lanche e calçado aderente",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🌲 <strong>General Sherman Tree</strong>, se a área estiver acessível",
-                "type": "highlight"
+                "time": "~08:45",
+                "text": "🚗 Subir pela entrada de Ash Mountain e pela <strong>Generals Highway</strong> rumo a Giant Forest. Reservar tempo extra para curvas e condições de inverno",
+                "type": "drive",
+                "stateIndex": 5
             },
             {
-                "time": "Almoço",
-                "text": "🥪 Levar lanche ou almoçar conforme as condições",
-                "type": "food"
+                "time": "~10:30",
+                "text": "🌲 <strong>General Sherman Tree</strong> — ver a maior árvore do mundo em volume de tronco. Usar o acesso e estacionamento indicados pelo parque no dia",
+                "type": "highlight",
+                "stateIndex": 1
             },
             {
-                "time": "Tarde",
-                "text": "🥾 Trecho curto do <strong>Congress Trail</strong>, se a trilha estiver boa",
-                "type": ""
+                "time": "~12:30",
+                "text": "🥪 Pausa para lanche de mochila. Não depender de restaurante aberto na parte alta",
+                "type": "food",
+                "stateIndex": 2
             },
             {
-                "time": "Fim da tarde",
-                "text": "🛌 Voltar a Three Rivers com margem de luz",
-                "type": ""
+                "time": "~13:15",
+                "text": "🥾 <strong>Congress Trail</strong> — trecho opcional entre sequoias saindo da área da Sherman. Fazer ida e volta curta e pular se houver gelo; não precisa completar o circuito",
+                "type": "",
+                "stateIndex": 3
+            },
+            {
+                "time": "~15:00",
+                "text": "🛌 Começar a descida de volta a Three Rivers com margem de luz. Jantar perto da hospedagem; The Gateway Restaurant é uma opção se estiver aberto",
+                "type": "",
+                "stateIndex": 4
             }
         ]
     },
@@ -1390,33 +1518,33 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~08:00",
                 "text": "☕ Café e check-out em Three Rivers",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🚗 Seguir rumo a <strong>Los Angeles</strong>",
+                "time": "~09:00",
+                "text": "🚗 Descer pela CA-198 e seguir pela CA-99 via Bakersfield, depois I-5 rumo a <strong>Los Angeles</strong>. Conferir o trecho de Grapevine antes da saída",
                 "type": "drive"
             },
             {
-                "time": "No caminho",
-                "text": "⚡ Avaliar recarga em <strong>Visalia</strong> e planejar as próximas etapas pelo navegador",
+                "time": "~10:00",
+                "text": "⚡ <strong>Visalia</strong> para recarga se necessário, ou seguir para a estação indicada pelo navegador ao longo do caminho",
                 "type": "charge"
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Pausa para almoço conforme o deslocamento",
+                "time": "~12:00",
+                "text": "🍽️ Almoço na estrada, na altura de Bakersfield ou junto à recarga conforme o andamento",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🏨 Check-in em LA — três noites",
+                "time": "~15:00",
+                "text": "🏨 Check-in em Los Angeles — três noites. Deixar folga para o trânsito de sexta",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🚶 Caminhada curta ou jantar perto da hospedagem",
+                "time": "~18:30",
+                "text": "🚶 Caminhada curta no bairro ou jantar perto do hotel. O litoral fica para amanhã",
                 "type": ""
             }
         ],
@@ -1437,28 +1565,28 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
+                "time": "~09:00",
                 "text": "☕ Café perto da hospedagem",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🌴 Caminhar em <strong>Santa Monica</strong>",
+                "time": "~10:00",
+                "text": "🌴 <strong>Santa Monica Pier</strong> — caminhar até a placa da Route 66 e ver o Pacific Park. Se quiser mais um trecho a pé, seguir pelo calçadão ou pelo Palisades Park",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço na região da praia",
+                "time": "~12:30",
+                "text": "🍽️ Almoço perto do píer. Dá para escolher um lugar na Ocean Ave ou caminhar até a Third Street Promenade",
                 "type": "food"
             },
             {
-                "time": "Tarde",
-                "text": "🏖️ <strong>Venice</strong> se der vontade, sem compromisso",
+                "time": "~14:30",
+                "text": "🏖️ Opcional: <strong>Venice Beach</strong>, pelo Ocean Front Walk, para ver os grafites, o skatepark e a orla. Se preferir, ficar em Santa Monica",
                 "type": ""
             },
             {
-                "time": "Noite",
-                "text": "🛌 Voltar com calma ao hotel",
+                "time": "~17:00",
+                "text": "🛌 Voltar ao hotel ou ficar mais um pouco na praia se o tempo estiver bom; jantar sem reserva",
                 "type": ""
             }
         ]
@@ -1472,29 +1600,38 @@ const days = [
         "region": "ca",
         "items": [
             {
-                "time": "Manhã",
-                "text": "☕ Café e conferir o horário da atração escolhida",
+                "time": "~08:45",
+                "text": "☕ Café e saída de acordo com o horário da atração escolhida. Fazer só uma das duas opções da manhã",
                 "type": "food"
             },
             {
-                "time": "Manhã",
-                "text": "🔬 Escolher <strong>California Science Center</strong> ou <strong>Getty Center</strong>",
+                "time": "~10:00",
+                "text": "🔬 Opção 1 — <strong>California Science Center</strong>: explorar as galerias de ciência e Ecosystems. Para ver o Endeavour no Samuel Oschin Air and Space Center, verificar e reservar horário",
                 "type": ""
             },
             {
-                "time": "Almoço",
-                "text": "🍽️ Almoço perto da atração",
-                "type": "food"
+                "time": "~10:00",
+                "text": "🎨 Opção 2 — <strong>Getty Center</strong>: tram até o museu, jardim central e galerias abertas. Entrada gratuita com horário reservado; confirmar quais pavilhões estarão abertos",
+                "type": "",
+                "stateIndex": 5
             },
             {
-                "time": "Fim da tarde",
-                "text": "🌇 <strong>Griffith Observatory</strong> apenas se der vontade e as condições ajudarem",
-                "type": ""
+                "time": "~13:00",
+                "text": "🍽️ Almoço perto da atração escolhida, sem atravessar a cidade só para comer",
+                "type": "food",
+                "stateIndex": 2
             },
             {
-                "time": "Noite",
-                "text": "🧳 Organizar malas e devolução do carro para a manhã seguinte",
-                "type": ""
+                "time": "~16:30",
+                "text": "🌇 Extra: <strong>Griffith Observatory</strong> para ver a cidade e o letreiro de Hollywood. Só ir se der vontade e o céu estiver limpo; deixar folga para trânsito e estacionamento",
+                "type": "",
+                "stateIndex": 3
+            },
+            {
+                "time": "~19:30",
+                "text": "🧳 Organizar malas, documentos e devolução do carro para a manhã do voo",
+                "type": "",
+                "stateIndex": 4
             }
         ]
     },

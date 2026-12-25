@@ -188,9 +188,19 @@ var SyncEngine = {
                 // Store every version, but never paint an inactive key into
                 // the visible day solely because its day/item numbers match.
                 var state = parseItineraryStateKey(key);
-                if (!state || key !== state.kind + '-' + itineraryStateId(state.day, state.item)) return;
+                if (!state) return;
                 var dayNum = state.day;
-                var itemId = dayNum + '-' + state.item;
+                var itemId;
+                if (state.kind === 'note') {
+                    if (key !== 'note-' + itineraryStateId(dayNum)) return;
+                } else {
+                    var day = days[dayNum - 1];
+                    var idx = day ? day.items.findIndex(function(_, i) {
+                        return key === state.kind + '-' + itineraryStateId(dayNum, i);
+                    }) : -1;
+                    if (idx < 0) return;
+                    itemId = dayNum + '-' + idx;
+                }
                 var val = entry.v;
                 if (state.kind === 'check') {
                     var checkSel = '[data-action-check="' + itemId + '"]';

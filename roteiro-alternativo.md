@@ -50,6 +50,8 @@ A subida de Bryce a Forks agora ocupa três dias de estrada, com duas noites no 
 
 ## Dia a dia
 
+As tabelas abaixo resumem o trajeto. No app, os cartões detalham as paradas em ordem de visita: `~` indica um horário local sugerido, não uma reserva. Alternativas na mesma faixa de horário são escolhas, não compromissos acumulados.
+
 ### Nova York — trecho fixo
 
 | Dia | Data | Programa |

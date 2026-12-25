@@ -431,7 +431,10 @@ function renderSidebar() {
 // onto numeric DOM IDs. Days 1–4 and 33 still share their original keys.
 function itineraryStateId(dayNum, itemIdx) {
     var scope = dayNum >= 5 && dayNum <= 32 ? 'routev2-' : '';
-    return scope + dayNum + (itemIdx === undefined ? '' : '-' + itemIdx);
+    if (itemIdx === undefined) return scope + dayNum;
+    // The persisted index can differ from the card's position in the day's schedule.
+    var stateIndex = days[dayNum - 1]?.items[itemIdx]?.stateIndex ?? itemIdx;
+    return scope + dayNum + '-' + stateIndex;
 }
 
 function parseItineraryStateKey(key) {

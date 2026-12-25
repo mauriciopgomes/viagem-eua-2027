@@ -262,6 +262,7 @@ function createStateApp(storage = createMocks().localStorage) {
     for (const file of ['app.js', 'sync.js']) {
         vm.runInContext(fs.readFileSync(file, 'utf8'), app, { filename: file });
     }
+    app.days = vm.runInNewContext(fs.readFileSync('data.js', 'utf8') + '\n;days');
     return { app, storage, elements, selectors, element };
 }
 
@@ -616,6 +617,31 @@ async function runTests() {
         assertEqual(card.classes.has('item-done'), true);
         assertEqual(storage.getItem('note-32'), 'legado atualizado');
         assertEqual(storage.getItem('_ts_note-32'), '500');
+    });
+
+    test('Cartão movido de Alcatraz mantém marcas da v223 e o novo Pier 33 tem chave própria', () => {
+        const { app, storage, selectors, element } = createStateApp();
+        const [pier, alcatraz] = vm.runInContext(`['Pier 33', 'Alcatraz'].map(name =>
+            days[23].items.findIndex(item => item.text.includes('<strong>' + name + '</strong>')))`, app);
+        assert(pier !== -1 && alcatraz !== -1, 'Os cartões devem permanecer separados');
+
+        storage.setItem('check-routev2-24-1', '1');
+        assertEqual(app.isChecked(24, alcatraz), true);
+        assertEqual(app.isChecked(24, pier), false);
+
+        const pierFav = element();
+        const alcatrazFav = element();
+        selectors.set(`[data-action-fav="24-${pier}"]`, pierFav);
+        selectors.set(`[data-action-fav="24-${alcatraz}"]`, alcatrazFav);
+        app.SyncEngine.mergeRemote({ 'fav-routev2-24-1': { v: '1', ts: 100 } });
+        assertEqual(alcatrazFav.attrs['aria-pressed'], 'true');
+        assertEqual(pierFav.classes.has('action-fav-active'), false);
+
+        app.toggleCheck(24, pier, { stopPropagation() {} });
+        assertEqual(app.isChecked(24, pier), true);
+        const [queued] = JSON.parse(storage.getItem('syncQueue'));
+        assert(queued.key !== 'check-routev2-24-1', 'Novo cartão não deve usar a chave de Alcatraz');
+        assertEqual(storage.getItem('check-routev2-24-1'), '1');
     });
 
     test('Backup restaura as duas versões sem remapear chaves legadas', () => {

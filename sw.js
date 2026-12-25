@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viagem-eua-2027-v223';
+const CACHE_NAME = 'viagem-eua-2027-v224';
 const TILE_CACHE = 'viagem-tiles-v2';
 
 // Critical assets — must succeed for install
@@ -328,13 +328,17 @@ const ASSETS_TO_CACHE = [
   './img/activities/zumwalt_meadow.jpg',
   // New route photos
   './img/activities/alcatraz.jpg',
+  './img/activities/california_science_center.jpg',
   './img/activities/citadel_outlets.jpg',
   './img/activities/elephant_seal_vista_point.jpg',
+  './img/activities/face_rock_bandon.jpg',
+  './img/activities/getty_center.jpg',
   './img/activities/hearst_castle.jpg',
   './img/activities/hollywood_walk_of_fame.jpg',
   './img/activities/point_mugu.jpg',
   './img/activities/santa_barbara.jpg',
   './img/activities/stearns_wharf.jpg',
+  './img/activities/sunset_point_bryce.jpg',
   './img/activities/tcl_chinese_theatre.jpg',
   './img/activities/the_grove_la.jpg',
   // Roadside stops
