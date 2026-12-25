@@ -4,6 +4,7 @@
 // ============================================================
 
 const fs = require('fs');
+const vm = require('node:vm');
 
 // ==================== TEST FRAMEWORK ====================
 let passed = 0, failed = 0, total = 0;
@@ -217,6 +218,51 @@ function createSyncEngine(mocks) {
         }
     };
     return SE;
+}
+
+// Load the production scripts without running browser startup events/timers.
+// These scenarios are about the key contract, independent of itinerary content.
+function createStateApp(storage = createMocks().localStorage) {
+    const noop = () => {};
+    const elements = new Map();
+    const selectors = new Map();
+    const element = (value = '') => {
+        const classes = new Set();
+        return {
+            value, style: {}, attrs: {}, classes,
+            addEventListener: noop, click: noop, scrollHeight: 24,
+            setAttribute(name, val) { this.attrs[name] = val; },
+            classList: {
+                toggle: (name, on) => on ? classes.add(name) : classes.delete(name),
+                add: (name) => classes.add(name),
+                remove: (name) => classes.delete(name)
+            }
+        };
+    };
+    ['daySelector', 'dayContainer', 'sheet', 'sheetOverlay', 'offlineBar', 'btnExportData']
+        .forEach(id => elements.set(id, element()));
+    const app = vm.createContext({
+        days: [], parks: [], superchargers: [], TRIP_START: 0, location: { hash: '' },
+        localStorage: storage, navigator: { onLine: false },
+        window: { addEventListener: noop },
+        document: {
+            addEventListener: noop, body: element(), createElement: () => element(),
+            getElementById: id => elements.get(id) || null,
+            querySelector: selector => selectors.get(selector) || null
+        },
+        console: { warn: noop },
+        setTimeout: noop, clearTimeout: noop, setInterval: noop, requestAnimationFrame: noop,
+        FileReader: class { readAsText(text) { this.onload({ target: { result: text } }); } },
+        Blob: class { constructor(parts) { this.parts = parts; } },
+        URL: {
+            createObjectURL(blob) { app.backup = blob.parts.join(''); return 'blob:test'; },
+            revokeObjectURL: noop
+        }
+    });
+    for (const file of ['app.js', 'sync.js']) {
+        vm.runInContext(fs.readFileSync(file, 'utf8'), app, { filename: file });
+    }
+    return { app, storage, elements, selectors, element };
 }
 
 // ==================== TESTS ====================
@@ -493,19 +539,167 @@ async function runTests() {
         assert(pullMatch[1].includes('await this.push()'), 'pull should push pending items');
     });
 
-    test('index.html: toggleCheck chama SyncEngine.track', () => {
-        const html = fs.readFileSync('index.html', 'utf8') + '\n' + fs.readFileSync('app.js', 'utf8') + '\n' + fs.readFileSync('sync.js', 'utf8');
-        assert(html.includes("SyncEngine.track('check-'"), 'toggleCheck patch should call SyncEngine.track for checks');
+    test('Estado local: dias 5–32 não herdam dados; dias 1–4 e 33 mantêm as chaves', () => {
+        const { app, storage } = createStateApp();
+        for (let day = 1; day <= 33; day++) {
+            const unchanged = day <= 4 || day === 33;
+            storage.setItem(`check-${day}-0`, '1');
+            storage.setItem(`fav-${day}-0`, '1');
+            storage.setItem(`note-${day}`, 'original');
+            assertEqual(app.isChecked(day, 0), unchanged, `check D${day}`);
+            assertEqual(app.isFav(day, 0), unchanged, `fav D${day}`);
+            assertEqual(app.loadDayNote(day), unchanged ? 'original' : '', `note D${day}`);
+        }
     });
 
-    test('index.html: toggleFav chama SyncEngine.track', () => {
-        const html = fs.readFileSync('index.html', 'utf8') + '\n' + fs.readFileSync('app.js', 'utf8') + '\n' + fs.readFileSync('sync.js', 'utf8');
-        assert(html.includes("SyncEngine.track('fav-'"), 'toggleFav patch should call SyncEngine.track for favs');
+    test('Edições gravam e enfileiram a mesma chave, sem modificar o estado anterior', () => {
+        const { app, storage, elements, element } = createStateApp();
+        storage.setItem('check-5-0', '1');
+        storage.setItem('fav-5-0', '1');
+        storage.setItem('note-5', 'original');
+        const event = { stopPropagation() {} };
+        const expected = { 'check-routev2-5-0': '1', 'fav-routev2-5-0': '1', 'note-routev2-5': '',
+            'check-33-0': '1', 'fav-33-0': '1', 'note-33': 'compartilhada' };
+        elements.set('daynote-5', element(''));
+        elements.set('daynote-33', element('compartilhada'));
+        for (const day of [5, 33]) {
+            app.toggleCheck(day, 0, event);
+            app.toggleFav(day, 0, event);
+            app.saveDayNote(day);
+        }
+        app.saveDayNote(32); // No rendered textarea: must not enqueue a null edit.
+        const queued = JSON.parse(storage.getItem('syncQueue'));
+        assertEqual(queued.length, Object.keys(expected).length);
+        for (const { key, value, ts } of queued) {
+            assertEqual(value, expected[key], key);
+            assertEqual(storage.getItem(key), expected[key], key);
+            assertEqual(storage.getItem(`_ts_${key}`), String(ts), `timestamp ${key}`);
+        }
+        assertEqual(storage.getItem('check-5-0'), '1');
+        assertEqual(storage.getItem('fav-5-0'), '1');
+        assertEqual(storage.getItem('note-5'), 'original');
     });
 
-    test('index.html: saveDayNote chama SyncEngine.track', () => {
-        const html = fs.readFileSync('index.html', 'utf8') + '\n' + fs.readFileSync('app.js', 'utf8') + '\n' + fs.readFileSync('sync.js', 'utf8');
-        assert(html.includes("SyncEngine.track('note-'"), 'saveDayNote patch should call SyncEngine.track for notes');
+    test('Merge misto preserva estado antigo sem atualizar UI nova; timestamps são por chave', () => {
+        const { app, storage, elements, selectors, element } = createStateApp();
+        const note = element();
+        const fav = element();
+        const check = element();
+        const card = element();
+        check.closest = () => card;
+        const sharedNote = element();
+        elements.set('daynote-32', note);
+        elements.set('daynote-4', sharedNote);
+        selectors.set('[data-action-check="32-0"]', check);
+        selectors.set('[data-action-fav="32-0"]', fav);
+        const merge = entries => app.SyncEngine.mergeRemote(Object.fromEntries(
+            entries.map(([key, v, ts]) => [key, { v, ts }])
+        ));
+        merge([
+            ['check-32-0', '1', 400], ['fav-32-0', '1', 400], ['note-32', 'legado', 400],
+            ['note-4', 'compartilhada', 100], ['note-routev2-4', 'inativa', 200]
+        ]);
+        assertEqual(note.value, '');
+        assertEqual(check.classes.has('action-done'), false);
+        assertEqual(fav.classes.has('action-fav-active'), false);
+        assertEqual(sharedNote.value, 'compartilhada');
+        merge([
+            ['check-routev2-32-0', '1', 100], ['fav-routev2-32-0', '1', 100],
+            ['note-routev2-32', 'nova', 100], ['check-32-0', '0', 500], ['fav-32-0', '0', 500],
+            ['note-32', 'legado atualizado', 500]
+        ]);
+        merge([['note-routev2-32', 'mesmo timestamp', 100], ['fav-routev2-32-0', '0', 99]]);
+        assertEqual(note.value, 'nova');
+        assertEqual(app.loadDayNote(32), 'nova');
+        assertEqual(check.attrs['aria-pressed'], 'true');
+        assertEqual(fav.classes.has('action-fav-active'), true);
+        assertEqual(card.classes.has('item-done'), true);
+        assertEqual(storage.getItem('note-32'), 'legado atualizado');
+        assertEqual(storage.getItem('_ts_note-32'), '500');
+    });
+
+    test('Backup restaura as duas versões sem remapear chaves legadas', () => {
+        const source = createStateApp();
+        const target = createStateApp();
+        for (const kind of ['check', 'fav', 'note']) {
+            const suffix = kind === 'note' ? '' : '-0';
+            source.storage.setItem(`${kind}-5${suffix}`, 'old');
+            source.storage.setItem(`${kind}-routev2-5${suffix}`, 'new');
+        }
+        source.storage.setItem('note-33', 'shared');
+        source.app.exportUserData();
+        target.app.importUserData({ target: { files: [source.app.backup] } });
+        for (const [key, value] of Object.entries(source.storage._store)) {
+            assertEqual(target.storage.getItem(key), value, key);
+        }
+        target.app.importUserData({ target: { files: ['{"version":1,"notes":{"note-5":"legacy backup"}}'] } });
+        assertEqual(target.app.loadDayNote(5), 'new');
+        assertEqual(target.storage.getItem('note-5'), 'legacy backup');
+    });
+
+    await testAsync('Push mantém chaves legadas já na fila e envia edições novas separadamente', async () => {
+        const storage = createMocks().localStorage;
+        const legacy = { key: 'note-5', value: 'anotação antiga pendente', ts: 100 };
+        storage.setItem('syncQueue', JSON.stringify([legacy]));
+        const { app, elements, element } = createStateApp(storage);
+        elements.set('daynote-5', element('anotação nova'));
+        app.saveDayNote(5);
+        let sent;
+        app.fetch = async (url, opts) => {
+            assert(url.includes('on_conflict=device_id,key'));
+            sent = JSON.parse(opts.body);
+            return { ok: true };
+        };
+        await app.SyncEngine.push();
+        assertEqual(sent.length, 2);
+        assertEqual(sent[0].key, legacy.key);
+        assertEqual(sent[0].value, legacy.value);
+        assertEqual(sent[0].ts, legacy.ts);
+        assertEqual(sent[1].key, 'note-routev2-5');
+        assertEqual(sent[1].value, 'anotação nova');
+        assertEqual(sent[0].device_id, sent[1].device_id);
+    });
+
+    test('Google Apps Script mantém chaves legadas e novas como registros separados', () => {
+        const rows = [['key', 'value', 'timestamp'], ['note-5', 'antiga', 300]];
+        const sheet = {
+            getDataRange: () => ({ getValues: () => rows }),
+            getLastRow: () => rows.length,
+            appendRow: row => rows.push(row),
+            getRange: (row, column) => ({ setValue: value => { rows[row - 1][column - 1] = value; } })
+        };
+        const context = vm.createContext({
+            LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+            SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }) },
+            ContentService: { MimeType: { JSON: 'json' }, createTextOutput: text => ({ setMimeType: () => text }) }
+        });
+        vm.runInContext(fs.readFileSync('google-apps-script.js', 'utf8'), context);
+        const result = JSON.parse(context.doPost({ postData: { contents: JSON.stringify({ changes: [
+            { key: 'note-routev2-5', value: 'nova', ts: 100 },
+            { key: 'note-5', value: 'legado mais recente', ts: 400 }
+        ] }) } }));
+        assertEqual(rows.length, 3);
+        assertEqual(result.data['note-routev2-5'].v, 'nova');
+        assertEqual(result.data['note-5'].v, 'legado mais recente');
+    });
+
+    await testAsync('Pull real pagina quando o histórico ocupa a primeira página', async () => {
+        const { app, storage } = createStateApp();
+        const urls = [];
+        app.fetch = async url => {
+            urls.push(url);
+            const rows = urls.length === 1
+                ? Array.from({ length: 500 }, (_, i) => ({ key: `check-5-${i + 100}`, value: '1', ts: 100 }))
+                : [{ key: 'note-routev2-5', value: 'outro dispositivo', ts: 100 }];
+            return { ok: true, json: async () => rows };
+        };
+        await app.SyncEngine.pull();
+        assertEqual(urls.length, 2);
+        assert(urls[0].includes('order=key.asc&limit=500'));
+        assert(urls[1].includes('&key=gt.check-5-599'));
+        assertEqual(storage.getItem('check-5-100'), '1');
+        assertEqual(app.isChecked(5, 100), false);
+        assertEqual(app.loadDayNote(5), 'outro dispositivo');
     });
 
     test('index.html: SW não faz window.location.reload() automático', () => {

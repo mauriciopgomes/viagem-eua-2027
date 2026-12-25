@@ -146,17 +146,22 @@ var SyncEngine = {
         this.syncing = true;
         this.updateUI('syncing');
         try {
-            var resp = await fetch(
-                this.supabaseUrl + '/rest/v1/user_data?device_id=eq.' + encodeURIComponent(this.deviceId) + '&select=key,value,ts',
-                { headers: this._headers() }
-            );
-            if (!resp.ok) throw new Error('HTTP ' + resp.status);
-            var rows = await resp.json();
-            // Convert array of {key, value, ts} to object format for mergeRemote
-            var remote = {};
-            rows.forEach(function(r) {
-                remote[r.key] = { v: r.value, ts: r.ts };
-            });
+            // Both route versions share the table; a single response can hit
+            // the server row cap before it reaches all active keys.
+            var pageSize = 500;
+            var url = this.supabaseUrl + '/rest/v1/user_data?device_id=eq.' + encodeURIComponent(this.deviceId) +
+                '&select=key,value,ts&order=key.asc&limit=' + pageSize;
+            var remote = Object.create(null);
+            var rows, cursor = '';
+            do {
+                var resp = await fetch(url + cursor, { headers: this._headers() });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                rows = await resp.json();
+                rows.forEach(function(r) {
+                    remote[r.key] = { v: r.value, ts: r.ts };
+                });
+                if (rows.length === pageSize) cursor = '&key=gt.' + encodeURIComponent(rows[rows.length - 1].key);
+            } while (rows.length === pageSize);
             this.mergeRemote(remote);
             this.updateUI('synced');
         } catch(e) {
@@ -180,32 +185,37 @@ var SyncEngine = {
             if (remoteTs > localTs) {
                 localStorage.setItem(key, entry.v);
                 localStorage.setItem('_ts_' + key, remoteTs);
+                // Store every version, but never paint an inactive key into
+                // the visible day solely because its day/item numbers match.
+                var state = parseItineraryStateKey(key);
+                if (!state || key !== state.kind + '-' + itineraryStateId(state.day, state.item)) return;
+                var dayNum = state.day;
+                var itemId = dayNum + '-' + state.item;
                 var val = entry.v;
-                if (key.startsWith('check-')) {
-                    var parts = key.replace('check-', '').split('-');
-                    var checkSel = '[data-action-check="' + CSS.escape(parts[0]) + '-' + CSS.escape(parts[1]) + '"]';
+                if (state.kind === 'check') {
+                    var checkSel = '[data-action-check="' + itemId + '"]';
                     var actionBtn = document.querySelector(checkSel);
                     if (actionBtn) {
                         actionBtn.classList.toggle('action-done', val === '1');
+                        actionBtn.setAttribute('aria-pressed', String(val === '1'));
                         var card = actionBtn.closest('.activity-card');
                         if (card) card.classList.toggle('item-done', val === '1');
                     }
-                    dominated = true;
-                } else if (key.startsWith('fav-')) {
-                    var parts2 = key.replace('fav-', '').split('-');
-                    var favSel = '[data-action-fav="' + CSS.escape(parts2[0]) + '-' + CSS.escape(parts2[1]) + '"]';
+                } else if (state.kind === 'fav') {
+                    var favSel = '[data-action-fav="' + itemId + '"]';
                     var favBtn = document.querySelector(favSel);
-                    if (favBtn) favBtn.classList.toggle('action-fav-active', val === '1');
-                    dominated = true;
-                } else if (key.startsWith('note-')) {
-                    var dayNum = key.replace('note-', '');
+                    if (favBtn) {
+                        favBtn.classList.toggle('action-fav-active', val === '1');
+                        favBtn.setAttribute('aria-pressed', String(val === '1'));
+                    }
+                } else {
                     var noteEl = document.getElementById('daynote-' + dayNum);
                     if (noteEl && noteEl.value !== val) {
                         noteEl.value = val || '';
                         autoResizeTextarea(noteEl);
                     }
-                    dominated = true;
                 }
+                dominated = true;
             }
         });
         if (dominated) updateTripStats();
@@ -283,18 +293,20 @@ function haptic(style) {
     toggleCheck = function(d, i, e) {
         origCheck(d, i, e);
         haptic('light');
-        SyncEngine.track('check-' + d + '-' + i, localStorage.getItem('check-' + d + '-' + i));
+        var id = itineraryStateId(d, i);
+        SyncEngine.track('check-' + id, localStorage.getItem('check-' + id));
     };
     var origFav = toggleFav;
     toggleFav = function(d, i, e) {
         origFav(d, i, e);
         haptic('light');
-        SyncEngine.track('fav-' + d + '-' + i, localStorage.getItem('fav-' + d + '-' + i));
+        var id = itineraryStateId(d, i);
+        SyncEngine.track('fav-' + id, localStorage.getItem('fav-' + id));
     };
     var origNote = saveDayNote;
     saveDayNote = function(dayNum) {
-        origNote(dayNum);
-        SyncEngine.track('note-' + dayNum, localStorage.getItem('note-' + dayNum));
+        var value = origNote(dayNum);
+        if (value !== undefined) SyncEngine.track('note-' + itineraryStateId(dayNum), value);
     };
 })();
 

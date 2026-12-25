@@ -1,5 +1,7 @@
 # 🛣️ Rotas — Road Trip EUA 2027
 
+> Versão histórica. Veja as [rotas e bases atuais](./roteiro-alternativo.md).
+
 > NYC → LAX → SF → Redwood → Costa Oregon → Cannon Beach → Rainier → Olympic
 > → The Dalles → Twin Falls → Moab → Bryce → Zion → Page → Grand Canyon → Vegas
 > → Sequoia → Yosemite → Carmel → Big Sur → LA

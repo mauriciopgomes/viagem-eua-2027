@@ -1,8 +1,7 @@
 // ==================== TRIP DATA ====================
 // Roteiro — Viagem EUA 2027
-// NYC → LAX → Sequoia → Yosemite → SF → Eureka → Redwood → Costa Oregon
-// → Forks → Olympic → Pendleton → Twin Falls → Moab → Arches → Canyonlands
-// → Capitol Reef → Bryce → Zion → Page → Grand Canyon → Vegas → Death Valley → LA
+// NYC → LAX → Las Vegas → Zion → Bryce → Burley → Arlington → Olympic
+// → Costa do Oregon → Redwood → San Francisco → Yosemite → Sequoia → LA
 //
 // Para REORDENAR dias: mova os objetos dentro do array `days`.
 // initDays() recalcula automaticamente: número, data, dia da semana, dayPhotos e superchargers.
@@ -317,1453 +316,263 @@ const days = [
         "title": "Dia 4 — Dom, 24/01"
     },
     {
-        "photo": "img/activities/three_rivers_ca.jpg",
-        "shortLoc": "Sequoia",
-        "chargeStops": [
-            {
-                "name": "Visalia, CA",
-                "leg": "LAX → Three Rivers",
-                "critical": true,
-                "note": "Carregar 100% — Three Rivers/Sequoia não têm Supercharger, e vampire drain no frio some com a folga."
-            }
-        ],
-        "location": "New York → LAX → Three Rivers",
-        "route": "NY → LA → Sequoia! ✈️🌲",
-        "note": "Check-out do Marriott, voo pro LAX, Tesla e direto pra Three Rivers! ~330 km com FSD pela CA-99.",
-        "region": "ca",
+        "photo": "img/activities/welcome_to_las_vegas.jpg",
+        "shortLoc": "Vegas",
+        "location": "New York → LAX → Las Vegas",
+        "route": "Voo e primeira noite em Las Vegas ✈️",
+        "note": "Horários de voo locais. Depois de retirar o Tesla, seguir pela I-15. Não marcar jantar ou passeio com hora fixa em Vegas.",
+        "region": "nv",
         "items": [
             {
                 "time": "05:40",
-                "text": "☕ Café no Marriott Marquis",
-                "type": ""
-            },
-            {
-                "time": "06:10",
-                "text": "🏨 Check-out",
-                "type": ""
+                "text": "☕ Café no hotel e check-out em Nova York",
+                "type": "food"
             },
             {
                 "time": "06:40",
-                "text": "🚕 Times Square → JFK",
+                "text": "🚕 Times Square → JFK; deixar margem para despachar as malas",
                 "type": "drive"
-            },
-            {
-                "time": "~07:40",
-                "text": "🛫 Chegada no JFK — check-in / despachar malas",
-                "type": ""
-            },
-            {
-                "time": "08:25",
-                "text": "☕ Café da manhã no aeroporto (JFK Terminal)",
-                "type": "food"
             },
             {
                 "time": "09:10",
-                "text": "✈️ Voo JFK → Los Angeles (horários locais)",
+                "text": "✈️ Voo JFK → Los Angeles",
                 "type": "drive"
             },
             {
                 "time": "12:30",
-                "text": "✈️ Chegada no LAX (horário local)",
+                "text": "✈️ Chegada prevista ao <strong>LAX</strong> (hora local)",
                 "type": "drive"
             },
             {
-                "time": "~13:10",
-                "text": "🚗 Retirada do <strong>Tesla Model Y</strong>",
+                "time": "Após desembarque",
+                "text": "🚗 Retirar o Tesla e seguir pela I-15 rumo a <strong>Las Vegas</strong>",
                 "type": "drive"
             },
             {
-                "time": "13:40",
-                "text": "🛣️ Saída rumo a <strong>Three Rivers</strong> (~330 km, ~3.5h via CA-99 N → CA-198 E)",
-                "type": "drive"
-            },
-            {
-                "time": "16:25",
-                "text": "⚡ <strong>Supercharger Visalia, CA</strong> (~280 km) — carregar 100% (vampire drain no frio + sem charger em Three Rivers/Sequoia)",
+                "time": "Na estrada",
+                "text": "⚡ Programar recarga pelo navegador; <strong>Barstow</strong> é uma opção no caminho",
                 "type": "charge"
             },
             {
-                "time": "~17:10",
-                "text": "🏨 Chegada em <strong>Three Rivers</strong>! Check-in",
+                "time": "À noite",
+                "text": "🏨 Check-in em <strong>Las Vegas</strong> — primeira de quatro noites",
                 "type": ""
-            },
-            {
-                "time": "18:10",
-                "text": "🍽️ Jantar — <strong>Sierra Subs & Salads</strong> (41717 Sierra Dr, Three Rivers) — sanduíches artesanais e saladas frescas. ~$10-15/pessoa",
-                "type": "food"
             }
         ],
-        "tips": [
-            "⚡ Dia longo (~330 km) mas FSD ajuda. CA-99 é reta e rápida.",
-            "⚡ Fuso horário ajuda (-3h). Chegam cansados — dormir cedo!",
-            "⚠️ Carregar 100% em Visalia — Three Rivers e Sequoia/Kings Canyon não têm Supercharger. Frio à noite causa vampire drain (~10%/noite); sem folga, próxima carga só em Fresno no dia seguinte (~225 km depois)."
-        ]
-    },
-    {
-        "photo": "img/activities/general_sherman_tree.jpg",
-        "shortLoc": "Sequoia",
         "chargeStops": [
             {
-                "name": "Fresno, CA",
-                "leg": "Kings Canyon → Fishcamp",
+                "name": "Barstow, CA",
+                "leg": "New York → LAX → Las Vegas",
                 "critical": false
             }
-        ],
-        "location": "Sequoia + Kings Canyon NP → Fishcamp",
-        "route": "General Sherman + Kings Canyon → Fishcamp! 🌲",
-        "note": "Dia cheio nos parques! Sequoia de manhã, Kings Canyon à tarde. No fim do dia, drive direto pra Fishcamp (sem voltar a Three Rivers).",
-        "region": "ca",
+        ]
+    },
+    {
+        "photo": "img/activities/las_vegas_strip_night.jpg",
+        "shortLoc": "Vegas",
+        "location": "Las Vegas — dia livre",
+        "route": "Descanso e Strip sem pressa 🎰",
+        "note": "Dia para recuperar do voo e da estrada. Não precisa tirar o carro do hotel.",
+        "region": "nv",
         "items": [
             {
-                "time": "07:30",
-                "text": "☕ Café em Three Rivers",
-                "type": ""
-            },
-            {
-                "time": "08:00",
-                "text": "🚗 Subida até <strong>Sequoia NP</strong> (~30 km, ~45 min via CA-198)",
-                "type": "drive"
-            },
-            {
-                "time": "08:45",
-                "text": "🌲 <strong>General Sherman Tree</strong> — a MAIOR árvore do mundo! 84m de altura!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:30",
-                "text": "🥾 <strong>Congress Trail</strong> (~3 km loop) — entre sequoias gigantes",
-                "type": ""
-            },
-            {
-                "time": "10:30",
-                "text": "📸 <strong>Moro Rock</strong> — vista 360° (se escadas abertas no inverno)",
-                "type": "highlight"
-            },
-            {
-                "time": "11:15",
-                "text": "📸 <strong>Tunnel Log</strong> (parada rápida no caminho) — sequoia caída com túnel pra carro! + <strong>Auto Log</strong>",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🚗 <strong>Generals Highway</strong> rumo a Kings Canyon (~65 km, ~1h30)",
-                "type": "drive"
-            },
-            {
-                "time": "13:30",
-                "text": "🍽️ Almoço no Grant Grove Restaurant",
+                "time": "Manhã",
+                "text": "☕ Café sem pressa",
                 "type": "food"
             },
             {
-                "time": "14:30",
-                "text": "🌲 <strong>General Grant Tree</strong> — 2ª maior sequoia do mundo!",
-                "type": "highlight"
-            },
-            {
-                "time": "15:00",
-                "text": "🌲 <strong>North Grove Loop</strong> (~1 km) — floresta de sequoias gigantes!",
+                "time": "Manhã",
+                "text": "🛌 Tempo livre para descansar no hotel",
                 "type": ""
             },
             {
-                "time": "16:00",
-                "text": "🚗 Saída de Kings Canyon rumo a <strong>Fishcamp</strong>, via Fresno (~190 km, ~3h via CA-180 W → CA-41 N) — sem voltar a Three Rivers",
-                "type": "drive"
+                "time": "Almoço",
+                "text": "🍽️ Almoço perto da hospedagem",
+                "type": "food"
             },
             {
-                "time": "17:15",
-                "text": "⚡ <strong>Supercharger Fresno, CA</strong> (~130 km) — ~20 min",
+                "time": "Fim da tarde",
+                "text": "🚶 Caminhada pela <strong>Las Vegas Strip</strong>",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🍽️ Jantar sem compromisso de horário",
+                "type": "food"
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/badwater_basin.jpg",
+        "shortLoc": "Vegas",
+        "location": "Las Vegas → Death Valley → Las Vegas (opcional)",
+        "route": "Death Valley ou mais um dia livre 🏜️",
+        "note": "Fazer o bate-volta apenas se estrada, clima e recarga permitirem; em caso contrário, ficar em Vegas.",
+        "region": "nv",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "🥪 Café e preparar água e lanche se for pegar estrada",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "⚡ Conferir autonomia de ida e volta e recarga em <strong>Pahrump</strong>",
                 "type": "charge"
             },
             {
-                "time": "~19:00",
-                "text": "🏨 Chegada em <strong>Fishcamp</strong>! Check-in",
+                "time": "Manhã",
+                "text": "🚗 Se for ao parque, seguir de <strong>Las Vegas</strong> para <strong>Death Valley</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "No parque",
+                "text": "🏜️ Mirantes de <strong>Zabriskie Point</strong> e <strong>Badwater Basin</strong>, conforme os acessos",
                 "type": ""
             },
             {
-                "time": "19:30",
-                "text": "🍽️ Jantar — <strong>Narrow Gauge Inn Restaurant</strong> (Fish Camp) — americana casual em cabana de montanha. ~$18-25/pessoa",
+                "time": "Tarde",
+                "text": "🚗 Voltar para Vegas com margem de bateria e de luz",
+                "type": "drive"
+            },
+            {
+                "time": "Noite",
+                "text": "🍽️ Jantar em <strong>Las Vegas</strong>",
                 "type": "food"
             }
         ],
-        "tips": [
-            "❄️ Em janeiro pode ter neve nas áreas mais altas — chains podem ser obrigatórias.",
-            "⚠️ Kings Canyon Scenic Byway (CA-180 leste) fecha no inverno. Só General Grant Tree é acessível.",
-            "🛣️ Drive direto de Kings Canyon pra Fishcamp (sem voltar a Three Rivers) — economiza tempo pro dia seguinte, que fica inteiro livre em Yosemite."
-        ]
-    },
-    {
-        "photo": "img/activities/tunnel_view.jpg",
-        "shortLoc": "Yosemite",
-        "location": "Fishcamp — Mariposa Grove + Yosemite Valley",
-        "route": "Mariposa Grove + Yosemite Valley! 🌲🏞️",
-        "note": "Dia inteiro saindo de Fishcamp — sem drive de chegada! Manhã na Mariposa Grove (sequoias, sem shuttle em janeiro — trilha a pé). Tarde no Yosemite Valley: Tunnel View, Bridalveil Fall e El Capitan Meadow.",
-        "region": "ca",
-        "items": [
-            {
-                "time": "08:00",
-                "text": "☕ Café no hotel em Fishcamp",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "🚗 Drive até <strong>Mariposa Grove</strong> (~5 km, ~10 min via CA-41 N — entrada sul do parque)",
-                "type": "drive"
-            },
-            {
-                "time": "09:00",
-                "text": "🌲 <strong>Grizzly Giant</strong> — uma das maiores sequoias do parque, ~1.900 anos!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:30",
-                "text": "🥾 <strong>Mariposa Grove Trail</strong> (~3 km loop) — sem shuttle em janeiro, tudo a pé entre as sequoias gigantes",
-                "type": ""
-            },
-            {
-                "time": "11:00",
-                "text": "🚗 Drive até <strong>Yosemite Valley</strong> via Wawona Rd (~1h-1h15)",
-                "type": "drive"
-            },
-            {
-                "time": "12:15",
-                "text": "🍽️ Almoço no <strong>Wawona Hotel Dining Room</strong> (a caminho do Valley)",
-                "type": "food"
-            },
-            {
-                "time": "13:30",
-                "text": "📸 <strong>Tunnel View</strong> — vista icônica: El Capitan + Half Dome + Bridalveil!",
-                "type": "highlight"
-            },
-            {
-                "time": "14:00",
-                "text": "🌊 <strong>Bridalveil Fall</strong> — trilha curta ~10 min",
-                "type": ""
-            },
-            {
-                "time": "14:30",
-                "text": "🏔️ <strong>El Capitan Meadow</strong> — paredão de 900m!",
-                "type": ""
-            },
-            {
-                "time": "15:15",
-                "text": "🚗 Volta pra Fishcamp via Wawona Rd (~1h-1h15)",
-                "type": "drive"
-            },
-            {
-                "time": "16:30",
-                "text": "🕐 Tarde livre em Fishcamp — descanso no hotel, sem compromisso",
-                "type": ""
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Jackalope's Bar & Grill</strong> (Tenaya Lodge, Fish Camp) — grelhados e cerveja artesanal. ~$20-28/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🥾 Mariposa Grove sem shuttle em janeiro — a caminhada até o Grizzly Giant é tranquila (~800m ida), mas o loop completo exige mais fôlego.",
-            "🚗 Wawona Rd (CA-41) é sinuosa e sobe bastante — mais lenta do que a distância sugere.",
-            "🌲 Este é o único dia com Mariposa Grove no roteiro — Yosemite Valley completo fica pro dia seguinte."
-        ]
-    },
-    {
-        "photo": "img/activities/half_dome.jpg",
-        "shortLoc": "Yosemite",
-        "location": "Yosemite Valley — dia completo",
-        "route": "Cachoeiras + neve + snow tubing + despedida! ⛷️",
-        "note": "Único dia inteiro dentro do Valley: cachoeiras, mirantes, snow tubing e snowshoeing. Último dia em Yosemite!",
-        "region": "ca",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café no hotel",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🚗 Drive até Yosemite Valley (~1h-1h30 via CA-140)",
-                "type": "drive"
-            },
-            {
-                "time": "09:00",
-                "text": "🌊 <strong>Yosemite Falls</strong> — Lower trail ~30 min — pode ter gelo!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:45",
-                "text": "🪞 <strong>Mirror Lake</strong> — trilha ~3 km, reflexo do Half Dome!",
-                "type": ""
-            },
-            {
-                "time": "11:00",
-                "text": "📸 <strong>Valley View</strong> — foto clássica do Merced River",
-                "type": ""
-            },
-            {
-                "time": "11:30",
-                "text": "🎨 <strong>Ansel Adams Gallery</strong> — fotografia icônica de Yosemite",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🍽️ Almoço no Yosemite Valley Lodge",
-                "type": "food"
-            },
-            {
-                "time": "14:00",
-                "text": "🪞 <strong>Sentinel Bridge</strong> — reflexo do Half Dome no rio Merced, melhor luz do fim de tarde!",
-                "type": "highlight"
-            },
-            {
-                "time": "15:15",
-                "text": "🥾 <strong>Swinging Bridge</strong> + <strong>Sentinel Meadow</strong> — luz da tarde nos picos",
-                "type": ""
-            },
-            {
-                "time": "16:30",
-                "text": "🕐 Tempo livre no Valley — descanso, aproveitar a neve e os últimos momentos em Yosemite",
-                "type": ""
-            },
-            {
-                "time": "18:00",
-                "text": "🚗 Volta pro hotel",
-                "type": "drive"
-            },
-            {
-                "time": "19:30",
-                "text": "🍽️ Jantar de despedida — <strong>South Gate Brewing Co</strong> (Oakhurst) — cervejaria artesanal com comida americana. ~$18-25/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "❄️ Yosemite nevado em janeiro é LINDO! Menos turistas, silêncio, neve nos picos."
-        ]
-    },
-    {
-        "photo": "img/activities/embarcadero_sf.jpg",
-        "shortLoc": "SF",
         "chargeStops": [
             {
-                "name": "Manteca/Oakdale, CA",
-                "leg": "Yosemite → SF",
-                "critical": false
-            }
-        ],
-        "location": "Yosemite → San Francisco",
-        "route": "Serra Nevada → SF! 🌉",
-        "note": "Drive de Fishcamp até SF, passando de relance pelo Valley e saindo por El Portal/Merced River Canyon. Chegada à tarde.",
-        "region": "ca",
-        "items": [
-            {
-                "time": "08:00",
-                "text": "☕ Café + check-out do hotel",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "🚗 Wawona Rd rumo ao <strong>Yosemite Valley</strong> — passagem rápida, sem parar",
-                "type": "drive"
-            },
-            {
-                "time": "09:00",
-                "text": "📸 <strong>Tunnel View</strong> — parada rápida de ~5-10 min (já visto nos dias anteriores)",
-                "type": ""
-            },
-            {
-                "time": "09:15",
-                "text": "🚗 Saída do parque por <strong>El Portal (Arch Rock)</strong> → CA-140 pelo <strong>Merced River Canyon</strong>",
-                "type": "drive"
-            },
-            {
-                "time": "10:30",
-                "text": "🚗 Passagem por <strong>Mariposa</strong> — só paisagem, sem parar",
-                "type": "drive"
-            },
-            {
-                "time": "12:15",
-                "text": "⚡ <strong>Supercharger Manteca/Oakdale, CA</strong> (opcional) — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "~13:00",
-                "text": "🏨 Chegada em <strong>San Francisco</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "13:30",
-                "text": "🍽️ Almoço — <strong>Tony's Pizza Napoletana</strong> (1570 Stockton St, North Beach) — campeão mundial de pizza. ~$20-25/pessoa",
-                "type": "food"
-            },
-            {
-                "time": "15:00",
-                "text": "🌆 <strong>Lombard Street</strong> — a rua mais sinuosa do mundo!",
-                "type": ""
-            },
-            {
-                "time": "16:00",
-                "text": "🏮 <strong>Chinatown de SF</strong> — a mais antiga dos EUA!",
-                "type": "highlight"
-            },
-            {
-                "time": "17:00",
-                "text": "🎮 <strong>Nintendo San Francisco</strong> (Union Square) — entrada livre!",
-                "type": "highlight"
-            },
-            {
-                "time": "18:30",
-                "text": "🍽️ Jantar — <strong>Fog Harbor Fish House</strong> (Pier 39) — frutos do mar com vista pra Baía. ~$20-28/pessoa",
-                "type": "food"
-            }
-        ]
-    },
-    {
-        "photo": "img/activities/golden_gate_bridge.jpg",
-        "shortLoc": "SF",
-        "location": "San Francisco — Golden Gate + Pier 39",
-        "route": "Golden Gate + Fisherman's Wharf! 🌉🐋",
-        "note": "Golden Gate de todos os ângulos! Battery Spencer, ponte, waterfront e Point Reyes.",
-        "region": "ca",
-        "items": [
-            {
-                "time": "08:00",
-                "text": "☕ Café",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "🏞️ <strong>Battery Spencer</strong> — vista icônica da Golden Gate!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:50",
-                "text": "📸 <strong>Golden Gate Overlook</strong> (Langdon Ct) — segundo ponto de vista em SF lado, Marin Headlands!",
-                "type": ""
-            },
-            {
-                "time": "09:15",
-                "text": "🌉 <strong>Golden Gate Bridge</strong> — caminhar pela ponte!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:30",
-                "text": "🏰 <strong>Fort Point</strong> — cenário de Vertigo!",
-                "type": ""
-            },
-            {
-                "time": "10:50",
-                "text": "🌲 <strong>Battery East Tunnel</strong> — túnel histórico no Presidio, foto diferente!",
-                "type": ""
-            },
-            {
-                "time": "11:10",
-                "text": "🌅 <strong>Crissy Field</strong> — vista da Golden Gate!",
-                "type": ""
-            },
-            {
-                "time": "11:30",
-                "text": "🏖️ <strong>Fisherman's Wharf</strong> — Ghirardelli Square, barcos históricos",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🏖️ <strong>Pier 39</strong> — leões-marinhos!",
-                "type": "highlight"
-            },
-            {
-                "time": "12:30",
-                "text": "🍽️ Almoço — clam chowder no <strong>Boudin Bakery</strong> (Pier 39)",
-                "type": "food"
-            },
-            {
-                "time": "13:30",
-                "text": "🐋 <strong>Point Reyes</strong> — Elk Preserve, Lighthouse, <strong>Cypress Tree Tunnel</strong> + <strong>baleias cinzentas!</strong> (migração jan-abr!)",
-                "type": "highlight"
-            },
-            {
-                "time": "17:00",
-                "text": "🚗 Volta pra SF (~1h30)",
-                "type": "drive"
-            },
-            {
-                "time": "18:45",
-                "text": "🍽️ Jantar — <strong>Burma Superstar</strong> (309 Clement St) — birmanês premiado, tea leaf salad. ~$15-22/pessoa",
-                "type": "food"
-            }
-        ]
-    },
-    {
-        "photo": "img/activities/ocean_beach_sf.jpg",
-        "shortLoc": "SF",
-        "location": "San Francisco — Embarcadero + Ocean Beach",
-        "route": "Ferry Building + Ocean Beach! 🌊",
-        "note": "Último dia em SF! Embarcadero, Ocean Beach, Haight-Ashbury e Golden Gate Park.",
-        "region": "ca",
-        "items": [
-            {
-                "time": "09:00",
-                "text": "☕ Café",
-                "type": ""
-            },
-            {
-                "time": "09:30",
-                "text": "🌆 <strong>Embarcadero</strong> — Ferry Building, mercado gourmet!",
-                "type": ""
-            },
-            {
-                "time": "10:30",
-                "text": "🌸 <strong>Painted Ladies</strong> — casas vitorianas icônicas!",
-                "type": ""
-            },
-            {
-                "time": "11:00",
-                "text": "🎸 <strong>Haight-Ashbury</strong> — berço do Summer of Love!",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🍽️ Almoço — <strong>La Taqueria</strong> (Mission District)",
-                "type": "food"
-            },
-            {
-                "time": "13:30",
-                "text": "🏖️ <strong>Ocean Beach</strong> — praia do Pacífico",
-                "type": ""
-            },
-            {
-                "time": "14:30",
-                "text": "🌳 <strong>Golden Gate Park</strong> — Japanese Tea Garden, Conservatory of Flowers",
-                "type": ""
-            },
-            {
-                "time": "16:30",
-                "text": "🚗 Volta pro centro de SF",
-                "type": "drive"
-            },
-            {
-                "time": "18:30",
-                "text": "🍽️ Jantar de despedida de SF",
-                "type": "food"
-            }
-        ]
-    },
-    {
-        "photo": "img/activities/avenue_of_the_giants.jpg",
-        "shortLoc": "Eureka",
-        "chargeStops": [
-            {
-                "name": "Leggett, CA",
-                "leg": "SF → Eureka",
-                "critical": false
-            }
-        ],
-        "location": "San Francisco → Eureka",
-        "route": "Avenue of the Giants + rumo ao norte! 🌲",
-        "note": "Subindo de SF até Eureka via Avenue of the Giants.",
-        "region": "ca",
-        "items": [
-            {
-                "time": "08:00",
-                "text": "☕ Café + check-out de SF",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "🚗 Saída rumo norte via US-101 (~400 km, ~5h)",
-                "type": "drive"
-            },
-            {
-                "time": "11:00",
-                "text": "⚡ <strong>Supercharger Leggett, CA</strong> — ~30 min",
-                "type": "charge"
-            },
-            {
-                "time": "12:30",
-                "text": "🌲 <strong>Avenue of the Giants</strong> — 50 km entre redwoods!",
-                "type": "highlight"
-            },
-            {
-                "time": "13:30",
-                "text": "🍽️ Almoço em Garberville/Redway",
-                "type": "food"
-            },
-            {
-                "time": "~15:30",
-                "text": "🏨 Chegada em <strong>Eureka</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "16:00",
-                "text": "🏙️ <strong>Old Town Eureka</strong> — <strong>Carson Mansion</strong>",
-                "type": ""
-            },
-            {
-                "time": "18:00",
-                "text": "🍽️ Jantar — <strong>Lost Coast Brewery & Cafe</strong> (617 4th St, Eureka) — cervejaria artesanal, burgers e fish tacos. ~$15-20/pessoa",
-                "type": "food"
-            }
-        ]
-    },
-    {
-        "photo": "img/activities/fern_canyon.jpg",
-        "shortLoc": "Redwood",
-        "location": "Eureka → Redwood NP → Crescent City",
-        "route": "Jedediah Smith + Fern Canyon + Tall Trees! 🌲",
-        "note": "Dia cheio de Redwood subindo ao norte — Fern Canyon, Tall Trees e Jedediah Smith!",
-        "region": "ca",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Eureka",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🦌 <strong>Elk Meadow</strong> (Orick) — manada de Roosevelt elk pastando!",
-                "type": ""
-            },
-            {
-                "time": "08:00",
-                "text": "🌲 <strong>Lady Bird Johnson Grove Trail</strong> (~2.5 km)",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "🚗 <strong>Prairie Creek Redwoods SP</strong> — drive-through entre redwoods gigantes",
-                "type": "drive"
-            },
-            {
-                "time": "08:45",
-                "text": "🌊 <strong>Gold Bluffs Beach</strong>",
-                "type": ""
-            },
-            {
-                "time": "09:00",
-                "text": "🥾 <strong>Fern Canyon</strong> (~1.5 km) — samambaias! <strong>Jurassic Park 2</strong>!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:45",
-                "text": "🌲 <em>Opcional:</em> <strong>Tall Trees Grove</strong> (~5 km, ~2h). ⚠️ Permit no Info Center",
-                "type": "highlight"
-            },
-            {
-                "time": "11:30",
-                "text": "🍽️ Almoço em Orick",
-                "type": "food"
-            },
-            {
-                "time": "12:30",
-                "text": "🚗 <strong>Newton B. Drury Scenic Parkway</strong> — estrada entre redwoods",
-                "type": ""
-            },
-            {
-                "time": "13:00",
-                "text": "🌲 <strong>Del Norte Coast Redwoods SP</strong> — costa selvagem entre redwoods!",
-                "type": "highlight"
-            },
-            {
-                "time": "14:00",
-                "text": "🌲 <strong>Jedediah Smith Redwoods SP</strong> — <strong>Stout Memorial Grove Trail</strong> (~1 km)",
-                "type": "highlight"
-            },
-            {
-                "time": "14:30",
-                "text": "🥾 <strong>Simpson-Reed Trail</strong> (~1 km loop) — trilha pavimentada entre old-growth redwoods!",
-                "type": ""
-            },
-            {
-                "time": "14:45",
-                "text": "🚗 <strong>Howland Hill Road</strong> — estrada de terra entre redwoods enormes",
-                "type": ""
-            },
-            {
-                "time": "15:30",
-                "text": "🏨 Chegada em <strong>Crescent City</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "16:00",
-                "text": "🏝️ <strong>Battery Point Lighthouse</strong> — ilha acessível na maré baixa!",
-                "type": ""
-            },
-            {
-                "time": "~17:15",
-                "text": "🌅 Pôr do sol no porto de Crescent City",
-                "type": ""
-            },
-            {
-                "time": "18:00",
-                "text": "🍽️ Jantar — <strong>Fisherman's Restaurant</strong> (700 US-101 S) — Dungeness crab e halibut. ~$15-22/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "⚠️ Fern Canyon: Davison Road (terra, 10 km) pode fechar com chuva. Ligar pro Visitors Center: (707) 464-6101."
-        ]
-    },
-    {
-        "photo": "img/activities/samuel_boardman.jpg",
-        "shortLoc": "Oregon",
-        "chargeStops": [
-            {
-                "name": "Coos Bay, OR",
-                "leg": "Crescent City → Coos Bay",
-                "critical": false
-            }
-        ],
-        "location": "Crescent City → Coos Bay",
-        "route": "Samuel Boardman + Cape Sebastian rumo a Coos Bay! 🌊",
-        "note": "Costa sul do Oregon — Brookings, Gold Beach, Port Orford até Coos Bay.",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Crescent City",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🚗 Saída rumo norte pela US-101 N",
-                "type": "drive"
-            },
-            {
-                "time": "07:45",
-                "text": "🌊 <strong>Jerry's Rogue Jets</strong> (opcional, passagem por Gold Beach) — passeio de barco pelo Rogue River, se der tempo!",
-                "type": ""
-            },
-            {
-                "time": "08:00",
-                "text": "📸 <strong>Samuel Boardman Scenic Corridor</strong> — mirantes incríveis!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:15",
-                "text": "📸 <strong>Arch Rock Viewpoint</strong>",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "📸 <strong>Natural Bridges Viewpoint</strong>",
-                "type": "highlight"
-            },
-            {
-                "time": "09:00",
-                "text": "🏖️ <strong>Cape Sebastian</strong> — mirante épico sobre o Pacífico!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:30",
-                "text": "🍽️ Almoço em <strong>Port Orford/Bandon</strong>",
-                "type": "food"
-            },
-            {
-                "time": "12:00",
-                "text": "🚗 Rumo a Coos Bay via US-101 N",
-                "type": "drive"
-            },
-            {
-                "time": "13:00",
-                "text": "⚡ <strong>Supercharger Coos Bay, OR</strong> — ~25 min",
-                "type": "charge"
-            },
-            {
-                "time": "13:30",
-                "text": "🏨 Chegada em <strong>Coos Bay</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "14:30",
-                "text": "📸 <strong>Shore Acres State Park</strong> (Charleston) — jardins sobre penhascos!",
-                "type": "highlight"
-            },
-            {
-                "time": "16:00",
-                "text": "🏖️ <strong>Simpson Reef Overlook</strong> — leões-marinhos nas rochas!",
-                "type": ""
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar em <strong>Coos Bay/Charleston</strong> — frutos do mar locais. ~$18-25/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🌊 Crescent City → Coos Bay: costa sul do Oregon, ~280 km com paradas espetaculares.",
-            "🐟 Charleston (perto de Coos Bay) tem o melhor frescor de peixe da costa."
-        ]
-    },
-    {
-        "photo": "img/activities/thor_s_well.jpg",
-        "shortLoc": "Oregon",
-        "chargeStops": [
-            {
-                "name": "Lincoln City, OR",
-                "leg": "Coos Bay → Cannon Beach",
-                "critical": false
-            }
-        ],
-        "location": "Coos Bay → Cannon Beach",
-        "route": "Thor's Well + Heceta Head rumo a Cannon Beach! 🌊",
-        "note": "Continuando a costa do Oregon rumo norte — Reedsport, Florence, Yachats até Cannon Beach.",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Coos Bay",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🚗 Saída rumo norte pela US-101 N",
-                "type": "drive"
-            },
-            {
-                "time": "08:00",
-                "text": "🦌 <strong>Dean Creek Elk Viewing Area</strong> (Reedsport) — manada de Roosevelt elk selvagens!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:45",
-                "text": "🚗 Rumo a Florence",
-                "type": "drive"
-            },
-            {
-                "time": "09:15",
-                "text": "🏖️ <strong>Heceta Head Lighthouse</strong> — farol icônico!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:15",
-                "text": "📸 <strong>Cape Perpetua + Thor's Well</strong> (Yachats) — gêiser natural!",
-                "type": "highlight"
-            },
-            {
-                "time": "11:30",
-                "text": "🍽️ Almoço em <strong>Newport</strong>",
-                "type": "food"
-            },
-            {
-                "time": "13:00",
-                "text": "⚡ <strong>Supercharger Lincoln City, OR</strong> — ~25 min",
-                "type": "charge"
-            },
-            {
-                "time": "13:30",
-                "text": "🚗 Rumo norte via US-101 N",
-                "type": "drive"
-            },
-            {
-                "time": "17:00",
-                "text": "🏨 Chegada em <strong>Cannon Beach</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "17:30",
-                "text": "📸 <strong>Haystack Rock</strong> — ícone de Oregon!",
-                "type": "highlight"
-            },
-            {
-                "time": "18:00",
-                "text": "🌅 Pôr do sol em Cannon Beach — ESPETACULAR!",
-                "type": "highlight"
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Ecola Seafood Restaurant</strong> (208 N Spruce St) — Dungeness crab. ~$20-25/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🌅 Chegada em Cannon Beach a tempo do pôr do sol!"
-        ]
-    },
-    {
-        "photo": "img/activities/astoria.jpg",
-        "shortLoc": "Olympic",
-        "chargeStops": [
-            {
-                "name": "Centralia, WA",
-                "leg": "Cannon Beach → Forks",
-                "critical": false
-            },
-            {
-                "name": "Aberdeen, WA",
-                "leg": "Cannon Beach → Forks",
-                "critical": false
-            }
-        ],
-        "location": "Cannon Beach → Astoria → Forks",
-        "route": "Goonies + Kurt Cobain + rumo a Forks! 🌊🧛",
-        "note": "Astoria de manhã, depois subindo até Forks via Aberdeen.",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Cannon Beach",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🌊 <strong>Ecola State Park</strong> — mirante espetacular!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:15",
-                "text": "🚗 Rumo a <strong>Astoria</strong> (~40 km, ~40 min)",
-                "type": "drive"
-            },
-            {
-                "time": "09:00",
-                "text": "🌊 <strong>Astoria</strong> — cenário de <strong>The Goonies</strong>! Astoria Column!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:30",
-                "text": "🚢 <strong>Peter Iredale Shipwreck</strong> — naufrágio de 1906 na praia!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:00",
-                "text": "🏖️ <strong>Cape Disappointment</strong> — farol no encontro do Columbia com o Pacífico!",
-                "type": ""
-            },
-            {
-                "time": "11:00",
-                "text": "🚗 Rumo norte via US-101 N",
-                "type": "drive"
-            },
-            {
-                "time": "12:30",
-                "text": "⚡ <strong>Supercharger Centralia, WA</strong> — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "13:00",
-                "text": "🍽️ Almoço em Centralia/Olympia",
-                "type": "food"
-            },
-            {
-                "time": "15:00",
-                "text": "⚡ <strong>Supercharger Aberdeen, WA</strong> — ~25 min",
-                "type": "charge"
-            },
-            {
-                "time": "15:30",
-                "text": "🎸 <strong>Kurt Cobain Memorial</strong> — placa 'Come As You Are' + memorial do Nirvana!",
-                "type": ""
-            },
-            {
-                "time": "16:00",
-                "text": "🌳 <strong>Kalaloch Tree of Life</strong> — árvore com raízes expostas sobre caverna!",
-                "type": ""
-            },
-            {
-                "time": "17:30",
-                "text": "🏨 Check-in em <strong>Forks</strong>",
-                "type": ""
-            },
-            {
-                "time": "18:00",
-                "text": "🧛 Tour Crepúsculo! Forks High School + Casa da Bella Swan",
-                "type": "highlight"
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Pacific Pizza & Pasta</strong> (70 N Forks Ave) — favorita dos moradores. ~$12-18/pessoa",
-                "type": "food"
-            }
-        ]
-    },
-    {
-        "photo": "img/activities/hoh_rain_forest.jpg",
-        "shortLoc": "Olympic",
-        "location": "Olympic NP — Hoh Rain Forest 🌲",
-        "route": "Floresta tropical temperada!",
-        "note": "Dia dedicado ao interior de Olympic — Hoh Rain Forest e trilhas de floresta.",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café em Forks",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🌲 <strong>Hoh Rain Forest</strong> — floresta tropical temperada!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:00",
-                "text": "🥾 <strong>Hall of Mosses Trail</strong> (~1.3 km) — musgos pendurados!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:00",
-                "text": "🥾 <strong>Spruce Nature Trail</strong> (~2 km)",
-                "type": ""
-            },
-            {
-                "time": "11:00",
-                "text": "🌊 <strong>Sol Duc Falls Trail</strong> (~2.5 km) — cachoeira linda!",
-                "type": "highlight"
-            },
-            {
-                "time": "12:30",
-                "text": "🍽️ Almoço em Forks",
-                "type": "food"
-            },
-            {
-                "time": "13:30",
-                "text": "🕐 Tarde livre — descanso, lavar roupa",
-                "type": ""
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>The In Place</strong> (320 S Forks Ave, Forks) — diner clássico americano. ~$12-18/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🌲 Dia mais tranquilo, dedicado à floresta tropical — bom pra descansar antes do dia de praias."
-        ]
-    },
-    {
-        "photo": "img/activities/ruby_beach.jpg",
-        "shortLoc": "Olympic",
-        "location": "Olympic NP — Costa 🌊",
-        "route": "Ruby Beach + La Push + Rialto Beach!",
-        "note": "Dia dedicado à costa selvagem de Olympic — sea stacks, praias e pôr do sol.",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café em Forks",
-                "type": ""
-            },
-            {
-                "time": "08:00",
-                "text": "🌊 <strong>Ruby Beach</strong> — sea stacks!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:45",
-                "text": "🧪 Tidepools — estrelas-do-mar! ⚠️ Inverno: ondas fortes, observar de longe",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🍽️ Almoço em Forks",
-                "type": "food"
-            },
-            {
-                "time": "13:30",
-                "text": "🌊 <strong>La Push / First Beach</strong> — praia dos Quileute (Twilight!)",
-                "type": ""
-            },
-            {
-                "time": "15:00",
-                "text": "🌊 <strong>Rialto Beach</strong> — sea stacks e troncos",
-                "type": ""
-            },
-            {
-                "time": "16:30",
-                "text": "🌅 Pôr do sol em <strong>Second Beach</strong> — último sunset no PNW!",
-                "type": "highlight"
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar em Forks",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🌊 Dia mais cheio de praias — comece cedo pra aproveitar bem La Push e Rialto antes do pôr do sol."
-        ]
-    },
-    {
-        "photo": "img/activities/columbia_river_gorge.jpg",
-        "shortLoc": "Pendleton",
-        "chargeStops": [
-            {
-                "name": "Olympia, WA",
-                "leg": "Forks → Pendleton",
+                "name": "Pahrump, NV",
+                "leg": "Las Vegas → Death Valley → Las Vegas (opcional)",
                 "critical": true,
-                "note": "⚠️ CARREGAR ATÉ 100% — trecho longo até Pendleton sem outro SC!"
-            },
-            {
-                "name": "Pendleton, OR",
-                "leg": "Forks → Pendleton",
-                "critical": false
+                "note": "⚠️ Bate-volta opcional: conferir autonomia de ida e volta antes de entrar no parque."
             }
-        ],
-        "location": "Forks → Pendleton",
-        "route": "Rumo ao Columbia River Gorge! 🌲",
-        "note": "Saindo de Forks, direto pra Pendleton via Olympia e o Columbia River Gorge (parada rápida em The Dalles no meio do caminho).",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "06:00",
-                "text": "☕ Café + check-out de Forks",
-                "type": ""
-            },
-            {
-                "time": "06:30",
-                "text": "🚗 Rumo a <strong>Olympia</strong> (~255 km, ~3.5h via US-101 S)",
-                "type": "drive"
-            },
-            {
-                "time": "09:45",
-                "text": "⚡ <strong>Supercharger Olympia</strong> — ⚠️ <strong>CARREGAR ATÉ 100%!</strong> (~35 min)",
-                "type": "charge"
-            },
-            {
-                "time": "10:20",
-                "text": "🍽️ Almoço rápido em Olympia",
-                "type": "food"
-            },
-            {
-                "time": "11:00",
-                "text": "🚗 Rumo a <strong>The Dalles</strong> (~250 km, ~3h via I-5 S → I-84 E)",
-                "type": "drive"
-            },
-            {
-                "time": "14:15",
-                "text": "🌲 <strong>Multnomah Falls</strong> — cachoeira icônica de 189m!",
-                "type": "highlight"
-            },
-            {
-                "time": "14:45",
-                "text": "🏛️ <strong>Vista House at Crown Point</strong> — vista 270° do Gorge!",
-                "type": "highlight"
-            },
-            {
-                "time": "15:30",
-                "text": "☕ Parada rápida em <strong>The Dalles</strong> — café antes de seguir viagem",
-                "type": "food"
-            },
-            {
-                "time": "16:15",
-                "text": "🚗 Rumo a <strong>Pendleton</strong> (~290 km, ~3h via I-84 E)",
-                "type": "drive"
-            },
-            {
-                "time": "18:15",
-                "text": "⚡ <strong>Supercharger Pendleton, OR</strong> — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "18:45",
-                "text": "🏨 Chegada em <strong>Pendleton</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "19:30",
-                "text": "🍽️ Jantar — <strong>Hamley Steakhouse</strong> (30 SE Court Ave, Pendleton) — steakhouse western clássico. ~$20-30/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🌲 Dia mais longo agora (~800 km) — Columbia Gorge de manhã, The Dalles vira parada rápida no meio do caminho.",
-            "⚡ Supercharger Olympia obrigatório — carregar até 100%."
         ]
     },
     {
-        "photo": "img/activities/shoshone_falls.jpg",
-        "shortLoc": "Twin Falls",
+        "photo": "img/activities/valley_of_fire.jpg",
+        "shortLoc": "Vegas",
+        "location": "Las Vegas — Vegas ou Valley of Fire",
+        "route": "Um passeio de carro no máximo 🔥",
+        "note": "Se já foi a Death Valley, ficar em Vegas. Caso contrário, avaliar Valley of Fire. Mt. Charleston não faz parte da programação-base.",
+        "region": "nv",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café com calma",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🎰 Se fez Death Valley, deixar o dia inteiro livre em <strong>Las Vegas</strong>",
+                "type": ""
+            },
+            {
+                "time": "Manhã alternativa",
+                "text": "🚗 Se não fez Death Valley, pode escolher um bate-volta a <strong>Valley of Fire</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Almoço ou lanche, conforme a escolha do dia",
+                "type": "food"
+            },
+            {
+                "time": "À tarde",
+                "text": "🌅 Se for a Valley of Fire, escolher poucos mirantes e voltar ainda com luz",
+                "type": ""
+            },
+            {
+                "time": "À noite",
+                "text": "🧳 Última noite em Vegas; preparar a saída para <strong>Springdale</strong>",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/watchman_trail.jpg",
+        "shortLoc": "Zion",
+        "location": "Las Vegas → Springdale (Zion)",
+        "route": "Chegada a Springdale 🏞️",
+        "note": "Utah está uma hora à frente de Nevada. Os horários de chegada são locais.",
+        "region": "ut",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out em Las Vegas",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Seguir pela I-15 rumo a <strong>Springdale</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Se precisar, recarregar em <strong>St. George</strong>",
+                "type": "charge"
+            },
+            {
+                "time": "Tarde",
+                "text": "🏨 Check-in em <strong>Springdale</strong> — duas noites",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🚶 Caminhada pelo centrinho ou trecho da <strong>Pa’rus Trail</strong>, se der tempo",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🍽️ Jantar perto da hospedagem",
+                "type": "food"
+            }
+        ],
         "chargeStops": [
             {
-                "name": "Baker City, OR",
-                "leg": "Pendleton → Twin Falls",
+                "name": "St. George, UT",
+                "leg": "Las Vegas → Springdale (Zion)",
                 "critical": false
-            }
-        ],
-        "location": "Pendleton → Twin Falls",
-        "route": "Blue Mountains + Shoshone Falls! 🏔️💧",
-        "note": "I-84 leste até Twin Falls — Blue Mountains logo de manhã, Shoshone Falls no final!",
-        "region": "pnw",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Pendleton",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🚗 Saída via I-84 E (~560 km, ~6h)",
-                "type": "drive"
-            },
-            {
-                "time": "08:00",
-                "text": "📸 <strong>Deadman Pass Overlook</strong> — mirante nas Blue Mountains!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:00",
-                "text": "⚡ <strong>Supercharger Baker City, OR</strong> (~90 km) — ~25 min",
-                "type": "charge"
-            },
-            {
-                "time": "10:30",
-                "text": "🍽️ Almoço em Baker City",
-                "type": "food"
-            },
-            {
-                "time": "15:00",
-                "text": "🌊 <strong>Shoshone Falls</strong> — 'Niágara do Oeste'! 65m de queda!",
-                "type": "highlight"
-            },
-            {
-                "time": "15:35",
-                "text": "📸 <strong>Perrine Bridge</strong> — ponte sobre o Snake River Canyon!",
-                "type": ""
-            },
-            {
-                "time": "16:00",
-                "text": "🏨 Chegada em <strong>Twin Falls</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Cracker Barrel</strong> (1357 Blue Lakes Blvd N) — comfort food americano. ~$12-18/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🌲 Dia mais tranquilo (~560 km) — Blue Mountains logo de manhã, chegada cedo em Twin Falls."
-        ]
-    },
-    {
-        "photo": "img/activities/antelope_island.jpg",
-        "shortLoc": "Moab",
-        "chargeStops": [
-            {
-                "name": "Twin Falls, ID",
-                "leg": "Twin Falls → Moab",
-                "critical": false
-            },
-            {
-                "name": "Salt Lake City, UT",
-                "leg": "Twin Falls → Moab",
-                "critical": false
-            },
-            {
-                "name": "Price, UT",
-                "leg": "Twin Falls → Moab",
-                "critical": false
-            },
-            {
-                "name": "Green River, UT",
-                "leg": "Twin Falls → Moab",
-                "critical": false
-            }
-        ],
-        "location": "Twin Falls → Salt Lake City → Moab",
-        "route": "Longa jornada rumo ao deserto! 🏜️",
-        "note": "Dia longo de transição — Twin Falls até Moab via SLC (~770 km com FSD).",
-        "region": "ut",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Twin Falls",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🚗 Saída rumo sul via I-84 W → I-86 → I-15 S (~770 km total)",
-                "type": "drive"
-            },
-            {
-                "time": "10:00",
-                "text": "⚡ <strong>Supercharger Salt Lake City area</strong> (~250 km) — ~25 min",
-                "type": "charge"
-            },
-            {
-                "time": "10:30",
-                "text": "🦬 <strong>Antelope Island SP</strong> — bisões selvagens + Great Salt Lake!",
-                "type": "highlight"
-            },
-            {
-                "time": "11:15",
-                "text": "📸 <strong>Buffalo Point</strong> — mirante 360°",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🍽️ Almoço em SLC",
-                "type": "food"
-            },
-            {
-                "time": "13:00",
-                "text": "🚗 I-15 S → US-6 → I-70 E rumo a Moab",
-                "type": "drive"
-            },
-            {
-                "time": "14:30",
-                "text": "⚡ <strong>Supercharger Price, UT</strong> (~200 km) — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "15:30",
-                "text": "🏜️ <strong>San Rafael Swell</strong> (I-70) — paredões dramáticos!",
-                "type": ""
-            },
-            {
-                "time": "16:00",
-                "text": "⚡ <strong>Supercharger Green River, UT</strong> (~100 km) — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "~17:30",
-                "text": "🏨 Chegada em <strong>Moab</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "18:15",
-                "text": "🍽️ Jantar — <strong>Moab Brewery</strong> (686 S Main St) — cervejaria local, burger e nachos. ~$15-20/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "⚠️ Dia mais longo do trip (~770 km, sai 07:00 chega ~17:30). FSD ajuda.",
-            "🦬 Antelope Island mantido — bisão selvagem visto pela 1ª vez na viagem."
-        ]
-    },
-    {
-        "photo": "img/activities/grand_view_point.jpg",
-        "shortLoc": "Moab",
-        "location": "Canyonlands NP dia cheio 🏜️",
-        "route": "Island in the Sky — cânions infinitos!",
-        "note": "Mesa Arch ao nascer do sol — o sol nasce ATRAVÉS do arco!",
-        "region": "ut",
-        "items": [
-            {
-                "time": "06:30",
-                "text": "☕ Café cedo",
-                "type": ""
-            },
-            {
-                "time": "07:00",
-                "text": "🚗 Saída pra <strong>Canyonlands — Island in the Sky</strong> (~40 min)",
-                "type": "drive"
-            },
-            {
-                "time": "07:30",
-                "text": "🌅 <strong>Mesa Arch</strong> ao nascer do sol — o arco mais fotografado de Utah!",
-                "type": "highlight"
-            },
-            {
-                "time": "08:30",
-                "text": "📸 <strong>Grand View Point</strong> — cânions infinitos!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:15",
-                "text": "📸 <strong>Green River Overlook</strong>",
-                "type": ""
-            },
-            {
-                "time": "09:45",
-                "text": "🏞️ <strong>Shafer Canyon Overlook</strong>",
-                "type": ""
-            },
-            {
-                "time": "10:15",
-                "text": "📸 <strong>Buck Canyon + White Rim Overlook</strong>",
-                "type": ""
-            },
-            {
-                "time": "11:30",
-                "text": "🥾 <strong>Upheaval Dome Trail</strong> (~2.5 km)",
-                "type": ""
-            },
-            {
-                "time": "12:30",
-                "text": "🍽️ Picnic no parque",
-                "type": "food"
-            },
-            {
-                "time": "14:00",
-                "text": "🥾 <strong>Aztec Butte Trail</strong> (~3 km)",
-                "type": ""
-            },
-            {
-                "time": "16:30",
-                "text": "🌅 Pôr do sol nos <strong>Petroglifos na Potash Road</strong>",
-                "type": "highlight"
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Pasta Jay's</strong> (4 S 100 W, Moab) — italiano caseiro. ~$15-20/pessoa",
-                "type": "food"
             }
         ]
     },
     {
-        "photo": "img/activities/delicate_arch.jpg",
-        "shortLoc": "Moab",
-        "location": "Arches NP",
-        "route": "Delicate Arch + sunset nas Windows! 🏜️",
-        "note": "O arco mais famoso do mundo + pôr do sol dentro do próprio Arches!",
+        "photo": "img/activities/canyon_overlook.jpg",
+        "shortLoc": "Zion",
+        "location": "Zion National Park",
+        "route": "Um dia inteiro em Zion 🌄",
+        "note": "Conferir a operação do shuttle e o acesso pela Scenic Drive. Trilhas podem ter gelo.",
         "region": "ut",
         "items": [
             {
-                "time": "07:00",
-                "text": "☕ Café",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🏞️ Entrada em <strong>Arches NP</strong>",
-                "type": ""
-            },
-            {
-                "time": "08:00",
-                "text": "🥾 <strong>Delicate Arch Trail</strong> (~5 km, ~2-3h) — o arco mais famoso!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:30",
-                "text": "📸 <strong>Windows Section</strong> — North/South Window, Turret Arch",
-                "type": ""
-            },
-            {
-                "time": "11:30",
-                "text": "📸 <strong>Double Arch</strong>",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "📸 <strong>Balanced Rock</strong>",
-                "type": ""
-            },
-            {
-                "time": "12:30",
-                "text": "🍽️ Almoço",
+                "time": "Manhã",
+                "text": "☕ Café em Springdale",
                 "type": "food"
             },
             {
-                "time": "14:00",
-                "text": "🥾 <strong>Devils Garden Trail → Landscape Arch</strong> (~3 km)",
-                "type": "highlight"
-            },
-            {
-                "time": "15:30",
-                "text": "🏜️ <strong>Fiery Furnace Viewpoint + Park Avenue</strong>",
+                "time": "Manhã",
+                "text": "ℹ️ Conferir o acesso ao canyon e as trilhas abertas no parque",
                 "type": ""
             },
             {
-                "time": "17:30",
-                "text": "🌅 <strong>Pôr do sol nas Windows Section</strong> — North/South Window com luz dourada!",
+                "time": "Manhã",
+                "text": "🥾 <strong>Riverside Walk</strong> como passeio principal, se aberto",
                 "type": "highlight"
             },
             {
-                "time": "19:00",
-                "text": "🍽️ Jantar de despedida de Moab — <strong>Spoke on Center</strong> (702 S Main St) — bistrô local. ~$12-18/pessoa",
+                "time": "Almoço",
+                "text": "🍽️ Almoço ou piquenique, conforme o clima",
                 "type": "food"
             },
             {
-                "time": "20:15",
-                "text": "🌌 <strong>Stargazing em Sand Flats Recreation Area</strong> — despedida de Moab",
+                "time": "Tarde",
+                "text": "🏞️ <strong>Watchman Trail</strong> como opção, sem compromisso",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🛌 Segunda noite em Springdale, sem trocar de hotel",
                 "type": ""
             }
         ]
@@ -1771,667 +580,921 @@ const days = [
     {
         "photo": "img/activities/bryce_canyon.jpg",
         "shortLoc": "Bryce",
-        "chargeStops": [
-            {
-                "name": "Green River, UT",
-                "leg": "Moab → Bryce",
-                "critical": false
-            },
-            {
-                "name": "Salina, UT",
-                "leg": "Moab → Bryce",
-                "critical": false
-            }
-        ],
-        "location": "Moab → Capitol Reef → Bryce",
-        "route": "Petroglífos + hoodoos ao pôr do sol! 🏔️",
-        "note": "Saindo de Moab rumo oeste, passando por Capitol Reef até Bryce Canyon.",
+        "location": "Springdale → Bryce Canyon",
+        "route": "Mirantes do anfiteatro de Bryce 🏔️",
+        "note": "Conferir a UT-9, as condições de neve e os mirantes abertos; trilha abaixo da borda não é necessária.",
         "region": "ut",
         "items": [
             {
-                "time": "07:00",
-                "text": "☕ Café + check-out de Moab",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🚗 Saída rumo oeste via I-70 W (~490 km total)",
-                "type": "drive"
-            },
-            {
-                "time": "09:00",
-                "text": "⚡ <strong>Supercharger Green River, UT</strong> (~100 km) — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "09:30",
-                "text": "🏜️ <strong>San Rafael Swell</strong> (I-70) — paredões dramáticos!",
-                "type": ""
-            },
-            {
-                "time": "10:30",
-                "text": "⚡ <strong>Supercharger Salina, UT</strong> (~130 km) — ~20 min",
-                "type": "charge"
-            },
-            {
-                "time": "11:30",
-                "text": "🏜️ <strong>Capitol Reef NP</strong> — petroglífos Fremont + Hickman Bridge!",
-                "type": "highlight"
-            },
-            {
-                "time": "12:15",
-                "text": "🥾 <strong>Hickman Bridge Trail</strong> (~2.8 km, ~1h) — arco natural!",
-                "type": "highlight"
-            },
-            {
-                "time": "13:15",
-                "text": "🍽️ Almoço (levar lanche)",
+                "time": "Manhã",
+                "text": "☕ Café e check-out em Springdale",
                 "type": "food"
             },
             {
-                "time": "14:00",
-                "text": "🚗 Capitol Reef → Bryce Canyon via UT-12 (~180 km, ~2.5h)",
+                "time": "Manhã",
+                "text": "🚗 Seguir pela UT-9 se o acesso estiver aberto",
                 "type": "drive"
             },
             {
-                "time": "14:45",
-                "text": "🌄 <strong>Head of the Rocks Overlook</strong> — vista épica de Escalante!",
-                "type": ""
-            },
-            {
-                "time": "16:30",
-                "text": "🏨 Chegada em <strong>Bryce Canyon</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "~17:30",
-                "text": "🌅 <strong>Pôr do sol no Bryce Amphitheater</strong>",
-                "type": "highlight"
-            },
-            {
-                "time": "18:15",
-                "text": "🍽️ Jantar — <strong>Cowboy's Smokehouse BBQ</strong> (95 N Main St, Panguitch) — BBQ defumado. ~$15-20/pessoa",
+                "time": "Almoço",
+                "text": "🍽️ Almoço simples antes dos mirantes",
                 "type": "food"
             },
             {
-                "time": "19:30",
-                "text": "🌌 <strong>Stargazing em Bryce!</strong> — International Dark Sky Park!",
-                "type": "highlight"
+                "time": "Tarde",
+                "text": "🏔️ Priorizar <strong>Sunset Point</strong> e <strong>Sunrise Point</strong>, se acessíveis",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🏨 Pernoite em <strong>Bryce Canyon City</strong> ou <strong>Tropic</strong>",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🧳 Deixar tudo pronto para sair cedo rumo a Idaho",
+                "type": ""
             }
-        ],
-        "tips": [
-            "🔭 Bryce é um dos melhores céus escuros do MUNDO!"
         ]
     },
     {
-        "photo": "img/activities/watchman_trail.jpg",
-        "shortLoc": "Zion",
-        "location": "Bryce → Zion (Springdale)",
-        "route": "Hoodoos ao nascer do sol + rumo a Zion! 🏞️",
-        "note": "Nascer do sol em Bryce, trilhas, depois estrada até Zion à tarde!",
+        "photo": "img/activities/bryce_canyon.jpg",
+        "shortLoc": "Burley",
+        "location": "Bryce Canyon → Burley, Idaho",
+        "route": "Subida ao noroeste — 1 de 3 🚗",
+        "note": "Cerca de 7h45 ao volante, fora pausas, recarga e clima. Não há passeios planejados neste trecho.",
         "region": "ut",
         "items": [
             {
-                "time": "06:30",
-                "text": "☕ Café cedo",
-                "type": ""
-            },
-            {
-                "time": "07:00",
-                "text": "🌅 <strong>Nascer do sol no Bryce Amphitheater</strong> — hoodoos dourados!",
-                "type": "highlight"
-            },
-            {
-                "time": "07:45",
-                "text": "🥾 <strong>Navajo Loop + Queen's Garden Trail</strong> (~2h)",
-                "type": "highlight"
-            },
-            {
-                "time": "09:45",
-                "text": "🥾 <strong>Mossy Cave Trail</strong> (~1.5 km, ~30 min) — cascata congelada!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:30",
-                "text": "📸 <strong>Sunrise/Sunset Point + Fairyland Point</strong>",
-                "type": ""
-            },
-            {
-                "time": "11:00",
-                "text": "🚗 <strong>Scenic Drive</strong> — Inspiration Point, Natural Bridge, Rainbow Point",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🍽️ Almoço rápido",
+                "time": "Cedo",
+                "text": "☕ Café, check-out e conferir estradas antes de sair",
                 "type": "food"
             },
             {
-                "time": "12:30",
-                "text": "🚗 Check-out + saída pra <strong>Zion</strong> (~130 km, ~1.5h)",
+                "time": "Manhã",
+                "text": "🚗 Seguir pela I-15, sem parada no centro de <strong>Salt Lake City</strong>",
                 "type": "drive"
             },
             {
-                "time": "13:00",
-                "text": "🛣️ <strong>Red Canyon</strong> — arcos vermelhos na estrada!",
-                "type": ""
-            },
-            {
-                "time": "14:00",
-                "text": "🏨 Chegada em <strong>Springdale</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "14:30",
-                "text": "🚗 Dirigir pra <strong>Zion Canyon</strong> (sem shuttle no inverno!)",
-                "type": "drive"
-            },
-            {
-                "time": "15:00",
-                "text": "🥾 <strong>Emerald Pools Trail</strong> (Lower + Upper, ~4 km)",
-                "type": ""
-            },
-            {
-                "time": "16:30",
-                "text": "🏔️ <strong>Court of the Patriarchs</strong> — mirantes rápidos",
-                "type": ""
-            },
-            {
-                "time": "~17:30",
-                "text": "🌅 <strong>Pôr do sol no Canyon Junction Bridge</strong>",
-                "type": "highlight"
-            },
-            {
-                "time": "18:15",
-                "text": "🍽️ Jantar — <strong>Oscar's Cafe</strong> (948 Zion Park Blvd, Springdale). ~$12-18/pessoa",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🔭 Bryce é um dos melhores céus escuros do MUNDO!",
-            "☀️ Dia apertado (Bryce inteiro + drive + Zion sunset). Sair de Bryce às 12:30 garante chegar a tempo."
-        ]
-    },
-    {
-        "photo": "img/activities/canyon_overlook.jpg",
-        "shortLoc": "Zion",
-        "location": "Zion NP dia cheio → Page",
-        "route": "Trilhas épicas + rumo a Page! 🏞️🏜️",
-        "note": "Dia cheio em Zion! Depois estrada até Page — Horseshoe Bend fica pro amanhã.",
-        "region": "ut",
-        "items": [
-            {
-                "time": "07:00",
-                "text": "☕ Café em Springdale",
-                "type": ""
-            },
-            {
-                "time": "07:30",
-                "text": "🥾 <strong>Watchman Trail</strong> (~5 km, ~2h) — vista panorâmica!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:30",
-                "text": "🥾 <strong>Canyon Overlook Trail</strong> (~1.6 km, ~1h) — vista incrível!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:30",
-                "text": "🥾 <strong>Riverside Walk</strong> (~3.5 km) — trilha ao longo do rio Virgin!",
-                "type": ""
-            },
-            {
-                "time": "11:30",
-                "text": "🍽️ Almoço em Springdale",
-                "type": "food"
-            },
-            {
-                "time": "12:30",
-                "text": "🏁 <strong>Checkerboard Mesa</strong> — arenito com padrão xadrez!",
-                "type": ""
-            },
-            {
-                "time": "13:00",
-                "text": "🥾 <strong>Weeping Rock</strong> (~30 min)",
-                "type": ""
-            },
-            {
-                "time": "13:30",
-                "text": "🏛️ <strong>Zion Human History Museum</strong>",
-                "type": ""
-            },
-            {
-                "time": "14:15",
-                "text": "🥾 <strong>Pa'rus Trail</strong> (~1h, trilha leve)",
-                "type": ""
-            },
-            {
-                "time": "15:30",
-                "text": "🚗 Check-out + saída pra <strong>Page, AZ</strong> (~170 km, ~2h via US-89)",
-                "type": "drive"
-            },
-            {
-                "time": "17:30",
-                "text": "🏨 Chegada em <strong>Page</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "18:30",
-                "text": "🍽️ Jantar — <strong>Big John's Texas BBQ</strong> (153 S Lake Powell Blvd, Page) — brisket e pulled pork. ~$15-20/pessoa",
-                "type": "food"
-            }
-        ]
-    },
-    {
-        "photo": "img/activities/grand_canyon.jpg",
-        "shortLoc": "Monument Valley",
-        "location": "Page → Monument Valley → Grand Canyon South Rim",
-        "route": "Horseshoe Bend + Monument Valley + rumo ao Grand Canyon! 🏜️🎥",
-        "note": "Manhã em Page (Horseshoe Bend + Sand Cave), checkout definitivo, day-trip a Monument Valley e depois direto pro Grand Canyon South Rim.",
-        "region": "ut",
-        "items": [
-            { "time": "06:00", "text": "☕ Café cedo + <strong>Horseshoe Bend</strong> — mirante sobre o meandro do Colorado! Gratuito", "type": "highlight" },
-            { "time": "06:45", "text": "🏜️ <strong>Page Sand Cave</strong> — caverna de arenito com luz incrível!", "type": "highlight" },
-            { "time": "07:30", "text": "🚗 Check-out definitivo de Page + saída rumo a <strong>Monument Valley</strong> (~200 km, ~2h via US-160 → US-163)", "type": "drive" },
-            { "time": "09:30", "text": "🏜️ Chegada em <strong>Monument Valley</strong>", "type": "" },
-            { "time": "09:45", "text": "🚙 <strong>Valley Drive</strong> — loop cênico de 17 milhas dentro do parque Navajo (carro comum dá, devagar; 4x4 opcional)", "type": "highlight" },
-            { "time": "11:15", "text": "📸 <strong>John Ford's Point</strong> — mirante clássico dos westerns", "type": "highlight" },
-            { "time": "12:00", "text": "📸 <strong>Forrest Gump Point</strong> (US-163) — a reta icônica com as buttes ao fundo", "type": "highlight" },
-            { "time": "12:30", "text": "🍽️ Almoço em Kayenta", "type": "food" },
-            { "time": "13:30", "text": "🚗 Saída rumo ao <strong>Grand Canyon South Rim</strong> (~2h30-3h via US-160 → US-89 → AZ-64)", "type": "drive" },
-            { "time": "~16:30", "text": "🏨 Chegada em <strong>Tusayan / Grand Canyon South Rim</strong>! Check-in", "type": "" },
-            { "time": "17:15", "text": "📸 Mirante rápido no South Rim antes de escurecer", "type": "highlight" },
-            { "time": "18:30", "text": "🍽️ Jantar em Tusayan/Grand Canyon Village", "type": "food" }
-        ],
-        "tips": [
-            "⚡ Sem Supercharger em Kayenta/Monument Valley — saia de Page com carga alta.",
-            "🚗 Checkout definitivo de Page — não volta mais pra lá nessa viagem."
-        ]
-    },
-    {
-        "photo": "img/activities/hoover_dam.jpg",
-        "shortLoc": "Vegas",
-        "chargeStops": [
-            {
-                "name": "Kingman, AZ",
-                "leg": "Grand Canyon → Vegas",
-                "critical": false
-            }
-        ],
-        "location": "Grand Canyon South Rim → Las Vegas",
-        "route": "Grand Canyon + Hoover Dam + rumo a Vegas! 🏜️🎰",
-        "note": "Manhã de mirantes no South Rim (já hospedados), depois estrada até Las Vegas com parada no Hoover Dam.",
-        "region": "nv",
-        "items": [
-            {
-                "time": "08:00",
-                "text": "☕ Café em Tusayan/South Rim",
-                "type": ""
-            },
-            {
-                "time": "08:30",
-                "text": "📸 <strong>Mather Point</strong> — primeiro mirante!",
-                "type": "highlight"
-            },
-            {
-                "time": "09:00",
-                "text": "📸 <strong>Yavapai Point + Geology Museum</strong>",
-                "type": ""
-            },
-            {
-                "time": "09:30",
-                "text": "📸 <strong>Rim Trail</strong> — caminhar pela borda (~30 min)",
-                "type": ""
-            },
-            {
-                "time": "10:00",
-                "text": "📸 <strong>Hopi Point</strong> — um dos melhores mirantes!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:45",
-                "text": "📸 Mirantes extra se der tempo — <strong>Powell Point / Hermits Rest</strong>",
-                "type": ""
-            },
-            {
-                "time": "12:00",
-                "text": "🍽️ Almoço no <strong>Grand Canyon Village</strong>",
-                "type": "food"
-            },
-            {
-                "time": "13:00",
-                "text": "🚗 Check-out + saída rumo a <strong>Las Vegas</strong> (~450 km, ~4h via AZ-64 → I-40 W → US-93 S, com parada no Hoover Dam)",
-                "type": "drive"
-            },
-            {
-                "time": "14:30",
-                "text": "⚡ <strong>Supercharger Kingman, AZ</strong> (~200 km) — ~25 min",
+                "time": "No caminho",
+                "text": "⚡ Planejar recargas no navegador; <strong>Salt Lake City</strong> só se fizer sentido para a autonomia",
                 "type": "charge"
             },
             {
-                "time": "16:00",
-                "text": "🏜️ <strong>Hoover Dam</strong> — represa icônica no Colorado River! ~30-45 min",
-                "type": "highlight"
+                "time": "Almoço",
+                "text": "🥪 Pausa para almoço e descanso sem esticar o dia",
+                "type": "food"
             },
             {
-                "time": "16:45",
-                "text": "🚗 Seguir rumo a <strong>Las Vegas</strong> (~45 min)",
+                "time": "Tarde",
+                "text": "🚗 Seguir pela I-84 até <strong>Burley</strong>",
                 "type": "drive"
             },
             {
-                "time": "~17:30",
-                "text": "🎰 Chegada em <strong>Las Vegas</strong>! Check-in",
+                "time": "Chegada",
+                "text": "🏨 Check-in e descanso em Burley",
                 "type": ""
-            },
-            {
-                "time": "18:30",
-                "text": "📸 <strong>Welcome to Las Vegas Sign</strong> — foto icônica à noite!",
-                "type": "highlight"
-            },
-            {
-                "time": "19:30",
-                "text": "🍽️ Jantar — <strong>Secret Pizza</strong> (The Cosmopolitan, 3º andar) — pizza escondida. ~$15-20/pessoa",
-                "type": "food"
             }
         ],
-        "tips": [
-            "⚡ Hoover Dam fica no caminho — parada rápida sem desviar muito da rota.",
-            "⚡ Dia mais tranquilo agora que o Grand Canyon já foi visto no dia anterior chegando."
-        ]
-    },
-    {
-        "photo": "img/activities/mt_charleston.jpg",
-        "shortLoc": "Vegas",
-        "location": "Mt. Charleston + Valley of Fire",
-        "route": "Neve + arenito vermelho! 🏔️🔥",
-        "note": "Mt. Charleston de manhã (neve!) + Valley of Fire à tarde (melhor luz).",
-        "region": "nv",
-        "items": [
-            {
-                "time": "08:15",
-                "text": "☕ Café",
-                "type": ""
-            },
-            {
-                "time": "09:00",
-                "text": "🚗 Rumo a <strong>Mt. Charleston</strong> (~55 km, ~45 min)",
-                "type": "drive"
-            },
-            {
-                "time": "10:15",
-                "text": "🏔️ <strong>Kyle Canyon Scenic Drive</strong> — neve nas montanhas!",
-                "type": ""
-            },
-            {
-                "time": "10:45",
-                "text": "⛄ Parada — <strong>brincar na neve!</strong> Boneco de neve, guerra de bolas!",
-                "type": "highlight"
-            },
-            {
-                "time": "12:00",
-                "text": "☕ <strong>Mt. Charleston Lodge</strong> — chocolate quente com lareira!",
-                "type": "food"
-            },
-            {
-                "time": "12:45",
-                "text": "🚗 Volta pra Vegas (~45 min)",
-                "type": "drive"
-            },
-            {
-                "time": "13:30",
-                "text": "🍔 Almoço rápido",
-                "type": "food"
-            },
-            {
-                "time": "14:30",
-                "text": "🚗 Rumo a <strong>Valley of Fire</strong> (~45 min)",
-                "type": "drive"
-            },
-            {
-                "time": "15:15",
-                "text": "🔥 <strong>Valley of Fire</strong> — arenito vermelho surreal!",
-                "type": "highlight"
-            },
-            {
-                "time": "15:30",
-                "text": "🥾 <strong>Fire Wave Trail</strong> (~2 km) — ondas de rocha listrada!",
-                "type": "highlight"
-            },
-            {
-                "time": "16:15",
-                "text": "📸 <strong>Elephant Rock</strong>",
-                "type": ""
-            },
-            {
-                "time": "16:45",
-                "text": "📸 <strong>White Domes Trail</strong> (~1.8 km) — cânion colorido",
-                "type": ""
-            },
-            {
-                "time": "17:30",
-                "text": "🌅 Pôr do sol em Valley of Fire — ESPETACULAR!",
-                "type": "highlight"
-            },
-            {
-                "time": "18:30",
-                "text": "🚗 Volta pra Vegas (~45 min)",
-                "type": "drive"
-            },
-            {
-                "time": "19:30",
-                "text": "🍽️ Jantar — <strong>Fogo de Chão</strong> (3500 Las Vegas Blvd S) — 🇧🇷 churrascaria brasileira na Strip! ~$45-55/adulto",
-                "type": "food"
-            }
-        ],
-        "tips": [
-            "🏔️ Mt. Charleston: pode estar -5°C com neve! Levar casaco, luvas e botas."
-        ]
-    },
-    {
-        "photo": "img/activities/badwater_basin.jpg",
-        "shortLoc": "Death Valley",
-        "location": "Vegas → Death Valley NP → Vegas",
         "chargeStops": [
             {
-                "name": "Pahrump, NV",
-                "leg": "Vegas → Death Valley → Vegas",
+                "name": "Salt Lake City, UT",
+                "leg": "Bryce Canyon → Burley, Idaho",
+                "critical": false
+            },
+            {
+                "name": "Burley, ID",
+                "leg": "Bryce Canyon → Burley, Idaho",
                 "critical": false
             }
-        ],
-        "route": "Badwater Basin + Zabriskie Point! 🏜️",
-        "note": "Day trip pra Death Valley! ~450 km total. Fevereiro é a época ideal.",
-        "region": "nv",
+        ]
+    },
+    {
+        "photo": "img/activities/columbia_river_gorge.jpg",
+        "shortLoc": "Arlington",
+        "location": "Burley → Arlington, Oregon",
+        "route": "I-84 e Blue Mountains — 2 de 3 🚗",
+        "note": "Cerca de 7h45 ao volante, fora pausas, recarga e clima. Conferir Blue Mountains no TripCheck antes de sair.",
+        "region": "pnw",
         "items": [
             {
-                "time": "07:00",
-                "text": "☕ Café + saída de Vegas (carro carregado 100%)",
-                "type": ""
-            },
-            {
-                "time": "07:15",
-                "text": "🚗 Saída rumo a Death Valley (~200 km, ~2.5h via NV-160 → CA-190)",
-                "type": "drive"
-            },
-            {
-                "time": "09:45",
-                "text": "📸 <strong>Zabriskie Point</strong> — mirante icônico sobre badlands!",
-                "type": "highlight"
-            },
-            {
-                "time": "10:15",
-                "text": "🏜️ <strong>Furnace Creek Visitor Center</strong> — contexto do parque",
-                "type": ""
-            },
-            {
-                "time": "10:45",
-                "text": "🎨 <strong>Artist's Palette</strong> — estrada cênica com rochas coloridas",
-                "type": "highlight"
-            },
-            {
-                "time": "11:45",
-                "text": "🧂 <strong>Badwater Basin</strong> — ponto mais baixo da América do Norte (-86m)!",
-                "type": "highlight"
-            },
-            {
-                "time": "13:00",
-                "text": "🍽️ Almoço no Furnace Creek",
+                "time": "Cedo",
+                "text": "☕ Café e check-out em Burley",
                 "type": "food"
             },
             {
-                "time": "14:00",
-                "text": "🚗 Volta rumo a Las Vegas (~200 km, ~2.8h)",
+                "time": "Manhã",
+                "text": "🚗 Seguir pela I-84; sem desvio para Twin Falls",
                 "type": "drive"
             },
             {
-                "time": "16:45",
-                "text": "⚡ Supercharger Pahrump (checar disponibilidade)",
+                "time": "No caminho",
+                "text": "⚡ Validar recarga em <strong>Baker City</strong> ou <strong>Pendleton</strong>",
                 "type": "charge"
             },
             {
-                "time": "17:30",
-                "text": "🏨 Chegada em Vegas — descanso",
-                "type": ""
+                "time": "Almoço",
+                "text": "🥪 Pausa para almoço e descanso, conforme o andamento da viagem",
+                "type": "food"
             },
             {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Raising Cane's</strong> (3717 Las Vegas Blvd S) — chicken tenders. ~$10-14/pessoa",
-                "type": "food"
+                "time": "Tarde",
+                "text": "🚗 Continuar pela I-84 até <strong>Arlington</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "Chegada",
+                "text": "🏨 Check-in em Arlington; noite sem programação",
+                "type": ""
             }
         ],
-        "tips": [
-            "🌡️ Fevereiro: clima ameno em Death Valley (15-20°C dia).",
-            "⚡ Sem Supercharger dentro do parque — sair de Vegas com carga cheia."
+        "chargeStops": [
+            {
+                "name": "Baker City, OR",
+                "leg": "Burley → Arlington, Oregon",
+                "critical": false
+            },
+            {
+                "name": "Pendleton, OR",
+                "leg": "Burley → Arlington, Oregon",
+                "critical": false
+            }
         ]
     },
     {
-        "photo": "img/activities/hollywood_sign.jpg",
-        "shortLoc": "LA",
-        "chargeStops": [
+        "photo": "img/activities/columbia_river_gorge.jpg",
+        "shortLoc": "Olympic",
+        "location": "Arlington → Forks, Washington",
+        "route": "Columbia River Gorge e chegada a Olympic — 3 de 3 🌲",
+        "note": "Cerca de 7h50 ao volante. Chegar e descansar; o parque fica para os três dias seguintes.",
+        "region": "pnw",
+        "items": [
             {
-                "name": "Barstow, CA",
-                "leg": "Vegas → LA",
-                "critical": false
+                "time": "Cedo",
+                "text": "☕ Café e check-out em Arlington",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Seguir pela I-84 no <strong>Columbia River Gorge</strong>, depois I-205 e I-5",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Validar recarga em <strong>Hood River</strong>, <strong>Centralia</strong> ou <strong>Aberdeen</strong>",
+                "type": "charge"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Pausa para almoço e descanso",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🚗 US-12 para Aberdeen e US-101 até <strong>Forks</strong>, sem desvio para Olympia",
+                "type": "drive"
+            },
+            {
+                "time": "Chegada",
+                "text": "🏨 Check-in em Forks — quatro noites",
+                "type": ""
             }
         ],
-        "location": "Las Vegas → Los Angeles",
-        "route": "Vegas → Santa Monica! 🌴🏖️",
-        "note": "Última perna! Vegas até LA (~462 km), Santa Monica Pier ao pôr do sol.",
+        "chargeStops": [
+            {
+                "name": "Hood River, OR",
+                "leg": "Arlington → Forks, Washington",
+                "critical": false
+            },
+            {
+                "name": "Centralia, WA",
+                "leg": "Arlington → Forks, Washington",
+                "critical": false
+            },
+            {
+                "name": "Aberdeen, WA",
+                "leg": "Arlington → Forks, Washington",
+                "critical": false
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/hoh_rain_forest.jpg",
+        "shortLoc": "Olympic",
+        "location": "Olympic National Park — floresta",
+        "route": "Hoh Rain Forest, se a estrada estiver aberta 🌿",
+        "note": "Trocar este dia com o da costa ou com o dia livre se o clima exigir.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café em Forks",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "ℹ️ Conferir as condições da estrada para <strong>Hoh Rain Forest</strong>",
+                "type": ""
+            },
+            {
+                "time": "Manhã",
+                "text": "🌿 <strong>Hall of Mosses</strong>, se a região estiver acessível",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Piquenique ou almoço em Forks",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🌲 Se o acesso ao Hoh estiver fechado, considerar <strong>Lake Crescent</strong> e <strong>Marymere Falls</strong>",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🛌 Voltar a Forks com calma",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/ruby_beach.jpg",
+        "shortLoc": "Olympic",
+        "location": "Olympic National Park — costa",
+        "route": "Ruby Beach ou Rialto Beach 🌊",
+        "note": "Escolher uma praia como prioridade e usar a segunda apenas se maré, clima e luz permitirem.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e conferir previsão e marés",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🌊 Escolher <strong>Ruby Beach</strong> ou <strong>Rialto Beach</strong>",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Almoço ou piquenique conforme o clima",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "📸 Segunda praia só se houver tempo e acesso seguro",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🛌 Voltar a Forks; manter o próximo dia flexível",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/lake_crescent.jpg",
+        "shortLoc": "Olympic",
+        "location": "Forks / Olympic — dia livre",
+        "route": "Dia extra para descanso ou tempo ruim ☕",
+        "note": "Sem deslocamento obrigatório. Usar a folga para reorganizar os passeios de floresta e costa, se preciso.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café sem pressa em Forks",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🛌 Descanso ou tempo livre perto do hotel",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🍽️ Almoço sem horário fixo",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🌲 Se quiser sair, escolher uma parada curta ou visita que o clima impediu",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🧳 Preparar a saída para a costa do Oregon",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/astoria.jpg",
+        "shortLoc": "Cannon Beach",
+        "location": "Forks → Astoria → Cannon Beach",
+        "route": "De Olympic à costa do Oregon 🌊",
+        "note": "Astoria é uma pausa curta, não um segundo roteiro completo.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out em Forks",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Descer pela US-101 rumo a <strong>Astoria</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Avaliar recarga em <strong>Aberdeen</strong>",
+                "type": "charge"
+            },
+            {
+                "time": "Almoço",
+                "text": "🍽️ Almoço ou caminhada curta em Astoria",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🚗 Seguir a <strong>Cannon Beach</strong> para duas noites",
+                "type": "drive"
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🏨 Check-in e passeio leve se houver luz",
+                "type": ""
+            }
+        ],
+        "chargeStops": [
+            {
+                "name": "Aberdeen, WA",
+                "leg": "Forks → Astoria → Cannon Beach",
+                "critical": false
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/haystack_rock.jpg",
+        "shortLoc": "Cannon Beach",
+        "location": "Cannon Beach — dia livre",
+        "route": "Praia, centrinho e descanso 🏖️",
+        "note": "Dia sem deslocamento obrigatório. Ecola State Park é opcional, conforme acesso e vontade.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café no centrinho",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🏖️ Ver <strong>Haystack Rock</strong> com atenção à maré",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🍽️ Almoço em Cannon Beach",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🌲 <strong>Ecola State Park</strong> se o acesso estiver aberto e der vontade",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🛌 Descanso na mesma hospedagem",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/heceta_head.jpg",
+        "shortLoc": "Coos Bay",
+        "location": "Cannon Beach → Coos Bay",
+        "route": "Costa central do Oregon 🌊",
+        "note": "Escolher Heceta Head ou Cape Perpetua como parada principal; não é preciso encaixar os dois.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Descer pela US-101",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Avaliar recarga em <strong>Lincoln City</strong> ou na chegada a <strong>Coos Bay</strong>",
+                "type": "charge"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Pausa para almoço na estrada",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🌅 <strong>Heceta Head</strong> ou <strong>Cape Perpetua</strong>, conforme o clima",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🏨 Pernoite em Coos Bay",
+                "type": ""
+            }
+        ],
+        "chargeStops": [
+            {
+                "name": "Lincoln City, OR",
+                "leg": "Cannon Beach → Coos Bay",
+                "critical": false
+            },
+            {
+                "name": "Coos Bay, OR",
+                "leg": "Cannon Beach → Coos Bay",
+                "critical": false
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/samuel_boardman.jpg",
+        "shortLoc": "Crescent City",
+        "location": "Coos Bay → Crescent City",
+        "route": "Costa sul do Oregon e chegada à Califórnia 🌊",
+        "note": "Escolher só um mirante do corredor Samuel H. Boardman se o tempo estiver apertado.",
+        "region": "pnw",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out em Coos Bay",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Seguir pela US-101 com parada breve em <strong>Bandon</strong> se houver tempo",
+                "type": "drive"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Almoço ou lanche na estrada",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🌊 Um mirante do <strong>Samuel H. Boardman Scenic Corridor</strong>, se o acesso estiver bom",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🚗 Seguir a <strong>Crescent City</strong> antes de escurecer, se possível",
+                "type": "drive"
+            },
+            {
+                "time": "Chegada",
+                "text": "🏨 Pernoite em Crescent City",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/fern_canyon.jpg",
+        "shortLoc": "Redwood",
+        "location": "Crescent City → Redwood → Eureka / Arcata",
+        "route": "Sequoias costeiras sem pressa 🌲",
+        "note": "Prioridade em Jedediah Smith. Uma segunda caminhada entra apenas com tempo e acesso.",
         "region": "ca",
         "items": [
             {
-                "time": "08:00",
-                "text": "☕ Café + check-out de Las Vegas",
+                "time": "Manhã",
+                "text": "☕ Café e check-out em Crescent City",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🌲 Passeio curto em <strong>Jedediah Smith</strong>, conforme acesso",
                 "type": ""
             },
             {
-                "time": "08:30",
-                "text": "🚗 Saída rumo a <strong>Los Angeles</strong> (~462 km, ~4.5h via I-15 S)",
+                "time": "Almoço",
+                "text": "🥪 Almoço ou piquenique",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🥾 Escolher <strong>Prairie Creek</strong> ou <strong>Lady Bird Johnson Grove</strong> se sobrar tempo",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🚗 Continuar pela US-101 até <strong>Eureka</strong> ou <strong>Arcata</strong>",
                 "type": "drive"
             },
             {
-                "time": "09:30",
-                "text": "👽 <strong>Alien Fresh Jerky</strong> (Baker) — loja alien + 🌡️ <strong>World's Tallest Thermometer</strong>!",
+                "time": "Chegada",
+                "text": "🏨 Pernoite em Eureka / Arcata",
                 "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/golden_gate_bridge.jpg",
+        "shortLoc": "SF",
+        "location": "Eureka / Arcata → San Francisco",
+        "route": "Chegada pela Golden Gate 🌉",
+        "note": "A travessia da ponte faz parte do caminho. Se a visibilidade estiver ruim, deixar o mirante para o fim do dia seguinte.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out",
+                "type": "food"
             },
             {
-                "time": "10:30",
-                "text": "⚡ <strong>Supercharger Barstow, CA</strong> (~200 km) — ~25 min",
+                "time": "Manhã",
+                "text": "🚗 Descer pela US-101 rumo à baía",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Avaliar recarga em <strong>Leggett</strong> ou outra parada indicada no navegador",
                 "type": "charge"
             },
             {
-                "time": "11:00",
-                "text": "🎨 <strong>Elmer's Bottle Tree Ranch</strong> (Oro Grande) — 'árvores' de garrafas!",
-                "type": ""
-            },
-            {
-                "time": "13:00",
-                "text": "🏨 Chegada em <strong>Los Angeles</strong>! Check-in",
-                "type": ""
-            },
-            {
-                "time": "14:00",
-                "text": "🍽️ Almoço — <strong>Grand Central Market</strong> (317 S Broadway, DTLA) — mercado gastronômico. ~$10-18/pessoa",
+                "time": "Almoço",
+                "text": "🍽️ Pausa para almoço durante o deslocamento",
                 "type": "food"
             },
             {
-                "time": "15:30",
-                "text": "🌴 <strong>Venice Beach</strong> — boardwalk, Muscle Beach, artistas de rua",
+                "time": "Tarde",
+                "text": "🌉 Se houver luz e visibilidade, parar num mirante do lado de Marin e cruzar a <strong>Golden Gate Bridge</strong>",
                 "type": ""
             },
             {
-                "time": "17:00",
-                "text": "🏖️ <strong>Santa Monica Pier</strong> — roda-gigante, Route 66 End Sign!",
-                "type": "highlight"
-            },
+                "time": "Noite",
+                "text": "🏨 Check-in; escolher Chinatown, Nintendo em Union Square ou jantar em North Beach",
+                "type": ""
+            }
+        ],
+        "chargeStops": [
             {
-                "time": "17:30",
-                "text": "🌅 Sunset na praia!",
-                "type": "highlight"
-            },
+                "name": "Leggett, CA",
+                "leg": "Eureka / Arcata → San Francisco",
+                "critical": false
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/alcatraz.jpg",
+        "shortLoc": "SF",
+        "location": "San Francisco — Alcatraz e waterfront",
+        "route": "Alcatraz e Pier 39 🛥️",
+        "note": "Day Tour oficial com desembarque na ilha, previsto para a manhã de 13/02. Horário e disponibilidade ainda não confirmados.",
+        "region": "ca",
+        "items": [
             {
-                "time": "19:00",
-                "text": "🍽️ Jantar — <strong>Bubba Gump Shrimp Co.</strong> (Santa Monica Pier) — frutos do mar, temático Forrest Gump. ~$20-30/pessoa",
+                "time": "Manhã",
+                "text": "☕ Café antes de ir ao Pier 33",
                 "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🛥️ <strong>Alcatraz</strong> — ferry do Pier 33, ilha e audioguia da prisão; separar cerca de três horas",
+                "type": "highlight"
+            },
+            {
+                "time": "Almoço",
+                "text": "🍽️ Almoço junto ao waterfront",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🦭 Caminhar até <strong>Pier 39</strong> e <strong>Fisherman’s Wharf</strong>",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🌉 Mirante da <strong>Golden Gate</strong> se ficou faltando; Lombard Street ou Ferry Building só como extra",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/tunnel_view.jpg",
+        "shortLoc": "Yosemite",
+        "location": "San Francisco → Yosemite",
+        "route": "Yosemite pelo oeste 🏞️",
+        "note": "Não depender da Tioga Road. Deixar a chegada flexível, sem trilha marcada.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out em San Francisco",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Seguir para <strong>Yosemite</strong> pelo lado oeste",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Conferir recarga e requisitos de tração antes de entrar na serra",
+                "type": "charge"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Pausa para almoço no caminho",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🏨 Check-in na região do vale ou em El Portal — três noites",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🌦️ Conferir qual dos próximos dias tem as melhores condições para o vale",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/half_dome.jpg",
+        "shortLoc": "Yosemite",
+        "location": "Yosemite — dia flexível",
+        "route": "Feriado sem compromisso fixo ❄️",
+        "note": "É feriado federal. Se for o dia de melhor tempo, antecipar a programação de Yosemite Valley.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café sem pressa",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🌦️ Conferir o tempo, exigência de correntes e condições das trilhas",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Almoço perto da base ou no vale",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🏞️ Caminhada curta no vale, neve ou descanso; sem desvio obrigatório",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🛌 Dormir na mesma base",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/el_capitan.jpg",
+        "shortLoc": "Yosemite",
+        "location": "Yosemite Valley",
+        "route": "Um dia inteiro no vale 🏔️",
+        "note": "Trocar com o dia anterior se o tempo ajudar. Não é preciso encaixar Mariposa Grove ou outra região.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café antes de sair para o vale",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🏔️ <strong>El Capitan Meadow</strong>, conforme acesso e visibilidade",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Almoço ou piquenique no vale",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "💧 <strong>Lower Yosemite Fall</strong> ou <strong>Tunnel View</strong>, conforme as condições",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "❄️ Se o vale já foi bem aproveitado na véspera, descansar ou repetir um passeio curto com calma",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/general_grant.jpg",
+        "shortLoc": "Sequoia",
+        "location": "Yosemite → Three Rivers",
+        "route": "Sierra Nevada pelo lado oeste 🌲",
+        "note": "Grant Grove é opcional via CA-180. Não contar com Cedar Grove nem com a ligação interna entre os parques.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Descer pelo lado oeste rumo a <strong>Three Rivers</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Avaliar recarga em <strong>Fresno</strong> ou <strong>Visalia</strong>",
+                "type": "charge"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Pausa para almoço no caminho",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🌲 Desvio para <strong>Grant Grove</strong> apenas com estrada aberta e tempo de sobra",
+                "type": ""
+            },
+            {
+                "time": "Chegada",
+                "text": "🏨 Check-in em <strong>Three Rivers</strong> — duas noites",
+                "type": ""
+            }
+        ],
+        "chargeStops": [
+            {
+                "name": "Fresno, CA",
+                "leg": "Yosemite → Three Rivers",
+                "critical": false
+            },
+            {
+                "name": "Visalia, CA",
+                "leg": "Yosemite → Three Rivers",
+                "critical": false
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/general_sherman_tree.jpg",
+        "shortLoc": "Sequoia",
+        "location": "Sequoia National Park",
+        "route": "General Sherman e Congress Trail 🌲",
+        "note": "Evitar passeios longos se houver gelo; conferir regras de tração e o retorno a Three Rivers.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e conferir estradas antes de subir",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🌲 <strong>General Sherman Tree</strong>, se a área estiver acessível",
+                "type": "highlight"
+            },
+            {
+                "time": "Almoço",
+                "text": "🥪 Levar lanche ou almoçar conforme as condições",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🥾 Trecho curto do <strong>Congress Trail</strong>, se a trilha estiver boa",
+                "type": ""
+            },
+            {
+                "time": "Fim da tarde",
+                "text": "🛌 Voltar a Three Rivers com margem de luz",
+                "type": ""
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/three_rivers_ca.jpg",
+        "shortLoc": "LA",
+        "location": "Three Rivers → Los Angeles",
+        "route": "Chegada a Los Angeles 🌴",
+        "note": "Três noites em LA antes do voo fixo. Deixar a chegada leve.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café e check-out em Three Rivers",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🚗 Seguir rumo a <strong>Los Angeles</strong>",
+                "type": "drive"
+            },
+            {
+                "time": "No caminho",
+                "text": "⚡ Avaliar recarga em <strong>Visalia</strong> e planejar as próximas etapas pelo navegador",
+                "type": "charge"
+            },
+            {
+                "time": "Almoço",
+                "text": "🍽️ Pausa para almoço conforme o deslocamento",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🏨 Check-in em LA — três noites",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🚶 Caminhada curta ou jantar perto da hospedagem",
+                "type": ""
+            }
+        ],
+        "chargeStops": [
+            {
+                "name": "Visalia, CA",
+                "leg": "Three Rivers → Los Angeles",
+                "critical": false
+            }
+        ]
+    },
+    {
+        "photo": "img/activities/santa_monica_pier.jpg",
+        "shortLoc": "LA",
+        "location": "Los Angeles — litoral",
+        "route": "Santa Monica e Venice se der vontade 🌴",
+        "note": "Evitar atravessar a cidade. Ficar pelo litoral e deixar o dia leve.",
+        "region": "ca",
+        "items": [
+            {
+                "time": "Manhã",
+                "text": "☕ Café perto da hospedagem",
+                "type": "food"
+            },
+            {
+                "time": "Manhã",
+                "text": "🌴 Caminhar em <strong>Santa Monica</strong>",
+                "type": ""
+            },
+            {
+                "time": "Almoço",
+                "text": "🍽️ Almoço na região da praia",
+                "type": "food"
+            },
+            {
+                "time": "Tarde",
+                "text": "🏖️ <strong>Venice</strong> se der vontade, sem compromisso",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🛌 Voltar com calma ao hotel",
+                "type": ""
             }
         ]
     },
     {
         "photo": "img/activities/griffith_observatory.jpg",
         "shortLoc": "LA",
-        "location": "LA dia cheio",
-        "route": "Science Center + Getty + Griffith! 🎬",
-        "note": "LA dia cheio! Science Center, La Brea, Getty, Griffith Observatory.",
+        "location": "Los Angeles — passeio principal à escolha",
+        "route": "Science Center ou Getty, sem pressa 🎬",
+        "note": "Escolher um passeio principal. Griffith só se houver tempo, energia e boa visibilidade.",
         "region": "ca",
         "items": [
             {
-                "time": "08:30",
-                "text": "☕ Café",
-                "type": ""
-            },
-            {
-                "time": "09:00",
-                "text": "🚀 <strong>California Science Center</strong> — Space Shuttle Endeavour! Gratuito. ~2h",
-                "type": "highlight"
-            },
-            {
-                "time": "11:30",
-                "text": "🦕 <strong>La Brea Tar Pits & Museum</strong> — fósseis de mamutes! ~$25/adulto",
-                "type": "highlight"
-            },
-            {
-                "time": "13:00",
-                "text": "🍽️ Almoço no Fairfax District",
+                "time": "Manhã",
+                "text": "☕ Café e conferir o horário da atração escolhida",
                 "type": "food"
             },
             {
-                "time": "14:00",
-                "text": "🏛️ <strong>Getty Center</strong> — museu gratuito com vista panorâmica de LA!",
-                "type": "highlight"
-            },
-            {
-                "time": "16:30",
-                "text": "🌆 Pôr do sol no Getty!",
-                "type": "highlight"
-            },
-            {
-                "time": "17:30",
-                "text": "🛒 Compras de última hora — Target/outlets",
+                "time": "Manhã",
+                "text": "🔬 Escolher <strong>California Science Center</strong> ou <strong>Getty Center</strong>",
                 "type": ""
             },
             {
-                "time": "18:30",
-                "text": "🧳 Hotel — arrumar malas",
-                "type": ""
-            },
-            {
-                "time": "19:00",
-                "text": "🍽️ Jantar de despedida — <strong>In-N-Out Burger</strong> — o clássico californiano! ~$10/pessoa",
+                "time": "Almoço",
+                "text": "🍽️ Almoço perto da atração",
                 "type": "food"
             },
             {
-                "time": "20:30",
-                "text": "🔭 <strong>Griffith Observatory à noite</strong> — LA iluminada! Última noite da viagem",
-                "type": "highlight"
+                "time": "Fim da tarde",
+                "text": "🌇 <strong>Griffith Observatory</strong> apenas se der vontade e as condições ajudarem",
+                "type": ""
+            },
+            {
+                "time": "Noite",
+                "text": "🧳 Organizar malas e devolução do carro para a manhã seguinte",
+                "type": ""
             }
         ]
     },
@@ -2502,181 +1565,147 @@ const hotels = [
     },
     {
         "num": 2,
-        "name": "Three Rivers, CA (Sequoia)",
+        "name": "Las Vegas, NV",
         "checkin": "25/01",
-        "checkout": "26/01",
-        "nights": 1
+        "checkout": "29/01",
+        "nights": 4
     },
     {
         "num": 3,
-        "name": "Fishcamp, CA (Yosemite)",
-        "checkin": "26/01",
-        "checkout": "29/01",
-        "nights": 3
+        "name": "Springdale, UT (Zion)",
+        "checkin": "29/01",
+        "checkout": "31/01",
+        "nights": 2
     },
     {
         "num": 4,
-        "name": "San Francisco, CA",
-        "checkin": "29/01",
+        "name": "Bryce Canyon City / Tropic, UT",
+        "checkin": "31/01",
         "checkout": "01/02",
-        "nights": 3
+        "nights": 1
     },
     {
         "num": 5,
-        "name": "Eureka / Arcata, CA",
+        "name": "Burley, ID",
         "checkin": "01/02",
         "checkout": "02/02",
         "nights": 1
     },
     {
         "num": 6,
-        "name": "Crescent City, CA (Redwood)",
+        "name": "Arlington, OR",
         "checkin": "02/02",
         "checkout": "03/02",
         "nights": 1
     },
     {
         "num": 7,
-        "name": "Coos Bay, OR",
+        "name": "Forks, WA (Olympic)",
         "checkin": "03/02",
-        "checkout": "04/02",
-        "nights": 1
+        "checkout": "07/02",
+        "nights": 4
     },
     {
         "num": 8,
         "name": "Cannon Beach, OR",
-        "checkin": "04/02",
-        "checkout": "05/02",
-        "nights": 1
+        "checkin": "07/02",
+        "checkout": "09/02",
+        "nights": 2
     },
     {
         "num": 9,
-        "name": "Forks / Port Angeles, WA (Olympic)",
-        "checkin": "05/02",
-        "checkout": "08/02",
-        "nights": 3
-    },
-    {
-        "num": 10,
-        "name": "Pendleton, OR",
-        "checkin": "08/02",
-        "checkout": "09/02",
-        "nights": 1
-    },
-    {
-        "num": 11,
-        "name": "Twin Falls, ID",
+        "name": "Coos Bay, OR",
         "checkin": "09/02",
         "checkout": "10/02",
         "nights": 1
     },
     {
-        "num": 12,
-        "name": "Moab, UT (Arches/Canyonlands)",
+        "num": 10,
+        "name": "Crescent City, CA",
         "checkin": "10/02",
-        "checkout": "13/02",
-        "nights": 3
+        "checkout": "11/02",
+        "nights": 1
+    },
+    {
+        "num": 11,
+        "name": "Eureka / Arcata, CA",
+        "checkin": "11/02",
+        "checkout": "12/02",
+        "nights": 1
+    },
+    {
+        "num": 12,
+        "name": "San Francisco, CA",
+        "checkin": "12/02",
+        "checkout": "14/02",
+        "nights": 2
     },
     {
         "num": 13,
-        "name": "Bryce Canyon, UT",
-        "checkin": "13/02",
-        "checkout": "14/02",
-        "nights": 1
-    },
-    {
-        "num": 14,
-        "name": "Springdale, UT (Zion)",
+        "name": "Yosemite Valley / El Portal, CA",
         "checkin": "14/02",
-        "checkout": "15/02",
-        "nights": 1
-    },
-    {
-        "num": 15,
-        "name": "Page, AZ (Horseshoe Bend)",
-        "checkin": "15/02",
-        "checkout": "16/02",
-        "nights": 1
-    },
-    {
-        "num": 16,
-        "name": "Tusayan, AZ (Grand Canyon South Rim)",
-        "checkin": "16/02",
         "checkout": "17/02",
-        "nights": 1
-    },
-    {
-        "num": 17,
-        "name": "Las Vegas, NV",
-        "checkin": "17/02",
-        "checkout": "20/02",
         "nights": 3
     },
     {
-        "num": 18,
-        "name": "Los Angeles, CA",
-        "checkin": "20/02",
-        "checkout": "22/02",
+        "num": 14,
+        "name": "Three Rivers, CA (Sequoia)",
+        "checkin": "17/02",
+        "checkout": "19/02",
         "nights": 2
+    },
+    {
+        "num": 15,
+        "name": "Los Angeles, CA",
+        "checkin": "19/02",
+        "checkout": "22/02",
+        "nights": 3
     }
 ];
 
 
 const parks = [
     {
-        "name": "🌲 Sequoia + Kings Canyon NP",
-        "days": "Dia 6",
-        "highlights": "General Sherman Tree (maior árvore!), Congress Trail, Moro Rock, General Grant Tree, Tunnel Log."
-    },
-    {
-        "name": "🏞️ Yosemite National Park",
-        "days": "Dias 7–8",
-        "highlights": "Tunnel View, El Capitan, Half Dome, Yosemite Falls, Snow Tubing, Mirror Lake."
-    },
-    {
-        "name": "🌲 Redwood National Park",
-        "days": "Dia 13",
-        "highlights": "Jedediah Smith, Fern Canyon (Jurassic Park 2!), Tall Trees, Lady Bird Johnson, Avenue of Giants."
-    },
-    {
-        "name": "🌲 Olympic National Park",
-        "days": "Dias 17–18",
-        "highlights": "Hoh Rain Forest, Hall of Mosses, Ruby Beach, Sol Duc Falls, Rialto Beach."
-    },
-    {
-        "name": "🏜️ Canyonlands National Park",
-        "days": "Dia 22",
-        "highlights": "Mesa Arch sunrise, Grand View Point, Upheaval Dome, Aztec Butte."
-    },
-    {
-        "name": "🏜️ Arches National Park",
-        "days": "Dia 23",
-        "highlights": "Delicate Arch, Windows, Double Arch, Landscape Arch (93m!), Fiery Furnace."
-    },
-    {
-        "name": "🏜️ Capitol Reef National Park",
-        "days": "Dia 24",
-        "highlights": "Petroglífos Fremont, Hickman Bridge Trail, Fruita Historic District, Scenic Drive."
-    },
-    {
-        "name": "🏔️ Bryce Canyon National Park",
-        "days": "Dias 24–25",
-        "highlights": "Navajo Loop, Queen's Garden, hoodoos, Bryce Amphitheater, stargazing!"
+        "name": "🏜️ Death Valley National Park",
+        "days": "Dia 7",
+        "highlights": "Bate-volta opcional de Las Vegas: Zabriskie Point e Badwater Basin, se acessíveis.",
+        "visitItem": "Zabriskie Point"
     },
     {
         "name": "🏞️ Zion National Park",
-        "days": "Dias 25–26",
-        "highlights": "Watchman Trail, Emerald Pools, Canyon Overlook, Riverside Walk, Court of the Patriarchs."
+        "days": "Dia 10",
+        "highlights": "Riverside Walk e Watchman Trail; base em Springdale."
     },
     {
-        "name": "🏜️ Grand Canyon National Park",
-        "days": "Dias 27–28",
-        "highlights": "South Rim, Mather Point, Yavapai Point + Geology Museum, Hopi Point, Rim Trail."
+        "name": "🏔️ Bryce Canyon National Park",
+        "days": "Dia 11",
+        "highlights": "Sunset Point e Sunrise Point, conforme neve, gelo e acesso."
     },
     {
-        "name": "🏜️ Death Valley National Park",
-        "days": "Dia 30",
-        "highlights": "Badwater Basin (-86m, ponto mais baixo da América do Norte), Zabriskie Point, Artist's Palette."
+        "name": "🌲 Olympic National Park",
+        "days": "Dias 15–17",
+        "highlights": "Hoh Rain Forest, Ruby Beach ou Rialto Beach e um dia flexível em Forks."
+    },
+    {
+        "name": "🌲 Redwood National Park",
+        "days": "Dia 22",
+        "highlights": "Jedediah Smith, Prairie Creek e Lady Bird Johnson Grove como opções."
+    },
+    {
+        "name": "🏞️ Yosemite National Park",
+        "days": "Dias 26–27",
+        "highlights": "Yosemite Valley, El Capitan Meadow, Lower Yosemite Fall e Tunnel View."
+    },
+    {
+        "name": "🌲 Kings Canyon National Park",
+        "days": "Dia 28",
+        "highlights": "Grant Grove como desvio opcional; não contar com Cedar Grove no inverno.",
+        "visitItem": "Grant Grove"
+    },
+    {
+        "name": "🌲 Sequoia National Park",
+        "days": "Dia 29",
+        "highlights": "General Sherman Tree e Congress Trail, conforme estradas e trilhas."
     }
 ];
 

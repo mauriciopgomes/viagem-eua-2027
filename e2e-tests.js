@@ -123,26 +123,25 @@ function assert(condition, msg) {
             assertEqual(count, 33, 'Day pills with aria-label');
         });
 
-        await test('Select day 5 (voo NYC→LAX) — hero updates + no CSP errors', async () => {
+        await test('Select day 5 (LAX → Las Vegas) — hero updates + no CSP errors', async () => {
             const errors = [];
             page.on('console', msg => { if (msg.type() === 'error' && msg.text().includes('Content Security Policy')) errors.push(msg.text()); });
             await page.locator('.day-pill[data-d="5"]').click();
             await page.waitForTimeout(800);
             const heroSrc = await page.locator('#heroImg').getAttribute('src');
             const count = await page.locator('.activity-card').count();
-            assert(heroSrc.includes('dia-05'), `Hero src: ${heroSrc}`);
+            assert(heroSrc.includes('welcome_to_las_vegas'), `Hero src: ${heroSrc}`);
             assert(count >= 3, `Expected ≥3 activities for day 5, got ${count}`);
             assert(errors.length === 0, `CSP violations: ${errors.length}`);
         });
 
-        await test('Select day 15 (Yosemite) — hero updates', async () => {
-            await page.locator('.day-pill[data-d="15"]').click();
+        await test('Select day 24 — Alcatraz appears in the day and hero', async () => {
+            await page.locator('.day-pill[data-d="24"]').click();
             await page.waitForTimeout(800);
             const heroSrc = await page.locator('#heroImg').getAttribute('src');
-            const count = await page.locator('.activity-card').count();
-            // dayPhotos[15] is whatever photo data.js assigns to day 15 — just verify it changed
-            assert(heroSrc && heroSrc.includes('dia-'), `Hero src not a dia image: ${heroSrc}`);
-            assert(count >= 3, `Expected ≥3 activities for day 15, got ${count}`);
+            assert(heroSrc && heroSrc.includes('alcatraz'), `Hero src: ${heroSrc}`);
+            const schedule = await page.locator('#ds-24').textContent();
+            assert(schedule.includes('Alcatraz') && schedule.includes('Pier 33'), 'Day 24 should include the island ferry');
         });
 
         await test('Select day 1 and return to start', async () => {

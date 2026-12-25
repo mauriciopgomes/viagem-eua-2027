@@ -424,10 +424,26 @@ function renderSidebar() {
     el.innerHTML = html;
 }
 
+// ==================== ITINERARY STATE ====================
+// Days 5–32 were replaced: never fall back to their original positional keys.
+// This is a route identifier shared by all devices, not an app/cache version.
+// Put it before the day number so old sync clients cannot paint scoped keys
+// onto numeric DOM IDs. Days 1–4 and 33 still share their original keys.
+function itineraryStateId(dayNum, itemIdx) {
+    var scope = dayNum >= 5 && dayNum <= 32 ? 'routev2-' : '';
+    return scope + dayNum + (itemIdx === undefined ? '' : '-' + itemIdx);
+}
+
+function parseItineraryStateKey(key) {
+    var match = /^(check|fav|note)-(?:[a-z][a-z0-9]*-)?(\d+)(?:-(\d+))?$/.exec(key);
+    if (!match || (match[1] === 'note') !== (match[3] === undefined)) return null;
+    return { kind: match[1], day: match[2], item: match[3] };
+}
+
 // ==================== ACTIVITY CHECKLIST ====================
 function toggleCheck(dayNum, itemIdx, event) {
     event.stopPropagation();
-    var key = 'check-' + dayNum + '-' + itemIdx;
+    var key = 'check-' + itineraryStateId(dayNum, itemIdx);
     var done = localStorage.getItem(key) === '1';
     localStorage.setItem(key, done ? '0' : '1');
     updateCheckUI(dayNum, itemIdx, !done);
@@ -436,7 +452,7 @@ function toggleCheck(dayNum, itemIdx, event) {
 }
 
 function isChecked(dayNum, itemIdx) {
-    return localStorage.getItem('check-' + dayNum + '-' + itemIdx) === '1';
+    return localStorage.getItem('check-' + itineraryStateId(dayNum, itemIdx)) === '1';
 }
 
 function updateCheckUI(dayNum, itemIdx, done) {
@@ -946,104 +962,80 @@ var mapScrubDay = 1;
 // Day → coordinate mapping for fly-to
 var dayCoords = {
     1:[40.7580,-73.9855], 2:[40.7580,-73.9855], 3:[40.7580,-73.9855], 4:[40.7580,-73.9855],
-    5:[36.4519,-118.9054], 6:[36.7978,-118.5551], 7:[37.4877,-119.6423], 8:[37.4877,-119.6423],
-    9:[37.7749,-122.4194],
-    10:[37.7749,-122.4194], 11:[37.7749,-122.4194],
-    12:[40.8021,-124.1637], 13:[41.7558,-124.2026],
-    14:[43.3665,-124.2179], 15:[45.8918,-123.9615],
-    16:[47.9504,-124.3855], 17:[47.9504,-124.3855], 18:[47.9504,-124.3855],
-    19:[45.6721,-118.7886],
-    20:[42.5558,-114.4701],
-    21:[38.5733,-109.5498], 22:[38.5733,-109.5498], 23:[38.5733,-109.5498],
-    24:[37.6283,-112.1677],
-    25:[37.1890,-112.9988], 26:[36.9147,-111.4558],
-    27:[36.0544,-112.1401], 28:[36.1699,-115.1398], 29:[36.1699,-115.1398], 30:[36.1699,-115.1398],
-    31:[34.0522,-118.2437], 32:[34.0522,-118.2437], 33:[34.0522,-118.2437]
+    5:[36.1699,-115.1398], 6:[36.1699,-115.1398], 7:[36.1699,-115.1398], 8:[36.1699,-115.1398],
+    9:[37.1890,-112.9988], 10:[37.1890,-112.9988], 11:[37.6733,-112.1569],
+    12:[42.5357,-113.7928], 13:[45.7160,-120.2009],
+    14:[47.9504,-124.3855], 15:[47.9504,-124.3855], 16:[47.9504,-124.3855], 17:[47.9504,-124.3855],
+    18:[45.8918,-123.9615], 19:[45.8918,-123.9615],
+    20:[43.3665,-124.2179], 21:[41.7558,-124.2026], 22:[40.8021,-124.1637],
+    23:[37.7749,-122.4194], 24:[37.7749,-122.4194],
+    25:[37.7416,-119.5927], 26:[37.7416,-119.5927], 27:[37.7416,-119.5927],
+    28:[36.4519,-118.9054], 29:[36.4519,-118.9054],
+    30:[34.0522,-118.2437], 31:[34.0522,-118.2437], 32:[34.0522,-118.2437], 33:[33.94,-118.41]
 };
 
-// Build route data from encoded polylines (route-data.js must be loaded first)
+// Keep one line per transfer; never connect independent legs across gaps.
 var dayRouteSegments = {};
-var routeCoords = [];
-var dayRouteIdx = {};
+var mapRouteDays = [];
 
 (function buildRouteData() {
-    if (typeof encodedRoutes === 'undefined' || typeof decodePolyline === 'undefined') {
-        console.warn('route-data.js not loaded — map will use empty routes');
-        return;
-    }
-    // Decode each driving day's polyline
+    if (typeof routeDayOrder === 'undefined') return;
     routeDayOrder.forEach(function(day) {
-        if (encodedRoutes[day]) {
-            dayRouteSegments[day] = decodePolyline(encodedRoutes[day]);
-        }
+        var encoded = encodedRoutes[day];
+        var seg = encoded ? decodePolyline(encoded) : dayWaypoints[day];
+        if (!seg || seg.length < 2) return;
+        dayRouteSegments[day] = seg;
+        mapRouteDays.push(day);
     });
-    // Build full route by concatenating day segments in order
-    routeDayOrder.forEach(function(day) {
-        var seg = dayRouteSegments[day];
-        if (!seg || seg.length === 0) return;
-        // Skip first point if it's close to the last point in routeCoords (avoid duplication at day boundaries)
-        var startIdx = 0;
-        if (routeCoords.length > 0) {
-            var last = routeCoords[routeCoords.length - 1];
-            var first = seg[0];
-            var dist = Math.abs(last[0] - first[0]) + Math.abs(last[1] - first[1]);
-            if (dist < 0.01) startIdx = 1; // ~1km threshold
-        }
-        // Record the index where this day starts in the full route
-        dayRouteIdx[day] = routeCoords.length + (startIdx > 0 ? -1 : 0);
-        for (var i = startIdx; i < seg.length; i++) {
-            routeCoords.push(seg[i]);
-        }
-    });
-    // Fill dayRouteIdx for non-driving days (point to nearest driving day's end)
-    var lastIdx = 0;
-    for (var d = 1; d <= 33; d++) {
-        if (dayRouteIdx[d] !== undefined) {
-            lastIdx = dayRouteIdx[d] + (dayRouteSegments[d] ? dayRouteSegments[d].length - 1 : 0);
-        }
-        if (dayRouteIdx[d] === undefined) {
-            dayRouteIdx[d] = lastIdx;
-        }
-    }
 })();
 
 // Day stats for stats card
-// Hotel vem de hotels[] (checkin/checkout), km/drive derivados do conteúdo real de days[] em data.js.
+// Bases e tempos aproximados do roteiro aprovado. Não inferir km dos traços esquemáticos.
 var dayStats = {
     1: { km: '—', drive: '', hotel: 'Marriott Marquis' },
     2: { km: '—', drive: '', hotel: 'Marriott Marquis' },
     3: { km: '—', drive: '', hotel: 'Marriott Marquis' },
     4: { km: '—', drive: '', hotel: 'Marriott Marquis' },
-    5: { km: '~330', drive: 'NY (voo) → LAX → Three Rivers (CA-99)', hotel: 'Three Rivers' },
-    6: { km: '~304', drive: 'Sequoia + Kings Canyon NP → Fishcamp (via Fresno)', hotel: 'Fishcamp' },
-    7: { km: '~102', drive: 'Fishcamp — Mariposa Grove + Yosemite Valley', hotel: 'Fishcamp' },
-    8: { km: '~89', drive: 'Yosemite Valley — dia completo (snow tubing + trilhas)', hotel: 'Fishcamp' },
-    9: { km: '~425', drive: 'Yosemite → San Francisco', hotel: 'San Francisco' },
-    10: { km: '~110', drive: 'Golden Gate + Point Reyes', hotel: 'San Francisco' },
-    11: { km: '~50', drive: 'SF — Embarcadero + Ocean Beach', hotel: 'San Francisco' },
-    12: { km: '~445', drive: 'SF → Avenue of the Giants → Eureka', hotel: 'Eureka' },
-    13: { km: '~163', drive: 'Eureka → Redwood NP → Crescent City', hotel: 'Crescent City' },
-    14: { km: '~218', drive: 'Crescent City → Coos Bay', hotel: 'Coos Bay' },
-    15: { km: '~339', drive: 'Coos Bay → Cannon Beach', hotel: 'Cannon Beach' },
-    16: { km: '~464', drive: 'Cannon Beach → Astoria → Forks', hotel: 'Forks' },
-    17: { km: '~50', drive: 'Olympic NP — Hoh Rain Forest', hotel: 'Forks' },
-    18: { km: '~100', drive: 'Olympic NP — Costa (Ruby Beach, La Push, Rialto)', hotel: 'Forks' },
-    19: { km: '~795', drive: 'Forks → Pendleton', hotel: 'Pendleton' },
-    20: { km: '~560', drive: 'Pendleton → Twin Falls', hotel: 'Twin Falls' },
-    21: { km: '~731', drive: 'Twin Falls → SLC → Moab', hotel: 'Moab' },
-    22: { km: '~80', drive: 'Canyonlands NP', hotel: 'Moab' },
-    23: { km: '~50', drive: 'Arches NP', hotel: 'Moab' },
-    24: { km: '~440', drive: 'Moab → Capitol Reef → Bryce', hotel: 'Bryce Canyon' },
-    25: { km: '~150', drive: 'Bryce → Zion (Springdale)', hotel: 'Springdale' },
-    26: { km: '~187', drive: 'Zion dia cheio → Page', hotel: 'Page' },
-    27: { km: '~500', drive: 'Page → Monument Valley → Grand Canyon', hotel: 'Tusayan' },
-    28: { km: '~455', drive: 'Grand Canyon → Hoover Dam → Vegas', hotel: 'Las Vegas' },
-    29: { km: '~210', drive: 'Mt. Charleston + Valley of Fire', hotel: 'Las Vegas' },
-    30: { km: '~433', drive: 'Vegas → Death Valley → Vegas', hotel: 'Las Vegas' },
-    31: { km: '~437', drive: 'Las Vegas → Los Angeles (I-15)', hotel: 'Los Angeles' },
-    32: { km: '~80', drive: 'LA dia cheio', hotel: 'Los Angeles' },
-    33: { km: '~31', drive: 'LAX → voo', hotel: '✈️ Volta!' }
+    5: { km: '—', drive: 'JFK → LAX (voo); LAX → Las Vegas (I-15)', hotel: 'Las Vegas' },
+    6: { km: '—', drive: 'Vegas sem estrada', hotel: 'Las Vegas' },
+    7: { km: '—', drive: 'Death Valley (opcional)', hotel: 'Las Vegas' },
+    8: { km: '—', drive: 'Vegas ou Valley of Fire (opcional)', hotel: 'Las Vegas' },
+    9: { km: '—', drive: 'Las Vegas → Springdale', hotel: 'Springdale' },
+    10: { km: '—', drive: 'Zion — Riverside Walk; Watchman opcional', hotel: 'Springdale' },
+    11: { km: '—', drive: 'Springdale → Bryce (UT-9 se aberta)', hotel: 'Bryce Canyon' },
+    12: { km: '—', drive: 'Bryce → Burley • ~7h45 de direção', hotel: 'Burley' },
+    13: { km: '—', drive: 'Burley → Arlington (I-84) • ~7h45 de direção', hotel: 'Arlington' },
+    14: { km: '—', drive: 'Arlington → Forks (US-12 / US-101) • ~7h50 de direção', hotel: 'Forks' },
+    15: { km: '—', drive: 'Olympic — Hoh Rain Forest ou Lake Crescent', hotel: 'Forks' },
+    16: { km: '—', drive: 'Olympic — Ruby Beach ou Rialto Beach', hotel: 'Forks' },
+    17: { km: '—', drive: 'Olympic — dia flexível / descanso', hotel: 'Forks' },
+    18: { km: '—', drive: 'Forks → Astoria → Cannon Beach', hotel: 'Cannon Beach' },
+    19: { km: '—', drive: 'Cannon Beach — sem deslocamento obrigatório', hotel: 'Cannon Beach' },
+    20: { km: '—', drive: 'Cannon Beach → Coos Bay (US-101)', hotel: 'Coos Bay' },
+    21: { km: '—', drive: 'Coos Bay → Crescent City, via Bandon', hotel: 'Crescent City' },
+    22: { km: '—', drive: 'Crescent City → Redwood → Eureka / Arcata', hotel: 'Eureka' },
+    23: { km: '—', drive: 'Eureka / Arcata → San Francisco (US-101)', hotel: 'San Francisco' },
+    24: { km: '—', drive: 'Alcatraz (ferry do Pier 33) e Fisherman’s Wharf', hotel: 'San Francisco' },
+    25: { km: '—', drive: 'San Francisco → Yosemite, pelo oeste', hotel: 'Yosemite' },
+    26: { km: '—', drive: 'Yosemite — feriado flexível', hotel: 'Yosemite' },
+    27: { km: '—', drive: 'Yosemite Valley — conforme as condições', hotel: 'Yosemite' },
+    28: { km: '—', drive: 'Yosemite → Three Rivers; Grant Grove opcional', hotel: 'Three Rivers' },
+    29: { km: '—', drive: 'Sequoia — General Sherman e Congress Trail', hotel: 'Three Rivers' },
+    30: { km: '—', drive: 'Three Rivers → Los Angeles', hotel: 'Los Angeles' },
+    31: { km: '—', drive: 'Santa Monica; Venice opcional', hotel: 'Los Angeles' },
+    32: { km: '—', drive: 'California Science Center ou Getty Center', hotel: 'Los Angeles' },
+    33: { km: '~31', drive: 'Los Angeles → LAX; voo de volta', hotel: '✈️ Volta!' }
 };
+
+// Keep stats in sync when verified estimates replace schematic transfers.
+if (typeof routeDistanceKm !== 'undefined') {
+    mapRouteDays.forEach(function(day) {
+        var km = routeDistanceKm[day];
+        if (encodedRoutes[day] && Number.isFinite(km) && km > 0) {
+            dayStats[day].km = '~' + Math.round(km);
+        }
+    });
+}
 
 function doInitMap() {
     L.Icon.Default.imagePath = 'lib/';
@@ -1051,7 +1043,7 @@ function doInitMap() {
 
     // Remove loading overlay once tile layer finishes first render
     // mapInstance 'load' fires on map init before tiles arrive — use tileLayer 'load' instead
-    var tilesAreCached = localStorage.getItem('mapTilesCached') === 'tiles-v2';
+    var tilesAreCached = hasOfflineMapCoverage();
     var isOffline = !navigator.onLine;
     var _mapOfflineBanner = null;
 
@@ -1108,41 +1100,42 @@ function doInitMap() {
 
     // ---- ROUTE: DONE + UPCOMING (progress split) ----
     mapLayers.route = L.layerGroup();
-    mapLayers.routeDone = L.polyline(routeCoords, { color: '#4ecdc4', weight: 2.5, opacity: 0.35, smoothFactor: 1.5 });
-    mapLayers.routeUpcoming = L.polyline([], { color: '#4ecdc4', weight: 3.5, opacity: 0.9, smoothFactor: 1.5, dashArray: '10,6', className: 'route-upcoming' });
+    mapLayers.routeDone = L.layerGroup();
+    mapLayers.routeUpcoming = L.layerGroup();
     mapLayers.routeDone.addTo(mapLayers.route);
     mapLayers.routeUpcoming.addTo(mapLayers.route);
     mapLayers.route.addTo(mapInstance);
 
     // ---- DAY TRIPS LAYER ----
     var dayTrips = [
-        [[36.1699,-115.1398],[36.2716,-115.6956]],
-        [[36.1699,-115.1398],[36.4394,-114.5131]],
-        [[36.1699,-115.1398],[36.5054,-116.9325]]
+        { label: 'Dia 7 — Death Valley (opcional)', points: [dayCoords[7], [36.2083,-115.9990], [36.4200,-116.8117], [36.2296,-116.7677]] },
+        { label: 'Dia 8 — Valley of Fire (alternativa a Death Valley)', points: [dayCoords[8], [36.4414,-114.5135]] }
     ];
     mapLayers.daytrips = L.layerGroup();
-    dayTrips.forEach(function(p) { L.polyline(p, { color: '#ffd700', weight: 2.5, dashArray: '6,6', opacity: 0.7 }).addTo(mapLayers.daytrips); });
+    dayTrips.forEach(function(trip) {
+        L.polyline(trip.points, { color: '#ffd700', weight: 2.5, dashArray: '2,7', opacity: 0.7 })
+            .bindTooltip(trip.label + ' • traçado esquemático').addTo(mapLayers.daytrips);
+    });
     mapLayers.daytrips.addTo(mapInstance);
 
     // ---- STOPS LAYER (with photo markers) ----
     var stops = [
-        { n: "New York", lat: 40.7580, lng: -73.9855, i: "✈️", info: "Dias 1–4 • 4 noites\nMarriott Marquis, Times Square", days: [1,2,3,4], photo: 1 },
-        { n: "Three Rivers / Sequoia", lat: 36.4519, lng: -118.9054, i: "🌲", info: "Dias 5–6 • Sequoia + Kings Canyon", days: [5,6], photo: 5 },
-        { n: "Fishcamp / Yosemite", lat: 37.4877, lng: -119.6423, i: "🏞️", info: "Dias 7–8 • Mariposa Grove + Yosemite Valley", days: [7,8], photo: 8 },
-        { n: "San Francisco", lat: 37.7749, lng: -122.4194, i: "🌉", info: "Dias 9–11 • Golden Gate, Pier 39", days: [9,10,11], photo: 10 },
-        { n: "Redwood NP", lat: 41.7558, lng: -124.2026, i: "🦕", info: "Dias 12–13 • Avenue of Giants, Fern Canyon", days: [12,13], photo: 13 },
-        { n: "Coos Bay, OR", lat: 43.3665, lng: -124.2179, i: "🌊", info: "Dia 14 • Samuel Boardman, Shore Acres", days: [14], photo: 14 },
-        { n: "Cannon Beach", lat: 45.8918, lng: -123.9615, i: "🌅", info: "Dia 15 • Thor's Well, Haystack Rock", days: [15], photo: 15 },
-        { n: "Olympic NP", lat: 47.9504, lng: -124.3855, i: "🧛", info: "Dias 16–18 • Astoria, Hoh, Ruby Beach", days: [16,17,18], photo: 17 },
-        { n: "Pendleton, OR", lat: 45.6721, lng: -118.7886, i: "🌲", info: "Dia 19 • Columbia River Gorge + Pendleton", days: [19], photo: 19 },
-        { n: "Twin Falls, ID", lat: 42.5558, lng: -114.4701, i: "🌊", info: "Dia 20 • Shoshone Falls", days: [20], photo: 20 },
-        { n: "Moab, UT", lat: 38.5733, lng: -109.5498, i: "🏜️", info: "Dias 21–23 • Canyonlands, Arches", days: [21,22,23], photo: 22 },
-        { n: "Bryce Canyon", lat: 37.6283, lng: -112.1677, i: "🏔️", info: "Dias 24–25 • Hoodoos + stargazing", days: [24,25], photo: 24 },
-        { n: "Zion NP", lat: 37.2982, lng: -113.0263, i: "🏞️", info: "Dias 25–26 • Watchman, Emerald Pools", days: [25,26], photo: 25 },
-        { n: "Monument Valley", lat: 36.9989, lng: -110.0985, i: "🏜️", info: "Dia 27 • Day-trip saindo de Page, rumo ao Grand Canyon", days: [27], photo: 27 },
-        { n: "Grand Canyon", lat: 36.0544, lng: -112.1401, i: "🏞️", info: "Dias 27–28 • South Rim (Tusayan)", days: [27,28], photo: 28 },
-        { n: "Las Vegas", lat: 36.1699, lng: -115.1398, i: "🎰", info: "Dias 28–30 • Strip, Death Valley", days: [28,29,30], photo: 28 },
-        { n: "Los Angeles, CA", lat: 34.0522, lng: -118.2437, i: "🎬", info: "Dias 31–33 • Griffith, Hollywood", days: [31,32,33], photo: 31 }
+        { n: "New York", i: "✈️", info: "Dias 1–4 • 4 noites\nMarriott Marquis, Times Square", days: [1,2,3,4], photo: 1 },
+        { n: "Las Vegas, NV", i: "🎰", info: "Dias 5–8 • Strip e descanso; bate-voltas opcionais", days: [5,6,7,8], photo: 6 },
+        { n: "Springdale, UT", i: "🏞️", info: "Dias 9–10 • Zion e Riverside Walk", days: [9,10], photo: 10 },
+        { n: "Bryce Canyon City, UT", i: "🏔️", info: "Dia 11 • Base em Bryce Canyon City ou Tropic", days: [11], photo: 11 },
+        { n: "Burley, ID", i: "🚗", info: "Dia 12 • Primeira pernoite da subida", days: [12], photo: 12 },
+        { n: "Arlington, OR", i: "🚗", info: "Dia 13 • Segunda pernoite da subida, pela I-84", days: [13], photo: 13 },
+        { n: "Forks, WA", i: "🌲", info: "Dias 14–17 • Olympic: floresta, costa e descanso", days: [14,15,16,17], photo: 15 },
+        { n: "Cannon Beach, OR", i: "🌅", info: "Dias 18–19 • Chegada via Astoria; Haystack Rock", days: [18,19], photo: 19 },
+        { n: "Coos Bay, OR", i: "🌊", info: "Dia 20 • Costa central do Oregon", days: [20], photo: 20 },
+        { n: "Crescent City, CA", i: "🌊", info: "Dia 21 • Costa sul do Oregon e chegada ao norte de Redwood", days: [21], photo: 21 },
+        { n: "Eureka, CA", i: "🌲", info: "Dia 22 • Redwood; base em Eureka ou Arcata", days: [22], photo: 22 },
+        { n: "San Francisco, CA", i: "🌉", info: "Dias 23–24 • Golden Gate e Alcatraz", days: [23,24], photo: 24 },
+        { n: "Yosemite Valley, CA", i: "🏞️", info: "Dias 25–27 • Base no vale ou em El Portal, pelo oeste", days: [25,26,27], photo: 27 },
+        { n: "Three Rivers, CA", i: "🌲", info: "Dias 28–29 • Sequoia; Grant Grove opcional", days: [28,29], photo: 29 },
+        { n: "Los Angeles, CA", i: "🎬", info: "Dias 30–32 • Litoral e passeio à escolha", days: [30,31,32], photo: 31 },
+        { n: "Los Angeles International Airport (LAX)", i: "✈️", info: "Dia 33 • 22/02 • Devolução do Tesla e voo de volta", days: [33], photo: 33 }
     ];
 
     mapLayers.stops = L.layerGroup();
@@ -1165,7 +1158,7 @@ function doInitMap() {
             '<a class="popup-nav-btn amaps" href="https://maps.apple.com/?q=' + q + '" target="_blank" rel="noopener">🍎 Apple</a>' +
             '</div>' +
             '<div class="popup-nav-btns" style="margin-top:4px"><a class="popup-nav-btn" style="background:rgba(10,132,255,0.15);color:#0a84ff;flex:1;cursor:pointer" data-goto-day="' + s.days[0] + '">📅 Ver Dia ' + s.days[0] + '</a></div>';
-        var marker = L.marker([s.lat, s.lng], { icon: ic }).addTo(mapLayers.stops)
+        var marker = L.marker(dayCoords[s.days[0]], { icon: ic }).addTo(mapLayers.stops)
             .bindPopup('<h3>' + s.i + ' ' + s.n + '</h3><div class="days">' + s.info.replace(/\n/g,'<br>') + '</div>' + navHtml, { className: 'custom-popup' });
         s.days.forEach(function(d) {
             if (!mapStopMarkers[d]) mapStopMarkers[d] = [];
@@ -1176,99 +1169,79 @@ function doInitMap() {
     mapLayers.stops.addTo(mapInstance);
 
     // ---- SUPERCHARGER LAYER ----
+    // Os links do popup buscam a estação pelo nome.
     var scCoords = {
-        "Barstow, CA": [35.0527,-117.0676], "Kingman, AZ": [35.2053,-114.0530],
-        "Kanab, UT": [37.0215,-112.5263], "Salina, UT": [38.9340,-111.8600],
-        "Green River, UT": [38.9953,-110.1593], "Price, UT": [39.5994,-110.8107],
-        "Twin Falls, ID": [42.5558,-114.4614], "Baker City, OR": [44.7749,-117.8344],
-        "Pendleton, OR": [45.6721,-118.7886], "The Dalles, OR": [45.5946,-121.1787],
-        "Olympia, WA": [47.0379,-122.9007], "Centralia, WA": [46.7168,-122.9532],
+        "Barstow, CA": [35.0527,-117.0676], "Pahrump, NV": [36.2083,-115.9990],
+        "St. George, UT": [37.0774,-113.5843], "Salt Lake City, UT": [40.7608,-111.8910],
+        "Burley, ID": [42.5616,-113.7902], "Baker City, OR": [44.7749,-117.8344],
+        "Pendleton, OR": [45.6721,-118.7886], "Hood River, OR": [45.7096,-121.5346],
+        "Centralia, WA": [46.7168,-122.9532],
         "Aberdeen, WA": [46.9754,-123.8157], "Lincoln City, OR": [44.9581,-124.0159],
-        "Coos Bay, OR": [43.3665,-124.2179], "Eureka, CA": [40.8021,-124.1637],
-        "Ukiah, CA": [39.1502,-123.2078], "Gilroy, CA": [37.0058,-121.5882],
-        "Merced, CA": [37.3022,-120.4830], "Fresno, CA": [36.7378,-119.7871],
-        "Manteca/Oakdale, CA": [37.7974,-121.2161],
-        "Bakersfield, CA": [35.3733,-119.0187],
-        "Kettleman City, CA": [35.9974,-119.9601], "Leggett, CA": [39.8676,-123.7042],
-        "Salt Lake City, UT": [40.7608,-111.8910], "Flagstaff, AZ": [35.1983,-111.6513],
-        "Pahrump, NV": [36.2083,-115.9990], "Visalia, CA": [36.3302,-119.2921],
-        "San Luis Obispo, CA": [35.2828,-120.6596], "Santa Barbara, CA": [34.4208,-119.6982]
+        "Coos Bay, OR": [43.3665,-124.2179], "Leggett, CA": [39.8676,-123.7042],
+        "Fresno, CA": [36.7378,-119.7871],
+        "Visalia, CA": [36.3302,-119.2921]
     };
     mapLayers.sc = L.layerGroup();
-    superchargers.forEach(function(sc) {
-        var c = scCoords[sc.name];
-        if (!c) return;
+    Object.keys(scCoords).forEach(function(name) {
+        var visits = superchargers.filter(function(sc) { return sc.name === name; });
+        if (!visits.length) return;
         var scI = L.divIcon({
             html: '<div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center"><span style="font-size:13px;background:#00c853;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5);border:2px solid #fff">⚡</span></div>',
             className: '', iconSize: [32,32], iconAnchor: [16,16], popupAnchor: [0,-16]
         });
-        var q = encodeURIComponent('Tesla Supercharger ' + sc.name);
+        var q = encodeURIComponent('Tesla Supercharger ' + name);
         var navHtml = '<div class="popup-nav-btns">' +
             '<a class="popup-nav-btn gmaps" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">🗺️ Google</a>' +
             '<a class="popup-nav-btn amaps" href="https://maps.apple.com/?q=' + q + '" target="_blank" rel="noopener">🍎 Apple</a>' +
-            '</div>' +
-            '<div class="popup-nav-btns" style="margin-top:4px"><a class="popup-nav-btn" style="background:rgba(10,132,255,0.15);color:#0a84ff;flex:1;cursor:pointer" data-goto-day="' + sc.day + '">📅 Ver Dia ' + sc.day + '</a></div>';
-        L.marker(c, { icon: scI }).addTo(mapLayers.sc)
-            .bindPopup('<h3>⚡ SC ' + escapeHtml(sc.name) + '</h3><div class="days">Dia ' + sc.day + ' • ' + escapeHtml(sc.leg) + (sc.note ? '<br>' + escapeHtml(sc.note) : '') + '</div>' + navHtml, { className: 'custom-popup' });
+            '</div>';
+        var visitsHtml = visits.map(function(sc) {
+            return '<div class="days">Dia ' + sc.day + ' • ' + escapeHtml(sc.leg) +
+                (sc.note ? '<br>' + escapeHtml(sc.note) : '') + '</div>' +
+                '<div class="popup-nav-btns" style="margin-top:4px"><a class="popup-nav-btn" style="background:rgba(10,132,255,0.15);color:#0a84ff;flex:1;cursor:pointer" data-goto-day="' + sc.day + '">📅 Ver Dia ' + sc.day + '</a></div>';
+        }).join('');
+        L.marker(scCoords[name], { icon: scI }).addTo(mapLayers.sc)
+            .bindPopup('<h3>⚡ SC ' + escapeHtml(name) + '</h3><div class="days">Localização aproximada; confirme a estação antes de sair.</div>' + navHtml + visitsHtml, { className: 'custom-popup' });
     });
     mapLayers.sc.addTo(mapInstance);
 
     // ---- ROADSIDE POI LAYER (scenic stops along the route) ----
     var roadPois = [
-        // Day 7: Fishcamp — Mariposa Grove + Yosemite Valley afternoon
-        { n: "Mariposa Grove", lat: 37.5139, lng: -119.6069, i: "🌲", day: 7 },
-        { n: "Tunnel View", lat: 37.7157, lng: -119.6770, i: "📸", day: 7 },
-        { n: "El Capitan", lat: 37.7340, lng: -119.6384, i: "🧗", day: 7 },
-        { n: "Bridalveil Fall", lat: 37.7171, lng: -119.6465, i: "🌊", day: 7 },
-        // Day 6: Sequoia
-        { n: "General Sherman Tree", lat: 36.5817, lng: -118.7510, i: "🌲", day: 6 },
-        // Day 13: Redwood NP
-        { n: "Fern Canyon", lat: 41.4012, lng: -124.0635, i: "🌿", day: 13 },
-        { n: "Lady Bird Johnson", lat: 41.3253, lng: -124.0199, i: "🌲", day: 13 },
-        { n: "Tall Trees Grove", lat: 41.2137, lng: -124.0022, i: "🌳", day: 13 },
-        { n: "Stout Memorial Grove", lat: 41.7867, lng: -124.0946, i: "🌲", day: 13 },
-        // Day 12: Eureka → Avenue of the Giants
-        { n: "Avenue of the Giants", lat: 40.3521, lng: -123.9218, i: "🛣️", day: 12 },
-        // Day 14: Crescent City → Coos Bay (Samuel Boardman corridor + Shore Acres)
-        { n: "Samuel Boardman", lat: 42.1481, lng: -124.3533, i: "🌉", day: 14 },
-        { n: "Shore Acres", lat: 43.3220, lng: -124.3870, i: "🌺", day: 14 },
-        // Day 15: Coos Bay → Cannon Beach (Thor's Well, Heceta Head)
-        { n: "Cape Perpetua", lat: 44.2808, lng: -124.1092, i: "🌊", day: 15 },
-        { n: "Heceta Head", lat: 44.1372, lng: -124.1285, i: "🏠", day: 15 },
-        // Day 13: Redwood NP → Crescent City
-        { n: "Battery Point Lighthouse", lat: 41.7445, lng: -124.2048, i: "🏠", day: 13 },
-        // Day 17: Olympic NP — Hoh Rain Forest
-        { n: "Hoh Rain Forest", lat: 47.8602, lng: -123.9343, i: "🌲", day: 17 },
-        { n: "Sol Duc Falls", lat: 47.9525, lng: -123.8359, i: "🌊", day: 17 },
-        // Day 18: Olympic NP — Costa (Ruby Beach, Rialto)
-        { n: "Ruby Beach", lat: 47.7108, lng: -124.4126, i: "🏖️", day: 18 },
-        { n: "Rialto Beach", lat: 47.9210, lng: -124.6376, i: "🪵", day: 18 },
-        // Day 19: Forks → Pendleton
-        { n: "Multnomah Falls", lat: 45.5762, lng: -122.1158, i: "🌊", day: 19 },
-        { n: "Vista House", lat: 45.5391, lng: -122.2443, i: "🏛️", day: 19 },
-        // Day 20: Pendleton → Twin Falls
-        { n: "Deadman Pass", lat: 45.6042, lng: -118.5561, i: "⛰️", day: 20 },
-        // Day 22: Canyonlands
-        { n: "Mesa Arch", lat: 38.3891, lng: -109.8673, i: "🌅", day: 22 },
-        { n: "Grand View Point", lat: 38.3103, lng: -109.8591, i: "👀", day: 22 },
-        { n: "Green River Overlook", lat: 38.3300, lng: -109.8839, i: "🏜️", day: 22 },
-        { n: "Petroglifos Potash Road", lat: 38.5642, lng: -109.6906, i: "🎨", day: 22 },
-        // Day 23: Arches NP
-        { n: "Sand Flats", lat: 38.5636, lng: -109.4744, i: "🌌", day: 23 },
-        // Day 24: Moab → Capitol Reef → Bryce
-        { n: "Head of the Rocks", lat: 37.7650, lng: -111.5920, i: "🏜️", day: 24 },
-        { n: "Capitol Reef", lat: 38.2972, lng: -111.2615, i: "🏞️", day: 24 },
-        // Day 25: Bryce → Zion
-        { n: "Watchman Trail", lat: 37.1988, lng: -112.9841, i: "🥾", day: 26 },
-        { n: "Emerald Pools", lat: 37.2568, lng: -112.9587, i: "💎", day: 25 },
-        // Day 27: Page → Monument Valley → Grand Canyon South Rim
-        { n: "Horseshoe Bend", lat: 36.8791, lng: -111.5104, i: "🏜️", day: 27 },
-        { n: "Page Sand Cave", lat: 36.9736, lng: -111.4664, i: "🕳️", day: 27 },
-        { n: "Mittens", lat: 36.9986, lng: -110.0989, i: "🏜️", day: 27 },
-        { n: "John Ford's Point", lat: 36.9765, lng: -110.1044, i: "📸", day: 27 },
-        { n: "Forrest Gump Point", lat: 37.0967, lng: -109.9877, i: "📸", day: 27 },
-        // Day 28: Grand Canyon → Vegas
-        { n: "Hoover Dam", lat: 36.0161, lng: -114.7377, i: "🏗️", day: 28 }
+        { n: "Zabriskie Point", lat: 36.4200, lng: -116.8117, i: "📸", day: 7, note: "Bate-volta opcional" },
+        { n: "Badwater Basin", lat: 36.2296, lng: -116.7677, i: "🏜️", day: 7, note: "Bate-volta opcional" },
+        { n: "Valley of Fire State Park", lat: 36.4414, lng: -114.5135, i: "🏜️", day: 8, note: "Alternativa a Death Valley" },
+        { n: "Pa'rus Trail", lat: 37.2049, lng: -112.9843, i: "🥾", day: 9, note: "Se der tempo" },
+        { n: "Riverside Walk, Zion", lat: 37.2851, lng: -112.9475, i: "🥾", day: 10 },
+        { n: "Watchman Trail", lat: 37.1988, lng: -112.9841, i: "🥾", day: 10, note: "Opcional" },
+        { n: "Sunrise Point, Bryce Canyon", lat: 37.6310, lng: -112.1637, i: "📸", day: 11 },
+        { n: "Sunset Point, Bryce Canyon", lat: 37.6234, lng: -112.1651, i: "📸", day: 11 },
+        { n: "Hoh Rain Forest", lat: 47.8602, lng: -123.9343, i: "🌲", day: 15, note: "Olympic: ordem flexível" },
+        { n: "Marymere Falls", lat: 48.0571, lng: -123.7982, i: "🌊", day: 15, note: "Alternativa se o acesso ao Hoh estiver fechado" },
+        { n: "Ruby Beach", lat: 47.7108, lng: -124.4126, i: "🌊", day: 16, note: "Escolher Ruby ou Rialto conforme as condições" },
+        { n: "Rialto Beach", lat: 47.9210, lng: -124.6376, i: "🌊", day: 16, note: "Escolher Ruby ou Rialto conforme as condições" },
+        { n: "Astoria, OR", lat: 46.1879, lng: -123.8313, i: "🍽️", day: 18 },
+        { n: "Haystack Rock, Cannon Beach", lat: 45.8841, lng: -123.9687, i: "📸", day: 19 },
+        { n: "Ecola State Park", lat: 45.9200, lng: -123.9722, i: "🌲", day: 19, note: "Opcional" },
+        { n: "Cape Perpetua", lat: 44.2808, lng: -124.1092, i: "🌊", day: 20 },
+        { n: "Heceta Head", lat: 44.1372, lng: -124.1285, i: "📸", day: 20 },
+        { n: "Bandon, OR", lat: 43.1190, lng: -124.4084, i: "🌊", day: 21 },
+        { n: "Samuel H. Boardman Scenic Corridor", lat: 42.1481, lng: -124.3533, i: "📸", day: 21 },
+        { n: "Stout Memorial Grove", lat: 41.7867, lng: -124.0946, i: "🌲", day: 22 },
+        { n: "Prairie Creek Redwoods State Park", lat: 41.3636, lng: -124.0217, i: "🌲", day: 22, note: "Segunda caminhada opcional" },
+        { n: "Lady Bird Johnson Grove", lat: 41.3253, lng: -124.0199, i: "🌲", day: 22, note: "Segunda caminhada opcional" },
+        { n: "Golden Gate Bridge Vista Point, Marin", lat: 37.8325, lng: -122.4796, i: "📸", day: 23, note: "Opcional, com boa visibilidade" },
+        { n: "Pier 33 Alcatraz Landing", lat: 37.8066, lng: -122.4059, i: "⛴️", day: 24 },
+        { n: "Alcatraz", lat: 37.8267, lng: -122.4233, i: "🏛️", day: 24 },
+        { n: "Pier 39", lat: 37.8087, lng: -122.4098, i: "📸", day: 24 },
+        { n: "Tunnel View", lat: 37.7157, lng: -119.6770, i: "📸", day: 27 },
+        { n: "El Capitan Meadow", lat: 37.7249, lng: -119.6328, i: "📸", day: 27 },
+        { n: "Lower Yosemite Fall", lat: 37.7489, lng: -119.5969, i: "🥾", day: 27 },
+        { n: "Grant Grove, Kings Canyon", lat: 36.7469, lng: -118.9679, i: "🌲", day: 28, note: "Desvio opcional pela CA-180" },
+        { n: "General Sherman Tree", lat: 36.5817, lng: -118.7510, i: "🌲", day: 29 },
+        { n: "Santa Monica Pier", lat: 34.0089, lng: -118.4974, i: "🌊", day: 31 },
+        { n: "Venice Beach", lat: 33.9850, lng: -118.4695, i: "🌊", day: 31, note: "Opcional" },
+        { n: "California Science Center", lat: 34.0162, lng: -118.2877, i: "🏛️", day: 32, note: "Escolher Science Center ou Getty" },
+        { n: "Getty Center", lat: 34.0780, lng: -118.4741, i: "🏛️", day: 32, note: "Escolher Science Center ou Getty" },
+        { n: "Griffith Observatory", lat: 34.1184, lng: -118.3004, i: "📸", day: 32, note: "Opcional" }
     ];
 
     mapLayers.roadpois = L.layerGroup();
@@ -1291,17 +1264,11 @@ function doInitMap() {
             '</div>' +
             '<div class="popup-nav-btns" style="margin-top:4px"><a class="popup-nav-btn" style="background:rgba(10,132,255,0.15);color:#0a84ff;flex:1;cursor:pointer" data-goto-day="' + poi.day + '">📅 Ver Dia ' + poi.day + '</a></div>';
         L.marker([poi.lat, poi.lng], { icon: ic }).addTo(mapLayers.roadpois)
-            .bindPopup('<h3>' + poi.i + ' ' + escapeHtml(poi.n) + '</h3><div class="days">Dia ' + poi.day + '</div>' + navHtml, { className: 'custom-popup' });
+            .bindPopup('<h3>' + poi.i + ' ' + escapeHtml(poi.n) + '</h3><div class="days">Dia ' + poi.day + (poi.note ? ' • ' + escapeHtml(poi.note) : '') + '</div>' + navHtml, { className: 'custom-popup' });
     });
-    // Show only when zoomed in enough (≥7)
-    if (mapInstance.getZoom() >= 7) mapLayers.roadpois.addTo(mapInstance);
-    mapInstance.on('zoomend', function() {
-        if (mapInstance.getZoom() >= 7) {
-            if (!mapInstance.hasLayer(mapLayers.roadpois)) mapLayers.roadpois.addTo(mapInstance);
-        } else {
-            if (mapInstance.hasLayer(mapLayers.roadpois)) mapInstance.removeLayer(mapLayers.roadpois);
-        }
-    });
+    // Respect both the zoom threshold and the layer checkbox.
+    mapUpdateRoadPoiVisibility();
+    mapInstance.on('zoomend', mapUpdateRoadPoiVisibility);
 
     // ---- DAY ROUTE LAYER ----
     mapLayers.dayroute = L.layerGroup();
@@ -1316,10 +1283,10 @@ function doInitMap() {
             '<div class="legend-item"><div class="legend-line" style="background:#4ecdc4;opacity:0.35"></div><span>Rota percorrida</span></div>' +
             '<div class="legend-item"><div class="legend-line" style="background:#4ecdc4;border-style:dashed"></div><span>Trecho restante</span></div>' +
             '<div class="legend-item"><div class="legend-line" style="background:#0a84ff;height:4px"></div><span>Trecho do dia</span></div>' +
-            '<div class="legend-item"><div class="legend-line" style="background:#ffd700;border-style:dashed"></div><span>Day trips (Vegas)</span></div>' +
+            '<div class="legend-item"><div class="legend-line" style="background:#ffd700;border-style:dashed"></div><span>Bate-voltas opcionais (Vegas)</span></div>' +
             '<div class="legend-item"><div style="font-size:11px;background:#00c853;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff">⚡</div><span>Superchargers</span></div>' +
             '<div class="legend-item"><div style="width:14px;height:14px;border-radius:50%;background:#555;border:1.5px solid rgba(255,215,0,0.8)">📷</div><span>Pontos turísticos</span></div>' +
-            '<br><div style="color:#888;font-size:10px">📅 21/01 → 22/02/2027<br>🚗 ~6.500 km • 🔄 Sentido anti-horário</div>' +
+            '<br><div style="color:#888;font-size:10px">📅 21/01 → 22/02/2027<br>Traços pontilhados: ligações esquemáticas, não indicam o traçado das estradas.</div>' +
             '</div>';
         L.DomEvent.disableClickPropagation(div);
         return div;
@@ -1330,7 +1297,7 @@ function doInitMap() {
     mapScrubDay = currentDay;
     mapUpdateDay(currentDay, false);
 
-    mapInstance.fitBounds(L.latLngBounds(routeCoords).pad(0.1));
+    mapInstance.fitBounds(mapWesternBounds().pad(0.1));
 
     // Close layers panel on map click
     mapInstance.on('click', function() {
@@ -1340,11 +1307,32 @@ function doInitMap() {
 
 function mapUpdateRouteProgress(dayNum) {
     if (!mapLayers.routeDone || !mapLayers.routeUpcoming) return;
-    var idx = dayRouteIdx[dayNum] || 0;
-    var done = routeCoords.slice(0, idx + 1);
-    var upcoming = routeCoords.slice(idx);
-    mapLayers.routeDone.setLatLngs(done.length > 1 ? done : routeCoords);
-    mapLayers.routeUpcoming.setLatLngs(upcoming.length > 1 ? upcoming : []);
+    mapLayers.routeDone.clearLayers();
+    mapLayers.routeUpcoming.clearLayers();
+    mapRouteDays.forEach(function(day) {
+        var done = day < dayNum;
+        mapDrawTransfer(day, {
+            color: '#4ecdc4', weight: done ? 2.5 : 3.5, opacity: done ? 0.35 : 0.9,
+            smoothFactor: 1.5, className: !done && encodedRoutes[day] ? 'route-upcoming' : ''
+        }, done ? mapLayers.routeDone : mapLayers.routeUpcoming);
+    });
+}
+
+function mapDrawTransfer(day, options, layer) {
+    var schematic = !encodedRoutes[day];
+    if (schematic) options.dashArray = '2,7';
+    L.polyline(dayRouteSegments[day], options)
+        .bindTooltip('Dia ' + day + (schematic ? ' • ligação esquemática' : ' • rota estimada (OSRM)'))
+        .addTo(layer);
+}
+
+function mapWesternBounds() {
+    // The road overview starts at LAX. NYC remains accessible via its marker and days 1–4.
+    var bounds = L.latLngBounds(Object.keys(dayCoords).filter(function(day) { return day >= 5; }).map(function(day) {
+        return dayCoords[day];
+    }));
+    mapRouteDays.forEach(function(day) { bounds.extend(L.latLngBounds(dayRouteSegments[day])); });
+    return bounds;
 }
 
 function mapUpdateDay(dayNum, fly) {
@@ -1359,7 +1347,10 @@ function mapUpdateDay(dayNum, fly) {
 
     // Update scrubber
     var range = document.getElementById('mapScrubRange');
-    if (range) range.value = dayNum;
+    if (range) {
+        range.max = totalDays;
+        range.value = dayNum;
+    }
     var scrubLabel = document.getElementById('mapScrubLabel');
     if (scrubLabel) scrubLabel.textContent = dayNum + ' / ' + totalDays;
     var scrubLoc = document.getElementById('mapScrubLoc');
@@ -1368,17 +1359,12 @@ function mapUpdateDay(dayNum, fly) {
         scrubLoc.textContent = dl ? dl.location : '';
     }
 
-    // Clear old day route
-    if (mapLayers.dayroute) mapLayers.dayroute.clearLayers();
-
-    // Draw day segment
-    var seg = dayRouteSegments[dayNum];
-    if (seg && seg.length > 1 && mapLayers.dayroute) {
-        L.polyline(seg, { color: '#0a84ff', weight: 5, opacity: 0.9, smoothFactor: 1 }).addTo(mapLayers.dayroute);
-    }
-
-    // Update route progress
+    // Update the overview before drawing the highlight so it stays on top.
     mapUpdateRouteProgress(dayNum);
+    if (mapLayers.dayroute) mapLayers.dayroute.clearLayers();
+    if (dayRouteSegments[dayNum] && mapLayers.dayroute) {
+        mapDrawTransfer(dayNum, { color: '#0a84ff', weight: 5, opacity: 0.9, smoothFactor: 1 }, mapLayers.dayroute);
+    }
 
     // Highlight active photo marker
     if (activePhotoMarker) { activePhotoMarker.classList.remove('active-day'); activePhotoMarker = null; }
@@ -1427,7 +1413,7 @@ function mapUpdateStatsCard(dayNum) {
     var badges = '';
     if (stats.km !== '—') badges += '<span class="map-stats-badge drive">🚗 ' + stats.km + ' km</span>';
     if (stats.drive) badges += '<span class="map-stats-badge">' + stats.drive + '</span>';
-    if (stats.hotel) badges += '<span class="map-stats-badge hotel">🏨 ' + stats.hotel + '</span>';
+    if (stats.hotel) badges += '<span class="map-stats-badge hotel">' + (dayNum === totalDays ? '' : '🏨 ') + stats.hotel + '</span>';
     // Day progress
     var total = d.items.length, done = 0;
     for (var i = 0; i < total; i++) { if (isChecked(dayNum, i)) done++; }
@@ -1439,7 +1425,6 @@ function mapUpdateStatsCard(dayNum) {
     actions += '<button class="map-stats-action-btn btn-roteiro" data-goto-day="' + dayNum + '">📅 Ver Roteiro</button>';
     var coord = dayCoords[dayNum];
     if (coord) {
-        var locName = encodeURIComponent(d.location);
         actions += '<a class="map-stats-action-btn btn-directions" href="https://maps.apple.com/?daddr=' + coord[0] + ',' + coord[1] + '&dirflg=d" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 Direções</a>';
     }
     document.getElementById('mapStatsActions').innerHTML = actions;
@@ -1454,7 +1439,7 @@ function mapFlyToDay() {
 
 function mapFitAll() {
     if (!mapInstance) return;
-    mapInstance.fitBounds(L.latLngBounds(routeCoords).pad(0.1), { animate: true, duration: 0.8 });
+    mapInstance.fitBounds(mapWesternBounds().pad(0.1), { animate: true, duration: 0.8 });
     document.getElementById('mapStatsCard').classList.remove('visible');
 }
 
@@ -1482,11 +1467,22 @@ function mapTogglePanel() {
 
 function mapToggleLayer(key) {
     if (!mapInstance || !mapLayers[key]) return;
+    if (key === 'roadpois') {
+        mapUpdateRoadPoiVisibility();
+        return;
+    }
     if (mapInstance.hasLayer(mapLayers[key])) {
         mapInstance.removeLayer(mapLayers[key]);
     } else {
         mapLayers[key].addTo(mapInstance);
     }
+}
+
+function mapUpdateRoadPoiVisibility() {
+    var checkbox = document.getElementById('chkRoadPois');
+    var show = mapInstance.getZoom() >= 7 && (!checkbox || checkbox.checked);
+    if (show && !mapInstance.hasLayer(mapLayers.roadpois)) mapLayers.roadpois.addTo(mapInstance);
+    if (!show && mapInstance.hasLayer(mapLayers.roadpois)) mapInstance.removeLayer(mapLayers.roadpois);
 }
 
 function mapScrubTo(val) {
@@ -1505,8 +1501,22 @@ function mapScrubNext() {
 // ==================== OFFLINE MAP TILES ====================
 var tileCacheRunning = false;
 var tileCachePaused = false;
+// The download list changed; invalidate offsets/status, not already stored tiles.
+var mapTileCoverageVersion = 'alternativo-2027-v1';
 var tileDownloadLockKey = 'mapTilesLock';
 var tileDownloadLockTTL = 30000; // 30 segundos em ms
+
+function hasOfflineMapCoverage() {
+    return localStorage.getItem('mapTilesCached') === mapTileCoverageVersion;
+}
+
+function resetMapTileProgressForCoverage() {
+    if (localStorage.getItem('mapTilesVersion') === mapTileCoverageVersion) return;
+    ['mapTilesCached', 'mapTilesIndex', 'mapTilesErrors', 'mapTilesTotal'].forEach(function(key) {
+        localStorage.removeItem(key);
+    });
+    localStorage.setItem('mapTilesVersion', mapTileCoverageVersion);
+}
 
 function acquireTileDownloadLock() {
     var now = Date.now();
@@ -1540,37 +1550,29 @@ function generateTileList() {
         }
     }
 
-    // Rota completa EUA Oeste — visão macro z4-8
-    addBbox(48, -125, 33, -109, 4, 8);
-
-    // Zonas estendidas da rota (z9-10) — Nevada, Utah, AZ, CA, OR, WA
-    addBbox(48, -125, 33, -109, 9, 10);
+    // Circuito ocidental, incluindo o corredor da I-84 e Lake Crescent.
+    addBbox(48.25, -125, 33.75, -111.35, 4, 10);
 
     // Cidades principais do roteiro (z11-13) — detalhe de navegação
     var cities = [
         // [north, west, south, east, label]
         [40.92, -74.26, 40.48, -73.70],  // New York City
         [36.38, -115.40, 35.95, -114.95], // Las Vegas
-        [36.20, -112.25, 35.95, -111.90], // Grand Canyon South Rim
+        [36.49, -116.94, 36.16, -116.70], // Death Valley (opcional)
+        [36.50, -114.60, 36.36, -114.46], // Valley of Fire (opcional)
         [37.35, -113.05, 37.05, -112.85], // Zion NP (Springdale)
-        [37.70, -112.25, 37.55, -112.10], // Bryce Canyon
-        [38.65, -109.65, 38.45, -109.40], // Arches NP (Moab)
-        [37.30, -111.55, 37.05, -111.45], // Monument Valley
-        [36.10, -109.95, 35.85, -109.70], // Canyon de Chelly / Chinle
-        [33.65, -117.95, 33.45, -117.70], // Orange County / Laguna
-        [34.15, -118.50, 33.95, -118.25], // Los Angeles
-        [37.83, -122.55, 37.65, -122.35], // San Francisco
-        [37.90, -119.65, 37.65, -119.45], // Yosemite Valley
-        [36.65, -118.90, 36.35, -118.60], // Sequoia / Kings Canyon
-        [35.85, -121.55, 35.55, -121.20], // Big Sur / Hearst
-        [34.47, -119.80, 34.36, -119.65], // Santa Barbara
-        [41.75, -124.25, 41.30, -123.90], // Redwoods NP Norte
-        [44.20, -124.20, 43.90, -124.00], // Oregon Coast (Florence)
-        [45.55, -122.80, 45.40, -122.55], // Portland
-        [47.70, -122.45, 47.45, -122.20], // Seattle
-        [47.95, -123.95, 47.80, -123.65], // Olympic NP (Forks/Kalaloch)
-        [48.80, -121.75, 48.45, -121.40], // North Cascades
-        [25.85, -80.35, 25.65, -80.15],   // Miami
+        [37.73, -112.25, 37.55, -112.04], // Bryce Canyon City / Tropic
+        [42.60, -113.86, 42.47, -113.72], // Burley
+        [45.78, -120.27, 45.65, -120.13], // Arlington
+        [48.12, -124.70, 47.65, -123.73], // Forks, Hoh, costa e Lake Crescent
+        [46.25, -124.08, 45.84, -123.75], // Astoria / Cannon Beach
+        [44.33, -124.25, 43.90, -124.00], // Cape Perpetua / Heceta Head
+        [43.45, -124.45, 43.07, -124.13], // Coos Bay / Bandon
+        [42.22, -124.45, 40.74, -123.90], // Boardman, Crescent City, Redwood, Eureka / Arcata
+        [37.89, -122.55, 37.65, -122.35], // San Francisco, Marin e Alcatraz
+        [37.84, -119.88, 37.62, -119.50], // El Portal / Yosemite Valley
+        [36.81, -119.02, 36.35, -118.60], // Three Rivers, Sequoia e Grant Grove
+        [34.19, -118.55, 33.87, -118.19], // Los Angeles, litoral e LAX
     ];
     cities.forEach(function(c) { addBbox(c[0], c[1], c[2], c[3], 11, 13); });
 
@@ -1580,7 +1582,7 @@ function generateTileList() {
 
 async function cacheMapTiles(silent) {
     if (tileCacheRunning && !tileCachePaused) return;
-    if (localStorage.getItem('mapTilesCached') === 'tiles-v2') {
+    if (hasOfflineMapCoverage()) {
         updateTileCacheUI(true, 0);
         return;
     }
@@ -1624,7 +1626,7 @@ async function cacheMapTiles(silent) {
 }
 
 function startMapTileDownload() {
-    if (localStorage.getItem('mapTilesCached') === 'tiles-v2') {
+    if (hasOfflineMapCoverage()) {
         updateTileCacheUI(true, 0);
         return;
     }
@@ -1644,12 +1646,7 @@ function pauseMapTileDownload() {
 
 async function _cacheMapTilesInner(silent) {
     tileCacheRunning = true;
-    if (localStorage.getItem('mapTilesVersion') !== 'tiles-v2') {
-        ['mapTilesCached', 'mapTilesIndex', 'mapTilesErrors', 'mapTilesTotal', 'mapTilesUserPaused'].forEach(function(key) {
-            localStorage.removeItem(key);
-        });
-        localStorage.setItem('mapTilesVersion', 'tiles-v2');
-    }
+    resetMapTileProgressForCoverage();
     var btn = document.getElementById('btnCacheMap');
     var status = document.getElementById('mapCacheStatus');
     var progress = document.getElementById('mapProgress');
@@ -1720,7 +1717,7 @@ async function _cacheMapTilesInner(silent) {
         updateTileCacheUI(false, errors, 'Download finalizado com ' + errors + ' falhas. Toque para tentar novamente; tiles já salvos serão mantidos.');
         return;
     }
-    localStorage.setItem('mapTilesCached', 'tiles-v2');
+    localStorage.setItem('mapTilesCached', mapTileCoverageVersion);
     localStorage.removeItem('mapTilesIndex');
     localStorage.removeItem('mapTilesErrors');
     localStorage.removeItem('mapTilesTotal');
@@ -1747,11 +1744,12 @@ function updateTileCacheUI(complete, errors, message) {
         btn.disabled = false;
     }
     if (progress) progress.style.display = localStorage.getItem('mapTilesIndex') ? 'block' : 'none';
-    if (status) status.textContent = message || (errors ? 'Download com ' + errors + ' falhas. Tente novamente.' : 'Mais de 11 mil tiles. Download grande, iniciado apenas quando você tocar (Wi-Fi recomendado).');
+    if (status) status.textContent = message || (errors ? 'Download com ' + errors + ' falhas. Tente novamente.' : 'Download grande, iniciado apenas quando você tocar (Wi-Fi recomendado).');
 }
 
 async function checkMapCacheStatus() {
-    if (localStorage.getItem('mapTilesCached') === 'tiles-v2') {
+    resetMapTileProgressForCoverage();
+    if (hasOfflineMapCoverage()) {
         updateTileCacheUI(true, 0);
         return;
     }
@@ -1766,6 +1764,8 @@ async function checkMapCacheStatus() {
         updateTileCacheUI(false, 0, localStorage.getItem('mapTilesUserPaused') === '1'
             ? 'Download pausado em ' + index + ' / ' + total + ' tiles.'
             : 'Download pendente em ' + index + ' / ' + total + ' tiles. Toque para continuar.');
+    } else {
+        updateTileCacheUI(false, 0);
     }
 }
 
@@ -1988,11 +1988,11 @@ setTimeout(showOnboarding, 1200);
 
 // ==================== FAVORITES ====================
 function isFav(dayNum, itemIdx) {
-    return localStorage.getItem('fav-' + dayNum + '-' + itemIdx) === '1';
+    return localStorage.getItem('fav-' + itineraryStateId(dayNum, itemIdx)) === '1';
 }
 function toggleFav(dayNum, itemIdx, event) {
     event.stopPropagation();
-    var key = 'fav-' + dayNum + '-' + itemIdx;
+    var key = 'fav-' + itineraryStateId(dayNum, itemIdx);
     var faved = localStorage.getItem(key) === '1';
     localStorage.setItem(key, faved ? '0' : '1');
     var actionBtn = document.querySelector('[data-action-fav="' + dayNum + '-' + itemIdx + '"]');
@@ -2149,10 +2149,13 @@ function getWeatherCard(d) {
 // ==================== DAY NOTES ====================
 function saveDayNote(dayNum) {
     var el = document.getElementById('daynote-' + dayNum);
-    if (el) { localStorage.setItem('note-' + dayNum, el.value); autoResizeTextarea(el); }
+    if (!el) return;
+    localStorage.setItem('note-' + itineraryStateId(dayNum), el.value);
+    autoResizeTextarea(el);
+    return el.value;
 }
 function loadDayNote(dayNum) {
-    return localStorage.getItem('note-' + dayNum) || '';
+    return localStorage.getItem('note-' + itineraryStateId(dayNum)) || '';
 }
 function autoResizeTextarea(el) {
     el.style.height = 'auto';
@@ -2175,44 +2178,48 @@ function animateCounter(el, target, prefix, suffix, duration) {
     requestAnimationFrame(step);
 }
 function updateTripStats() {
-    var totalChecked = 0, totalItems = 0, kmTraveled = 0;
-    var parkDaySets = {
-        'Death Valley': [30], 'Zion': [25,26], 'Bryce Canyon': [24], 'Capitol Reef': [24],
-        'Canyonlands': [22], 'Arches': [23], 'Olympic': [16,17,18],
-        'Redwood': [13], 'Yosemite': [7,8], 'Sequoia': [6], 'Grand Canyon': [27,28]
-    };
+    var totalChecked = 0, totalItems = 0, kmTraveled = 0, totalKm = 0;
     days.forEach(function(d) {
         var dayHasCheck = false;
         d.items.forEach(function(item, idx) {
             totalItems++;
             if (isChecked(d.day, idx)) { totalChecked++; dayHasCheck = true; }
         });
-        if (dayHasCheck && dayStats[d.day] && dayStats[d.day].km !== '—') {
-            var km = parseInt(dayStats[d.day].km.replace('~', ''));
-            if (!isNaN(km)) kmTraveled += km;
+        if (dayStats[d.day]) {
+            var km = parseInt(dayStats[d.day].km.replace('~', ''), 10);
+            if (!isNaN(km)) {
+                totalKm += km;
+                if (dayHasCheck) kmTraveled += km;
+            }
         }
     });
     var parksVisited = 0;
-    Object.keys(parkDaySets).forEach(function(park) {
-        var ds = parkDaySets[park];
-        var hasAny = ds.some(function(dayNum) {
-            var d = days.find(function(x) { return x.day === dayNum; });
-            if (!d) return false;
-            return d.items.some(function(item, idx) { return isChecked(dayNum, idx); });
+    parks.forEach(function(park) {
+        var range = park.days.match(/\d+/g).map(Number);
+        var hasAny = days.some(function(d) {
+            if (d.day < range[0] || d.day > range[range.length - 1]) return false;
+            return d.items.some(function(item, idx) {
+                return (!park.visitItem || item.text.includes(park.visitItem)) && isChecked(d.day, idx);
+            });
         });
         if (hasAny) parksVisited++;
     });
+    var parksSuffix = '/' + parks.length;
+    var kmSuffix = '/' + totalKm.toLocaleString('pt-BR');
     var el = document.getElementById('tripStatsCard');
     if (el) {
         if (!statsAnimated) {
             statsAnimated = true;
+            document.getElementById('heroDistance').textContent = '~' + totalKm.toLocaleString('pt-BR') + ' km';
+            document.getElementById('heroParkCount').textContent = parks.length;
+            document.getElementById('heroChargeCount').textContent = superchargers.length;
             animateCounter(document.getElementById('statChecked'), totalChecked, '', '/' + totalItems, 800);
-            animateCounter(document.getElementById('statParks'), parksVisited, '', '/11', 800);
-            animateCounter(document.getElementById('statKm'), kmTraveled, kmTraveled > 0 ? '~' : '', '/6.500', 1000);
+            animateCounter(document.getElementById('statParks'), parksVisited, '', parksSuffix, 800);
+            animateCounter(document.getElementById('statKm'), kmTraveled, kmTraveled > 0 ? '~' : '', kmSuffix, 1000);
         } else {
             document.getElementById('statChecked').textContent = totalChecked + '/' + totalItems;
-            document.getElementById('statParks').textContent = parksVisited + '/11';
-            document.getElementById('statKm').textContent = (kmTraveled > 0 ? '~' : '') + kmTraveled.toLocaleString() + '/6.500';
+            document.getElementById('statParks').textContent = parksVisited + parksSuffix;
+            document.getElementById('statKm').textContent = (kmTraveled > 0 ? '~' : '') + kmTraveled.toLocaleString('pt-BR') + kmSuffix;
         }
     }
 }
@@ -2544,7 +2551,7 @@ window.addEventListener('scroll', function() {
         // Resume only downloads explicitly requested by the user.
         if (localStorage.getItem('mapTilesDownloadConsent') === '1' &&
             localStorage.getItem('mapTilesUserPaused') !== '1' &&
-            localStorage.getItem('mapTilesCached') !== 'tiles-v2') {
+            !hasOfflineMapCoverage()) {
             setTimeout(function() { cacheMapTiles(true); }, 1500);
         }
     });
@@ -2600,15 +2607,17 @@ function importUserData(event) {
             var data = JSON.parse(e.target.result);
             if (!data || !data.version) throw new Error('Invalid');
             var count = 0;
-            var validKey = /^(check|fav)-\d+-\d+$|^note-\d+$/;
-            if (data.checks) Object.keys(data.checks).forEach(function(k) {
-                if (validKey.test(k)) { localStorage.setItem(k, data.checks[k]); count++; }
-            });
-            if (data.favs) Object.keys(data.favs).forEach(function(k) {
-                if (validKey.test(k)) { localStorage.setItem(k, data.favs[k]); count++; }
-            });
-            if (data.notes) Object.keys(data.notes).forEach(function(k) {
-                if (/^note-\d+$/.test(k)) { localStorage.setItem(k, data.notes[k]); count++; }
+            ['check', 'fav', 'note'].forEach(function(kind) {
+                var entries = data[kind + 's'];
+                if (!entries) return;
+                Object.keys(entries).forEach(function(key) {
+                    var state = parseItineraryStateKey(key);
+                    // Restore both versions under their exact keys, never by day alone.
+                    if (state && state.kind === kind) {
+                        localStorage.setItem(key, entries[key]);
+                        count++;
+                    }
+                });
             });
             showToast('✅ ' + count + ' itens restaurados!');
             // Re-render current day to reflect imported data

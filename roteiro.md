@@ -1,5 +1,7 @@
 # 🇺🇸 Roteiro — Viagem EUA 2027
 
+> Versão histórica. Veja a [programação atual do app](./roteiro-alternativo.md).
+
 > 33 dias (21/01 a 22/02/2027) — Família de 3, Tesla Model Y
 
 ## 📅 Ordem das Cidades

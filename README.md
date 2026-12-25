@@ -11,8 +11,8 @@ Uma Progressive Web App (PWA) interativa para um road trip de **33 dias** pelos 
 - **💾 Offline-first** — App shell precacheado; tiles e pacote de fotos offline sob demanda
 - **⚡ Performance** — Lazy loading, code splitting, stale-while-revalidate
 - **🌙 Dark theme** — Otimizado para baterias
-- **📊 11 National Parks** — Death Valley, Zion, Yosemite, Sequoia, e mais
-- **⚙️ 22 Superchargers** — Planejados na rota
+- **📊 8 parques nacionais** — Incluindo Zion, Olympic, Yosemite e Sequoia
+- **⚙️ Superchargers** — Sugestões de recarga ao longo da rota
 
 ## 🚀 Quick Start
 
@@ -65,7 +65,7 @@ python3 -m http.server 8000
 ├── app.js              # Lógica principal (2500+ linhas)
 ├── pwa.js              # Registro Service Worker + update toast
 ├── sync.js             # Google Sheets sync + haptic feedback
-├── data.js             # 33 dias, 11 parques, 22 superchargers
+├── data.js             # Dias, pernoites, parques e recargas planejadas
 ├── styles.css          # Dark theme + responsive
 ├── sw.js               # Service Worker (precache + tiles offline)
 ├── manifest.json       # PWA manifest com shortcuts
@@ -163,7 +163,7 @@ node tests.js
 ```
 
 Cobre:
-- ✅ Estrutura de dados (33 dias, 11 parques, 22 SC)
+- ✅ Estrutura de dados e consistência do roteiro, dos hotéis e do mapa
 - ✅ Service Worker (cache, offline, tiles)
 - ✅ PWA (manifest, shortcuts, icons)
 - ✅ HTML/CSS (responsive, a11y, performance)
@@ -229,22 +229,20 @@ Pressione e mantenha o ícone do app:
 |---------|-------|
 | Duração | 33 dias |
 | Data | 21/01 - 22/02 (2027) |
-| Distância | ~6.500 km |
-| National Parks | 11 |
-| Superchargers | 22 |
-| Hotéis | 17 |
-| Atividades | 350+ |
+| Parques nacionais | 8 |
+| Bases de hospedagem | 15, incluindo Nova York |
 | Fotos | 400+ |
 
 ## 🗺️ Roteiro
 
 ```
-NYC 🚗 → Las Vegas → Valley of Fire
-  → Zion → Bryce Canyon → Moab (Canyonlands + Arches)
-  → Twin Falls → Mt. Rainier → Olympic NP
-  → Redwood NP → San Francisco → Yosemite
-  → Sequoia/Kings Canyon → Big Bear → LA 🚗 volta
+NYC ✈️ LAX → Las Vegas → Zion → Bryce Canyon
+  → Burley → Arlington → Olympic/Forks → Costa do Oregon
+  → Redwood → San Francisco/Alcatraz → Yosemite
+  → Sequoia/Kings Canyon → Los Angeles ✈️ volta
 ```
+
+Veja a [programação atualizada dia a dia](./roteiro-alternativo.md). Notas, favoritos e checklists do roteiro anterior são preservados, mas só voltam a aparecer automaticamente nos dias que não mudaram (1–4 e 33).
 
 ## 📜 Licença
 

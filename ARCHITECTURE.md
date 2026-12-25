@@ -17,7 +17,7 @@ Tudo sobre o roteiro nasce do array `days[]` em `data.js`. Pra reordenar/adicion
 | `dayPhotos` | `d.photo` de cada dia |
 | `superchargers[]` | `d.chargeStops[]` de cada dia |
 
-Isso é seguro reordenar — nada fica stale.
+As datas e fotos são recalculadas, mas o mapa e as demais referências por dia precisam acompanhar mudanças no roteiro. A troca dos dias 5–32 usa chaves de estado com o prefixo `routev2-` antes do número do dia (por exemplo, `check-routev2-5-0`). As chaves antigas continuam no armazenamento e no sync, sem serem associadas às novas atividades; os dias 1–4 e 33 mantêm suas chaves.
 
 ## Dados que exigem sync manual (risco de desync)
 

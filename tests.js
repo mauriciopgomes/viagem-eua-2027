@@ -90,7 +90,7 @@ section('data.js — Estrutura dos Dados');
 
 test('days é um array com 33 dias', () => {
     assert(Array.isArray(days), 'days deve ser um array');
-    assertEqual(days.length, 33, 'deve ter 33 dias (Monument Valley day-trip de Page realocado, orçamento completo)');
+    assertEqual(days.length, 33, 'deve ter 33 dias');
 });
 
 test('cada dia tem campos obrigatórios', () => {
@@ -137,9 +137,10 @@ test('tipos de item são válidos', () => {
     });
 });
 
-test('total de atividades é razoável (>300)', () => {
-    const totalItems = days.reduce((sum, d) => sum + d.items.length, 0);
-    assert(totalItems > 300, `Total de atividades: ${totalItems} (esperado >300)`);
+test('dias reorganizados não exibem passeios cortados', () => {
+    const activeContent = JSON.stringify({ days, hotels, parks, superchargers });
+    assert(!/\bPage, AZ\b|Horseshoe Bend|Monument Valley|Grand Canyon|\bMoab\b|Arches National Park|Canyonlands|Shoshone Falls|Capitol Reef/i.test(activeContent),
+        'O roteiro ativo ainda contém uma parada cortada ou deixada fora desta versão');
 });
 
 test('tips é array quando presente', () => {
@@ -172,9 +173,24 @@ test('dayPhotos referencia arquivos que existem', () => {
 // ==================== 3. DATA.JS — HOTELS ====================
 section('data.js — Hotéis');
 
-test('hotels é um array com 18 hotéis', () => {
-    assert(Array.isArray(hotels), 'hotels deve ser array');
-    assertEqual(hotels.length, 18, 'deve ter 18 hotéis');
+test('hotéis seguem a sequência e as estadias aprovadas', () => {
+    const expected = [
+        ['Marriott Marquis', '21/01', '25/01'], ['Las Vegas', '25/01', '29/01'],
+        ['Springdale', '29/01', '31/01'], ['Bryce Canyon City', '31/01', '01/02'],
+        ['Burley', '01/02', '02/02'], ['Arlington', '02/02', '03/02'],
+        ['Forks', '03/02', '07/02'], ['Cannon Beach', '07/02', '09/02'],
+        ['Coos Bay', '09/02', '10/02'], ['Crescent City', '10/02', '11/02'],
+        ['Eureka / Arcata', '11/02', '12/02'], ['San Francisco', '12/02', '14/02'],
+        ['Yosemite Valley', '14/02', '17/02'], ['Three Rivers', '17/02', '19/02'],
+        ['Los Angeles', '19/02', '22/02']
+    ];
+    assertEqual(hotels.length, expected.length, 'Número de bases');
+    expected.forEach(([name, checkin, checkout], i) => {
+        assert(hotels[i].name.startsWith(name), `Base ${i + 1}: esperado ${name}`);
+        assertEqual(hotels[i].checkin, checkin, `${name}: check-in`);
+        assertEqual(hotels[i].checkout, checkout, `${name}: check-out`);
+        assertEqual(hotels[i].nights, dayNumFor(checkout) - dayNumFor(checkin), `${name}: noites`);
+    });
 });
 
 test('hotéis têm campos obrigatórios', () => {
@@ -208,9 +224,9 @@ test('datas de check-in/checkout são contíguas', () => {
 // ==================== 4. DATA.JS — PARKS ====================
 section('data.js — Parques Nacionais');
 
-test('parks é um array com 11 parques', () => {
+test('parks é um array com os oito parques do novo roteiro', () => {
     assert(Array.isArray(parks), 'parks deve ser array');
-    assertEqual(parks.length, 11, 'deve ter 11 parques');
+    assertEqual(parks.length, 8, 'deve ter oito parques');
 });
 
 test('parques têm campos obrigatórios', () => {
@@ -235,9 +251,10 @@ test('parques referenciam dias válidos', () => {
 // ==================== 5. DATA.JS — SUPERCHARGERS ====================
 section('data.js — Superchargers');
 
-test('superchargers é um array com 20 paradas', () => {
-    assert(Array.isArray(superchargers), 'superchargers deve ser array');
-    assertEqual(superchargers.length, 20, 'deve ter 20 superchargers');
+test('superchargers incluem recargas planejadas nos três dias da subida', () => {
+    for (const [day, name] of [[12, 'Burley, ID'], [13, 'Baker City, OR'], [14, 'Hood River, OR']]) {
+        assert(superchargers.some(s => s.day === day && s.name === name), `Dia ${day}: falta ${name}`);
+    }
 });
 
 test('superchargers têm campos obrigatórios', () => {
@@ -524,9 +541,26 @@ test('CSP permite tiles do mapa escuro e satélite', () => {
     assert(!appJs.includes('basemaps.cartocdn.com'), 'mapa não deve usar CARTO sem API key');
 });
 
-test('hero mostra a quantidade real de superchargers', () => {
-    assert(indexHtml.includes(`<b>${superchargers.length}</b> SC`),
-        `hero deve mostrar ${superchargers.length} SC`);
+test('resumo do roteiro usa os totais reais e não conta parque opcional só porque marcou o café', () => {
+    const ids = ['tripStatsCard', 'heroDistance', 'heroParkCount', 'heroChargeCount', 'statChecked', 'statParks', 'statKm'];
+    const elements = Object.fromEntries(ids.map(id => [id, {}]));
+    ids.forEach(id => assert(indexHtml.includes(`id="${id}"`), `Falta ${id} no app`));
+    const checked = new Set(['7:0', '28:0']);
+    const vmContext = {
+        document: { getElementById: id => elements[id] }, days, parks, superchargers,
+        statsAnimated: false, isChecked: (day, idx) => checked.has(`${day}:${idx}`),
+        dayStats: { 7: { km: '~300' }, 28: { km: '~250' } },
+        animateCounter: (el, value, prefix, suffix) => { el.textContent = `${prefix}${value}${suffix}`; }
+    };
+    const source = appJs.match(/^function updateTripStats\(\) \{[\s\S]*?^\}/m)[0];
+    vm.runInNewContext(source + '\nupdateTripStats();', vmContext);
+    assertEqual(elements.heroParkCount.textContent, parks.length);
+    assertEqual(elements.heroChargeCount.textContent, superchargers.length);
+    assertEqual(elements.heroDistance.textContent, '~550 km');
+    assertEqual(elements.statParks.textContent, `0/${parks.length}`);
+    checked.add('7:' + days[6].items.findIndex(item => item.text.includes('Zabriskie Point')));
+    vmContext.updateTripStats();
+    assertEqual(elements.statParks.textContent, `1/${parks.length}`);
 });
 
 test('hero image tem alt contextualizado', () => {
@@ -646,15 +680,10 @@ test('dayCoords definido para todos os 33 dias', () => {
     }
 });
 
-test('dayRouteIdx definido para todos os 33 dias', () => {
-    // dayRouteIdx is built dynamically from route-data.js; verify the builder exists
-    assert(appJs.includes('dayRouteIdx[d]') || appJs.includes('dayRouteIdx[day]'), 'dayRouteIdx must be built for all days');
-    // Verify route-data.js has encodedRoutes for all driving days
-    const routeCtx = vm.runInNewContext(routeDataJs + '\n;({encodedRoutes, routeDayOrder, decodePolyline})', {});
-    const drivingDays = [5,7,8,9,12,13,14,15,16,19,20,21,24,25,26,27,28,30,31,33];
-    drivingDays.forEach(d => {
-        assert(routeCtx.encodedRoutes[d], `encodedRoutes[${d}] ausente`);
-    });
+test('mapa percorre todos os deslocamentos entre bases, sem incluir os dias de descanso', () => {
+    const routeCtx = vm.runInNewContext(routeDataJs + '\n;({routeDayOrder})', {});
+    const transferDays = hotels.slice(1).map(hotel => dayNumFor(hotel.checkin)).concat(33);
+    assertEqual(JSON.stringify(routeCtx.routeDayOrder), JSON.stringify(transferDays), 'Dias que mudam de base e o trecho ao aeroporto');
 });
 
 test('dayStats definido para todos os 33 dias', () => {
@@ -691,9 +720,8 @@ test('routeCoords tem pontos suficientes', () => {
 });
 
 test('dayRouteSegments tem segmentos para dias de estrada', () => {
-    // dayRouteSegments is now decoded from route-data.js encodedRoutes
     const routeCtx = vm.runInNewContext(routeDataJs + '\n;({encodedRoutes, routeDayOrder, decodePolyline})', {});
-    [5, 7, 8, 9, 12, 13, 14, 15, 16, 19, 20, 21, 24, 25, 26, 27, 28, 30, 31, 33].forEach((d) => {
+    routeCtx.routeDayOrder.forEach((d) => {
         assert(routeCtx.encodedRoutes[d], `encodedRoutes[${d}] ausente`);
         const pts = routeCtx.decodePolyline(routeCtx.encodedRoutes[d]);
         assert(pts.length >= 2, `day ${d} deve ter ≥2 pontos na rota`);
@@ -996,8 +1024,9 @@ test('download offline inclui base escura e rótulos com coordenadas corretas', 
     assert(appJs.includes('L.layerGroup([darkBase, darkLabels])'), 'alternar satélite deve incluir/remover ambas as camadas');
 });
 
-test('troca de provedor reinicia progresso antigo do download offline', () => {
-    const reset = appJs.match(/if \(localStorage.getItem\('mapTilesVersion'\) !== 'tiles-v2'\) \{[\s\S]*?\n    \}/)[0];
+test('nova cobertura reinicia progresso antigo do download offline', () => {
+    const version = appJs.match(/var mapTileCoverageVersion = '[^']+';/)[0];
+    const reset = appJs.match(/^function resetMapTileProgressForCoverage\(\) \{[\s\S]*?^\}/m)[0];
     const store = new Map([
         ['mapTilesCached', 'tiles-v1'], ['mapTilesIndex', '120'],
         ['mapTilesErrors', '3'], ['mapTilesTotal', '400'], ['notes_1', 'Manter']
@@ -1007,14 +1036,15 @@ test('troca de provedor reinicia progresso antigo do download offline', () => {
         setItem: (key, value) => store.set(key, value),
         removeItem: key => store.delete(key)
     } };
-    vm.runInNewContext(reset, context);
+    vm.runInNewContext(version + '\n' + reset + '\nresetMapTileProgressForCoverage();', context);
     for (const key of ['mapTilesCached', 'mapTilesIndex', 'mapTilesErrors', 'mapTilesTotal']) {
         assert(!store.has(key), key + ' deve ser reiniciado');
     }
-    assertEqual(store.get('mapTilesVersion'), 'tiles-v2', 'deve registrar a versão nova');
+    assertEqual(store.get('mapTilesVersion'), context.mapTileCoverageVersion, 'deve registrar a versão nova');
+    assert(context.mapTileCoverageVersion !== 'tiles-v1', 'a cobertura antiga não pode ser reaproveitada');
     assertEqual(store.get('notes_1'), 'Manter', 'não deve remover dados pessoais');
     store.set('mapTilesIndex', '50');
-    vm.runInNewContext(reset, context);
+    context.resetMapTileProgressForCoverage();
     assertEqual(store.get('mapTilesIndex'), '50', 'deve preservar progresso da versão atual');
 });
 
@@ -1207,40 +1237,41 @@ test('último dia tem voo de volta', () => {
     assert(hasFlight, 'Dia 33 (último do array) deve ter voo de volta');
 });
 
-test('dia 5 é drive LAX → SF', () => {
+test('dia 5 mantém o voo a LAX e segue para Las Vegas', () => {
     const day5 = days[4];
     const hasDrive = day5.items.some(i => i.type === 'drive');
     assert(hasDrive, 'Dia 5 deve ter item drive');
+    assert(day5.location.includes('LAX → Las Vegas'), 'A primeira base depois do voo é Las Vegas');
+    assert(day5.items.some(i => i.time === '12:30' && i.text.includes('LAX')), 'Horário de chegada a LAX');
 });
 
-test('regiões seguem a rota (NY→CA→PNW→UT→NV→CA)', () => {
-    // NY: dias 1-4
-    for (let i = 0; i < 4; i++) assertEqual(days[i].region, 'ny', `Dia ${i + 1}`);
-    // CA: dias 5-13 (LAX→Sequoia→Yosemite→SF→Eureka→Redwood) — Yosemite comprimido pra 2 dias (7-8)
-    for (let i = 4; i < 13; i++) assertEqual(days[i].region, 'ca', `Dia ${i + 1}`);
-    // PNW: dias 14-20 (Oregon coast, Olympic x3, Pendleton, Twin Falls)
-    for (let i = 13; i < 20; i++) assertEqual(days[i].region, 'pnw', `Dia ${i + 1}`);
-    // UT: dias 21-27 (Moab, Canyonlands, Arches, Bryce, Zion, Page, Monument Valley→Grand Canyon)
-    for (let i = 20; i < 27; i++) assertEqual(days[i].region, 'ut', `Dia ${i + 1}`);
-    // NV: dias 28-30 (Grand Canyon→Hoover Dam→Vegas, Mt. Charleston, Death Valley)
-    for (let i = 27; i < 30; i++) assertEqual(days[i].region, 'nv', `Dia ${i + 1}`);
-    // CA: dias 31-33 (LA + voo)
-    for (let i = 30; i < 33; i++) assertEqual(days[i].region, 'ca', `Dia ${i + 1}`);
+test('regiões seguem a rota NY → Vegas → Utah → Noroeste → Califórnia', () => {
+    const blocks = [[1, 4, 'ny'], [5, 8, 'nv'], [9, 12, 'ut'], [13, 21, 'pnw'], [22, 33, 'ca']];
+    blocks.forEach(([first, last, region]) => {
+        for (let day = first; day <= last; day++) assertEqual(days[day - 1].region, region, `Dia ${day}`);
+    });
+});
+
+test('Olympic tem folga e Alcatraz fica no dia inteiro em San Francisco', () => {
+    const olympic = days[16];
+    assert(olympic.title.includes('06/02') && olympic.location.includes('dia livre'), 'Dia flexível em Olympic');
+    assert(!olympic.items.some(i => i.type === 'drive'), 'A folga não deve exigir deslocamento');
+    const alcatraz = days[23];
+    assert(alcatraz.title.includes('Sab, 13/02'), 'Alcatraz no sábado, 13/02');
+    assert(alcatraz.items.some(i => i.text.includes('Alcatraz') && i.text.includes('Pier 33')), 'Incluir ferry para a ilha');
+    assert(dayPhotos[24].includes('alcatraz'), 'Foto de Alcatraz no dia correto');
 });
 
 test('dias dos parques estão alinhados com o roteiro', () => {
     const expected = {
-        'Sequoia': [6],
-        'Yosemite': [7, 8],
-        'Redwood': [13],
-        'Olympic': [17, 18],
-        'Canyonlands': [22],
-        'Arches': [23],
-        'Capitol Reef': [24],
-        'Bryce Canyon': [24, 25],
-        'Zion': [25, 26],
-        'Grand Canyon': [27, 28],
-        'Death Valley': [30]
+        'Sequoia': [29],
+        'Kings Canyon': [28],
+        'Yosemite': [26, 27],
+        'Redwood': [22],
+        'Olympic': [15, 16, 17],
+        'Bryce Canyon': [11],
+        'Zion': [10],
+        'Death Valley': [7]
     };
     Object.entries(expected).forEach(([name, expectedDays]) => {
         const park = parks.find(p => p.name.includes(name));
@@ -1265,8 +1296,8 @@ test('cada dia tem pelo menos 1 item food (exceto dia de voo)', () => {
     });
 });
 
-test('dias de estrada (>100km) têm items drive', () => {
-    const driveDays = [5, 7, 8, 9, 12, 14, 15, 19, 20, 21, 24, 26, 27, 28, 30, 31, 33];
+test('dias de deslocamento têm items drive', () => {
+    const driveDays = [5, 7, 8, 9, 11, 12, 13, 14, 18, 20, 21, 22, 23, 25, 28, 30, 33];
     driveDays.forEach((d) => {
         const day = days[d - 1];
         const hasDrive = day.items.some(i => i.type === 'drive');
@@ -1337,10 +1368,7 @@ function haversineKm(a, b) {
     return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-test('dayCoords[N] aponta pro hotel do dia N, não do dia anterior (bug de fly-to)', () => {
-    // Achado real: 12/33 dias tinham dayCoords copiado do hotel de ONTEM (mapa
-    // voava pro lugar errado ao trocar de dia). Dia 12 é exceção documentada:
-    // ponto de atividade dentro do Olympic NP, não o hotel de Forks (~125km, intencional).
+test('dayCoords[N] fica perto da base do dia N', () => {
     const dcMatch = appJs.match(/var dayCoords\s*=\s*\{([\s\S]*?)\};/);
     assert(dcMatch, 'dayCoords deve existir');
     const dayCoords = vm.runInNewContext('({' + dcMatch[1] + '})');
@@ -1356,12 +1384,7 @@ test('dayCoords[N] aponta pro hotel do dia N, não do dia anterior (bug de fly-t
     });
     expected[33] = hotels[hotels.length - 1].name;
 
-    const KNOWN_ACTIVITY_POINT_DAYS = [12, 6]; // dia 12: ponto de atividade dentro do Olympic NP (~125km do hotel de Forks).
-    // dia 6: drive longo Kings Canyon → Fishcamp no fim do dia (mudança de rota — sem retorno a Three Rivers);
-    // dayCoords aponta pro parque (Kings Canyon), não pro hotel de chegada (Fishcamp, ~132km).
-
     for (let d = 1; d <= 33; d++) {
-        if (KNOWN_ACTIVITY_POINT_DAYS.includes(d)) continue;
         const hotelName = expected[d];
         const key = Object.keys(hotelCoords).find(k => hotelName && hotelName.includes(k));
         const expCoord = key ? hotelCoords[key] : null;
@@ -1370,23 +1393,21 @@ test('dayCoords[N] aponta pro hotel do dia N, não do dia anterior (bug de fly-t
     }
 });
 
-test('dayStats.km bate com distância real da rota (route-data.js, tolerância 20%)', () => {
-    // Achado real: km era estimativa digitada à mão, nunca validada contra a
-    // geometria OSRM real. route-data.js é a fonte de verdade de distância —
-    // se dessincronizar de novo (waypoint mudou, dia reorganizado), isso trava.
-    const match = allJs.match(/var dayStats\s*=\s*(\{[\s\S]*?\});/);
-    const dayStats = vm.runInNewContext('(' + match[1] + ')');
-    const routeCtx = vm.runInNewContext(routeDataJs + '\n;({encodedRoutes, routeDayOrder, decodePolyline})', {});
+test('distâncias do mapa acompanham as polilinhas e o resumo do dia', () => {
+    const statsSource = appJs.match(/^var dayStats = \{[\s\S]*?(?=^function doInitMap\()/m)[0];
+    const routeCtx = vm.runInNewContext(routeDataJs + '\nvar mapRouteDays = routeDayOrder;\n' + statsSource +
+        '\n;({encodedRoutes, routeDayOrder, routeDistanceKm, dayStats, decodePolyline})', {});
 
     routeCtx.routeDayOrder.forEach((d) => {
+        assert(routeCtx.encodedRoutes[d], `Falta a geometria rodoviária do dia ${d}`);
         const pts = routeCtx.decodePolyline(routeCtx.encodedRoutes[d]);
         let real = 0;
         for (let i = 1; i < pts.length; i++) real += haversineKm(pts[i - 1], pts[i]);
-        const statKm = dayStats[d] ? dayStats[d].km : null;
-        const statNum = parseInt(String(statKm).replace(/[^0-9]/g, '')) || 0;
-        assert(statNum > 0, `dayStats[${d}].km ausente ou inválido`);
-        const pctDiff = Math.abs(real - statNum) / statNum * 100;
-        assert(pctDiff <= 20, `dayStats[${d}].km='${statKm}' mas rota real é ~${real.toFixed(0)}km (${pctDiff.toFixed(0)}% de diferença)`);
+        const km = routeCtx.routeDistanceKm[d];
+        assert(Number.isFinite(km) && km > 0, `Falta a distância rodoviária do dia ${d}`);
+        assertEqual(routeCtx.dayStats[d].km, '~' + Math.round(km), `Resumo do dia ${d}`);
+        const pctDiff = Math.abs(real - km) / km * 100;
+        assert(pctDiff <= 20, `Dia ${d}: distância OSRM ${km} km não bate com a polilinha (~${real.toFixed(0)} km)`);
     });
 });
 
@@ -1429,14 +1450,12 @@ test('highlights nomeados (<strong>) têm placeInfo (sem card sem endereço/link
     assert(missing.length === 0, missing.join('; '));
 });
 
-test('tools/generate-routes.js: dayWaypoints cobre os mesmos dias que routeDayOrder', () => {
+test('gerador compartilha os waypoints do mapa para todos os deslocamentos', () => {
     const genSrc = fs.readFileSync(path.join(BASE, 'tools', 'generate-routes.js'), 'utf8');
-    const routeCtx = vm.runInNewContext(routeDataJs + '\n;({routeDayOrder})', {});
-    const dwMatch = genSrc.match(/const dayWaypoints = \{([\s\S]*?)\n\};/);
-    assert(dwMatch, 'dayWaypoints deve existir em generate-routes.js');
+    const routeCtx = vm.runInNewContext(routeDataJs + '\n;({routeDayOrder, dayWaypoints})', {});
+    assert(genSrc.includes("require('../route-data.js')"), 'O gerador precisa usar a mesma fonte do mapa');
     routeCtx.routeDayOrder.forEach((d) => {
-        assert(new RegExp(`\\n\\s*${d}:\\s*\\[`).test(dwMatch[1]),
-            `dayWaypoints[${d}] ausente — se rodar o gerador de novo, dia ${d} some do mapa`);
+        assert(routeCtx.dayWaypoints[d]?.length >= 2, `Faltam waypoints para o dia ${d}`);
     });
 });
 
